@@ -87,7 +87,7 @@ export function StepTourSelection({
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[0.7rem] text-clay">{tour.code}</span>
                     {selected ? (
-                      <span className="flex size-5 items-center justify-center rounded-full bg-clay text-contrast-on-accent">
+                      <span className="flex size-5 items-center justify-center rounded-full bg-aqua text-ink">
                         <Check aria-hidden="true" className="size-3" />
                       </span>
                     ) : (

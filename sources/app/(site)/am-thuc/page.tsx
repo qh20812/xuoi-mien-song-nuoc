@@ -65,7 +65,7 @@ export default async function CuisineListingPage() {
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Dư hương đồng bằng & mặn mòi sông nước
             </span>
-            <h1 className="mt-4 max-w-[20ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.03] font-medium tracking-[-0.03em] text-ink">
+            <h1 className="mt-4 max-w-[20ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
               Vị đất, sắc nước trên mâm cơm Nam Bộ
             </h1>
           </div>
@@ -131,7 +131,7 @@ export default async function CuisineListingPage() {
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Hành trình trải nghiệm thực tế
             </span>
-            <h2 className="mt-3 max-w-[22ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-medium text-ink">
+            <h2 className="mt-3 max-w-[22ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-ink">
               Muốn thưởng thức những món này trong chuyến đi?
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-sage md:text-base">

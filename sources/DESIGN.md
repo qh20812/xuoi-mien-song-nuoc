@@ -23,11 +23,11 @@
 
 ## 1. Visual Theme & Atmosphere
 
-**“Buổi sớm trên bến sông Nam Bộ.”**
+**“Aqua Splash – nước Đất Mũi.”**
 
-Giao diện mang cảm giác tĩnh, ấm và đáng tin cậy: nắng nhẹ trên mặt kênh, rừng tràm còn sương, một chiếc xuồng đi qua vùng nước rộng. Đây là một website du lịch có chiều sâu địa phương, không phải landing page nghỉ dưỡng nhiệt đới chung chung và cũng không phải ứng dụng SaaS.
+Giao diện mang cảm giác tươi, tĩnh và đáng tin cậy: mặt nước xanh ngọc buổi sớm, bãi bồi còn sương, rừng đước Năm Căn. Nền trắng ngả aqua rất nhạt giữ cho ảnh tour nổi bật; sắc aqua đậm dùng cho chữ và hành động để bảo đảm tương phản.
 
-Ảnh thật đóng vai trò chính. Chữ có chất editorial, rõ ràng và tiết chế. Màu đất nung chỉ xuất hiện ở hành động quan trọng. Đường nét mảnh, nhịp dọc của hành trình và các khoảng trắng lớn tạo cảm giác bình tĩnh nhưng vẫn thôi thúc đặt tour.
+Ảnh thật đóng vai trò chính. Chữ có chất editorial, rõ ràng và tiết chế. Aqua Splash chỉ xuất hiện ở điểm nhấn — chip, dot hành trình, trạng thái chọn, nhãn trên nền tối — không phủ kín màn hình. Đường nét mảnh, nhịp dọc của hành trình và các khoảng trắng lớn tạo cảm giác bình tĩnh nhưng vẫn thôi thúc đặt tour.
 
 **Tính cách cần đạt:**
 
@@ -49,28 +49,32 @@ Giao diện mang cảm giác tĩnh, ấm và đáng tin cậy: nắng nhẹ trê
 
 | Tên | Token | HEX | Vai trò |
 |---|---|---|---|
-| Rice Paper | `--canvas` | `#F6F1E6` | Nền chính toàn site |
-| Palm Leaf Surface | `--surface` | `#FFFDF7` | Nền card, form, modal |
-| River Ink | `--ink` | `#17332B` | Chữ chính, heading, border đậm |
-| Sedge Green | `--muted` | `#5F6D65` | Mô tả, metadata, chữ phụ |
-| Clay Accent | `--accent` | `#A84A2B` | CTA, link đang hoạt động, focus ring |
-| Clay Hover | `--accent-hover` | `#8C3A21` | Hover/pressed của CTA |
-| Clay Tint | `--accent-soft` | `#EAD2C5` | Nền chọn nhẹ, highlight không tương tác |
-| River Border | `--border` | `rgba(23, 51, 43, 0.16)` | Đường phân cách 1px |
-| Warm Highlight | `--surface-warm` | `#EFE6D5` | Dải thông tin hoặc section xen kẽ |
-| Success | `--success` | `#2F6A4C` | Trạng thái thành công, còn chỗ |
-| Warning | `--warning` | `#8A5B16` | Sắp hết chỗ, lưu ý |
-| Danger | `--danger` | `#A23B32` | Lỗi, hủy đơn, quá hạn |
+| Aqua Splash (primary) | `--aqua` | `#85CED1` | Điểm nhấn: chip, dot, trạng thái chọn, nhãn trên nền tối |
+| Nước sâu (secondary) | `--accent` | `#0B4F57` | CTA, link đang hoạt động, focus ring |
+| Nước sâu đậm | `--accent-hover` | `#083E45` | Hover/pressed của CTA |
+| Aqua nhạt | `--accent-soft` | `#C9E9EA` | Nền chọn nhẹ, highlight không tương tác |
+| Mực nước | `--ink` | `#0A3D45` | Chữ chính, heading, nền footer |
+| Rêu nước | `--muted` | `#4F6D71` | Mô tả, metadata, chữ phụ |
+| Sương aqua | `--canvas` | `#F2F8F7` | Nền chính toàn site |
+| Bãi bồi | `--surface` | `#FBFEFD` | Nền card, form, modal |
+| Nước nông | `--surface-warm` | `#DDF1F1` | Dải thông tin hoặc section xen kẽ |
+| Đường nước | `--border` | `rgba(10, 61, 69, 0.16)` | Đường phân cách 1px |
+| Trắng aqua | `--contrast-on-accent` | `#F6FCFC` | Chữ trên nền đậm |
+| Success | `--success` | `#1F6B4F` | Trạng thái thành công, còn chỗ |
+| Warning | `--warning` | `#9A5B00` | Sắp hết chỗ, lưu ý |
+| Danger | `--danger` | `#B03A48` | Lỗi, hủy đơn, quá hạn |
 
 ### Quy tắc màu
 
-- Chỉ có **một accent thương hiệu**: Clay Accent. Không thêm xanh dương, tím hoặc cam neon.
-- `--accent` chỉ dùng cho CTA chính, link active, focus ring và điểm nhấn có chủ đích.
+- **Hai màu thương hiệu cùng họ**: Aqua Splash (primary) và Nước sâu (secondary). Không thêm hue khác.
+- `--aqua` chỉ dùng làm nền nhấn hoặc điểm nhấn với chữ `--ink`; **tuyệt đối không đặt chữ sáng trên aqua** (tương phản chỉ 1.72).
+- `--accent` (secondary) dùng cho CTA chính, link active, focus ring và điểm nhấn có chủ đích.
 - Màu semantic chỉ dùng cho trạng thái, không dùng trang trí.
-- Không dùng `#000000`; chữ đậm nhất là River Ink.
-- Không dùng cool gray. Toàn bộ neutral phải ấm và cùng họ với Rice Paper.
+- Không dùng `#000000`; chữ đậm nhất là Mực nước (`--ink`).
+- Không dùng xám lạnh. Neutral phải cùng họ aqua như Sương aqua hoặc Nước nông.
 - Không dùng gradient làm nền hoặc chữ. Chuyển sắc chỉ có thể đến từ ảnh thật.
-- Chữ trên nền accent dùng `#FFF9F0`; kiểm tra tương phản tối thiểu WCAG AA.
+- Chữ trên nền accent dùng `#F6FCFC`; kiểm tra tương phản tối thiểu WCAG AA.
+- Tên class/token trong code vẫn là `clay`, `sage` (giữ tương thích); ý nghĩa màu theo bảng trên.
 
 ---
 
@@ -80,19 +84,17 @@ Giao diện mang cảm giác tĩnh, ấm và đáng tin cậy: nắng nhẹ trê
 
 | Vai trò | Font | Nguồn |
 |---|---|---|
-| Display / heading | **Fraunces** | Google Fonts, có Vietnamese subset |
-| Body / UI | **Be Vietnam Pro** | Google Fonts, có Vietnamese subset |
-| Mã đơn / mã tour | **JetBrains Mono** | Chỉ dùng cho mã và số cần đối chiếu |
+| Toàn bộ UI (display, heading, body, mã đơn, số) | **Be Vietnam Pro** | Google Fonts, có Vietnamese subset |
 
-Fraunces dùng optical size lớn, `SOFT` thấp, `WONK = 0`. Không dùng italic mặc định cho toàn bộ heading.
+Một font duy nhất, bốn weight `400/500/600/700`. Không dùng serif, không dùng mono; phân cấp bằng size, weight và tracking. `font-display` và `font-mono` trong code chỉ là alias tương thích, cùng trỏ về Be Vietnam Pro.
 
 ### Scale
 
 | Vai trò | Size | Weight | Line-height | Tracking |
 |---|---|---|---|---|
-| Hero H1 | `clamp(2.75rem, 6.2vw, 5.75rem)` | 500 | 0.98–1.04 | -0.03em |
-| H1 trang con | `clamp(2.5rem, 4.8vw, 4.25rem)` | 500 | 1.04 | -0.025em |
-| H2 section | `clamp(2rem, 3.2vw, 3rem)` | 500 | 1.08 | -0.02em |
+| Hero H1 | `clamp(2.75rem, 6.2vw, 5.75rem)` | 600 | 1.06 | -0.02em |
+| H1 trang con | `clamp(2.5rem, 4.8vw, 4.25rem)` | 600 | 1.06 | -0.02em |
+| H2 section | `clamp(2rem, 3.2vw, 3rem)` | 600 | 1.1 | -0.015em |
 | H3 card | `1.375rem` | 600 | 1.25 | -0.01em |
 | Body lớn / intro | `1.125rem` | 400 | 1.65 | 0 |
 | Body | `1rem` | 400 | 1.65 | 0 |
@@ -108,7 +110,7 @@ Fraunces dùng optical size lớn, `SOFT` thấp, `WONK = 0`. Không dùng itali
 - Chỉ dùng uppercase cho eyebrow ngắn, không dùng cho đoạn văn hoặc heading dài.
 - Giá hiển thị dạng `4.190.000 ₫`, dùng `font-variant-numeric: tabular-nums`.
 - Ngày hiển thị dạng `Thứ Bảy, 24/10/2026`.
-- Mã đơn dùng JetBrains Mono, ví dụ `XMSN-2026-0012`.
+- Mã đơn dùng Be Vietnam Pro, weight 600, tracking `0.02em`, ví dụ `XMSN-2026-0012`.
 - Không dùng chữ nghiêng để nhấn mạnh; dùng weight hoặc màu.
 
 ---
@@ -146,9 +148,9 @@ Base unit: `4px`.
 
 ### Border & Shadow
 
-- Border mặc định `1px solid rgba(23, 51, 43, 0.16)`.
+- Border mặc định `1px solid rgba(10, 61, 69, 0.16)`.
 - Shadow chỉ dùng cho lớp nổi: dropdown, modal, sticky bar.
-- Shadow: `0 18px 48px -24px rgba(23, 51, 43, 0.22)`.
+- Shadow: `0 18px 48px -24px rgb(var(--site-shadow-rgb) / 0.22)`.
 - Không dùng shadow phát sáng hoặc shadow đen đậm.
 
 ---
@@ -168,18 +170,19 @@ Base unit: `4px`.
 
 ### Header
 
-- Cao `80px` desktop, `64px` mobile.
-- Nền Rice Paper hoặc trong suốt trên hero nếu độ tương phản đủ; khi sticky chuyển sang `--surface`.
-- Trái: badge logo + wordmark. Giữa: Tour, Hành trình, Điểm đến, Ẩm thực, Kinh nghiệm. Phải: hotline dạng text link nhỏ và CTA “Đặt tour”.
-- Mobile: wordmark, nút gọi/Zalo dạng icon có label ẩn, menu mở toàn màn hình.
+- Cao `72px` desktop, `64px` mobile.
+- Nền Sương aqua hoặc trong suốt trên hero nếu độ tương phản đủ; khi sticky chuyển sang `--surface`.
+- Trái: badge logo + wordmark (tagline chỉ hiện từ `xl`). Giữa: Tour, Điểm đến, Ẩm thực, Kinh nghiệm, Tra cứu đơn. Phải: hotline/Zalo dạng text link nhỏ (từ `2xl`) và CTA “Đặt tour”.
+- Item đang active: chữ Mực nước + gạch chân `2px` màu Nước sâu, `aria-current="page"`; hover cũng chạy gạch chân từ giữa ra, 300ms.
+- Mobile: wordmark, nút gọi/Zalo dạng icon có label ẩn, menu mở toàn màn hình; item active có chấm aqua.
 - Không dùng hamburger quá nhỏ; touch target tối thiểu `44 × 44px`.
 - Không có dropdown phức tạp ở phiên bản đầu.
 
 ### Button
 
-- Primary: nền Clay Accent, chữ `#FFF9F0`, cao `48px`, padding ngang `24px`, radius `10px`, weight 600.
+- Primary: nền Nước sâu (secondary), chữ `#F6FCFC`, cao `48px`, padding ngang `24px`, radius `10px`, weight 600.
 - Hover: `--accent-hover`; active: dịch xuống `1px`; focus ring accent 2px, offset 2px.
-- Secondary: nền trong suốt, border River Ink, chữ River Ink.
+- Secondary: nền trong suốt, border Mực nước, chữ Mực nước.
 - Ghost: chỉ dùng cho hành động phụ trong form hoặc modal.
 - Disabled: giảm opacity, giữ nguyên contrast chữ, `cursor: not-allowed`.
 - Mobile: CTA trong form full-width. Không dùng pill cho CTA chính.
@@ -187,7 +190,7 @@ Base unit: `4px`.
 
 ### Link
 
-- Màu River Ink, gạch chân khi hover/focus.
+- Màu Nước sâu, gạch chân khi hover/focus.
 - Link trong nội dung có underline mặc định để dễ nhận biết.
 - Không dùng accent cho toàn bộ đoạn văn.
 
@@ -196,7 +199,7 @@ Base unit: `4px`.
 - Ảnh tỉ lệ `4:3`, radius `16px`, không chứa chữ trong ảnh.
 - Bên dưới: thời lượng, tên tour, tagline ngắn, giá từ, lịch khởi hành gần nhất, số chỗ còn lại.
 - Toàn card là một link có focus state rõ ràng; không đặt nhiều nút cạnh tranh bên trong.
-- Nền Palm Leaf Surface, border 1px, không shadow mặc định; hover nâng nhẹ bằng transform và border đậm hơn.
+- Nền Bãi bồi, border 1px, không shadow mặc định; hover nâng nhẹ bằng transform và border đậm hơn.
 - Không dùng badge “HOT”, “BEST SELLER” nếu dữ liệu không xác nhận.
 - Trạng thái hết chỗ dùng text rõ ràng và ảnh giảm nhẹ độ tương phản, không chỉ đổi màu.
 
@@ -240,7 +243,7 @@ Luôn có text, không truyền đạt chỉ bằng màu.
 
 | Trạng thái | Nhãn UI | Màu |
 |---|---|---|
-| `new` | Chờ xác nhận | Clay Tint / River Ink |
+| `new` | Chờ xác nhận | Aqua nhạt / Mực nước |
 | `pending` | Đang liên hệ | Warning nhạt |
 | `confirmed` | Đã xác nhận | Success nhạt |
 | `completed` | Hoàn thành | Success nhạt, đậm hơn |
@@ -265,7 +268,7 @@ Luôn có text, không truyền đạt chỉ bằng màu.
 ### Modal / Dialog
 
 - Chỉ dùng cho xác nhận hủy đơn hoặc thông tin phụ.
-- Nền overlay `rgba(23, 51, 43, 0.48)`, panel surface radius `20px`.
+- Nền overlay `rgba(10, 61, 69, 0.48)`, panel surface radius `20px`.
 - Mobile: panel gần full-width, nút xếp dọc.
 - Không dùng modal cho form đặt tour chính.
 
@@ -279,7 +282,7 @@ Luôn có text, không truyền đạt chỉ bằng màu.
 
 ### Footer
 
-- Nền River Ink, chữ kem.
+- Nền Mực nước, chữ trắng aqua.
 - Cột: thương hiệu + mô tả ngắn; liên kết khám phá; thông tin liên hệ; chính sách.
 - Hotline/Zalo rõ nhưng không tạo cảm giác khẩn cấp.
 - Không đặt CTA accent lớn trong footer; footer là nơi kết thúc, không cạnh tranh với booking.
@@ -291,9 +294,9 @@ Luôn có text, không truyền đạt chỉ bằng màu.
 ### Hero trang chủ
 
 - Bố cục bất đối xứng: text `52%` bên trái, ảnh dọc `48%` bên phải; không đặt chữ đè ảnh.
-- Nền Rice Paper, có thể có đường kẻ mảnh ngăn cách hai vùng.
+- Nền Sương aqua, có thể có đường kẻ mảnh ngăn cách hai vùng.
 - Eyebrow: `SÀI GÒN · U MINH HẠ · ĐẤT MŨI CÀ MAU`.
-- H1: “Xuôi về **miền sông nước**”.
+- H1: “Xuôi **miền sông nước**”.
 - Signature: một ảnh nhỏ tỉ lệ dọc `1:2.4` chen trực tiếp giữa các từ trong H1 như dấu chấm câu thị giác; ảnh không che chữ và có alt rỗng nếu chỉ trang trí.
 - Trên mobile, ảnh inline chuyển xuống dưới H1 thành dải ảnh ngắn; không cố giữ inline.
 - Một CTA primary “Đặt tour ngay”; text link “Xem hành trình”.
@@ -417,6 +420,8 @@ Quy tắc UI:
 - Card hover: dịch lên `2px`, border đậm hơn, không glow.
 - Button active: dịch xuống `1px` hoặc scale `0.99`.
 - Section reveal: opacity + translateY `16px`, stagger `60ms`, không mount toàn bộ cùng lúc.
+- Typing H1 hero: gõ một lần từng ký tự, `45ms/ký tự`, caret nhấp 3 nhịp rồi tắt; không lặp lại. Giảm chuyển động thì hiện đủ chữ, không caret.
+- Nav active/hover: gạch chân `2px` chạy từ giữa ra trong `300ms`; active giữ nguyên, không đổi weight để tránh layout shift.
 - Không dùng animation vô hạn gây phân tâm trên hero, giá hoặc CTA.
 - Chỉ animate `transform` và `opacity`; không animate `top`, `left`, `width`, `height`.
 - Tôn trọng giảm chuyển động: tắt stagger, parallax và shimmer phức tạp.
@@ -493,7 +498,7 @@ This is a reservation-hold flow, not an online payment flow.
 
 Requirements:
 - Vietnamese copy with full diacritics.
-- Use the exact colors, Fraunces/Be Vietnam Pro typography, spacing, radii, and components from DESIGN.md.
+- Use the exact colors, Be Vietnam Pro typography, spacing, radii, and components from DESIGN.md.
 - Editorial travel atmosphere, asymmetric layout, real destination imagery, restrained motion cues.
 - One primary CTA per section; no overlapping text and images.
 - Include loading, empty, validation, error, and success states where relevant.

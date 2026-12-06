@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock3, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, Clock3, MapPin, ShieldCheck } from "lucide-react";
+import { HeroTitle } from "@/components/home/hero-title";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import type { ImageAsset } from "@/lib/contracts/home";
+import { seasonFiveProgram } from "@/lib/fixtures/program";
 
 type HeroSectionProps = {
   image: ImageAsset;
@@ -14,15 +16,21 @@ export function HeroSection({ image }: HeroSectionProps) {
     <section className="bg-canvas">
       <Container className="grid grid-cols-1 items-center gap-10 py-10 lg:grid-cols-12 lg:gap-16 lg:py-20">
         <div className="flex flex-col justify-center lg:col-span-7">
-          <div className="mb-5 flex items-center gap-3">
+          <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             <span aria-hidden="true" className="h-px w-6 bg-sage" />
             <span className="text-xs font-semibold tracking-[0.14em] text-sage uppercase">
               Sài Gòn · U Minh Hạ · Đất Mũi Cà Mau
             </span>
+            <span className="rounded-full bg-aqua px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink uppercase">
+              {seasonFiveProgram.seasonLabel} · {seasonFiveProgram.durationLabel}
+            </span>
           </div>
 
-          <h1 className="max-w-[11ch] font-display text-[clamp(2.75rem,6.2vw,5.75rem)] leading-[1.02] font-medium tracking-[-0.035em] text-ink">
-            Xuôi về miền sông nước
+          <h1
+            aria-label={seasonFiveProgram.heroTitle}
+            className="max-w-[10.5ch] font-display text-[clamp(2.75rem,6.2vw,5.75rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink"
+          >
+            <HeroTitle text={seasonFiveProgram.heroTitle} />
           </h1>
 
           <p className="mt-6 max-w-[56ch] text-base leading-[1.7] text-sage md:text-lg">
@@ -45,6 +53,17 @@ export function HeroSection({ image }: HeroSectionProps) {
               Xem hành trình
             </Link>
           </div>
+
+          <Link
+            href="#gioi-thieu-chuong-trinh"
+            className="group mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-sage transition-colors hover:text-clay"
+          >
+            Đọc về chương trình {seasonFiveProgram.seasonLabel}
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+            />
+          </Link>
 
           <div className="mt-10 grid grid-cols-1 gap-3 border-t border-line pt-5 text-sm text-sage sm:grid-cols-2">
             <span className="flex items-center gap-2">

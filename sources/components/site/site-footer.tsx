@@ -43,7 +43,7 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
             <span className="font-display text-2xl font-semibold text-surface">
               {settings.name}
             </span>
-            <span className="mt-2 mb-5 block text-xs font-semibold tracking-[0.14em] text-clay-soft uppercase">
+            <span className="mt-2 mb-5 block text-xs font-semibold tracking-[0.14em] text-aqua uppercase">
               Du khảo văn hóa & sinh thái Cửu Long
             </span>
             <p className="max-w-md text-sm leading-7 text-surface/70">
@@ -53,7 +53,7 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-clay-soft uppercase">
+            <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-aqua uppercase">
               Khám phá
             </h2>
             <ul className="flex flex-col gap-3 text-sm text-surface/70">
@@ -68,7 +68,7 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-clay-soft uppercase">
+            <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-aqua uppercase">
               Thông tin đặt tour
             </h2>
             <ul className="flex flex-col gap-3 text-sm text-surface/70">
@@ -90,7 +90,7 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-clay-soft uppercase">
+            <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-aqua uppercase">
               Liên hệ
             </h2>
             <ul className="flex flex-col gap-3 text-sm text-surface/70">
@@ -99,7 +99,7 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
                   href={settings.hotlineHref}
                   className="inline-flex items-start gap-2.5 transition-colors hover:text-surface"
                 >
-                  <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-clay-soft" />
+                  <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-aqua" />
                   {settings.hotline}
                 </a>
               </li>
@@ -110,7 +110,7 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
                   rel="noreferrer"
                   className="inline-flex items-start gap-2.5 transition-colors hover:text-surface"
                 >
-                  <MessageCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-clay-soft" />
+                  <MessageCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-aqua" />
                   Zalo · {settings.supportHours}
                 </a>
               </li>
@@ -119,12 +119,12 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
                   href={settings.emailHref}
                   className="inline-flex items-start gap-2.5 break-all transition-colors hover:text-surface"
                 >
-                  <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-clay-soft" />
+                  <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-aqua" />
                   {settings.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-clay-soft" />
+                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-aqua" />
                 <span>{settings.address}</span>
               </li>
             </ul>

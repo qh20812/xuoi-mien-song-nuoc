@@ -24,7 +24,7 @@ export function NotFoundContent() {
               Lỗi 404 · Không tìm thấy trang
             </p>
 
-            <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.025em] text-ink">
+            <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
               Trang này không nằm trên bản đồ dòng sông
             </h1>
 

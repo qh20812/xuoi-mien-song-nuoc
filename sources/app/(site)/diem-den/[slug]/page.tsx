@@ -112,7 +112,7 @@ export default async function DestinationDetailPage({
             </span>
           </div>
 
-          <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.03] font-medium tracking-[-0.03em] text-ink">
+          <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
             {destination.name}
           </h1>
 

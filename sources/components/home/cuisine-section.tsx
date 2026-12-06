@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { revealAttrs } from "@/components/site/reveal";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { CuisineData } from "@/lib/contracts/home";
@@ -21,8 +22,12 @@ export function CuisineSection({ cuisines }: CuisineSectionProps) {
           <SectionHeading
             eyebrow="Hương vị đồng bằng"
             title="Ẩm thực miền sông nước"
+            revealOrder={0}
           />
-          <p className="max-w-md text-sm leading-6 text-sage md:text-right">
+          <p
+            {...revealAttrs(1)}
+            className="max-w-md text-sm leading-6 text-sage md:text-right"
+          >
             Những món ăn mộc mạc từ cá đồng, cua biển, rau rừng và mắm cá theo con
             nước mùa.
           </p>
@@ -34,7 +39,7 @@ export function CuisineSection({ cuisines }: CuisineSectionProps) {
               <div className="flex gap-5">
                 <span
                   aria-hidden="true"
-                  className="w-10 shrink-0 font-display text-2xl leading-none text-clay/55 tabular-nums"
+                  className="w-10 shrink-0 font-display text-2xl leading-none font-semibold text-clay/55 tabular-nums"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>

@@ -40,7 +40,7 @@ export function BookingSummary({
       className={
         embedded
           ? "bg-surface"
-          : "rounded-[20px] border border-line bg-surface p-5 shadow-[0_18px_48px_-24px_rgba(23,51,43,0.22)]"
+          : "rounded-[20px] border border-line bg-surface p-5 shadow-river-panel"
       }
     >
       <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-surface-warm">

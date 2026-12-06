@@ -57,10 +57,10 @@ export function TourHeading({ tour }: TourHeadingProps) {
         )}
       </div>
 
-      <h1 className="max-w-[22ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.03em] text-ink">
+      <h1 className="max-w-[22ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
         {tour.name}
       </h1>
-      <p className="mt-4 max-w-3xl font-display text-lg leading-snug text-clay md:text-xl">
+      <p className="mt-4 max-w-3xl font-display text-lg leading-snug font-medium text-clay md:text-xl">
         {tour.tagline}
       </p>
       <div className="mt-4 flex items-center gap-2 text-xs text-sage">

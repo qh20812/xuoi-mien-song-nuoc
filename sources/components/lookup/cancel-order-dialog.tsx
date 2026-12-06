@@ -92,7 +92,7 @@ export function CancelOrderDialog({
         aria-modal="true"
         aria-labelledby="cancel-dialog-title"
         aria-describedby="cancel-dialog-description"
-        className="relative flex w-full max-w-xl flex-col rounded-[20px] border border-line bg-surface p-5 shadow-[0_24px_70px_-28px_rgba(23,51,43,0.5)] md:p-7"
+        className="relative flex w-full max-w-xl flex-col rounded-[20px] border border-line bg-surface p-5 shadow-river-dialog md:p-7"
       >
         <button
           type="button"

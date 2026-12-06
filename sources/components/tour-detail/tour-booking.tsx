@@ -80,7 +80,7 @@ function GuestRow({
       <div>
         <span className="block text-sm font-medium text-ink">{label}</span>
         <span className="block text-xs text-sage">{note}</span>
-        <span className="mt-0.5 block font-mono text-[0.72rem] text-sage">
+        <span className="mt-0.5 block font-mono text-[0.72rem] text-sage tabular-nums">
           {priceLabel}
         </span>
       </div>
@@ -200,7 +200,7 @@ export function TourBooking({
   }
 
   const panel = (
-    <div className="rounded-[20px] border border-line bg-surface p-5 shadow-[0_18px_48px_-24px_rgba(23,51,43,0.22)] md:p-6">
+    <div className="rounded-[20px] border border-line bg-surface p-5 shadow-river-panel md:p-6">
       <div className="border-b border-line pb-4">
         <span className="text-[0.68rem] font-semibold tracking-[0.13em] text-sage uppercase">
           Giá tour trọn gói từ
@@ -219,13 +219,13 @@ export function TourBooking({
       <div className="space-y-2 border-b border-line py-4 text-sm">
         <div className="flex items-center justify-between gap-3 text-ink">
           <span>Người lớn (từ 11 tuổi)</span>
-          <span className="font-mono text-xs text-clay">
+          <span className="font-mono text-xs text-clay tabular-nums">
             {formatVndDisplay(priceAdult)}
           </span>
         </div>
         <div className="flex items-center justify-between gap-3 text-ink">
           <span>Trẻ em (5–10 tuổi)</span>
-          <span className="font-mono text-xs text-clay">
+          <span className="font-mono text-xs text-clay tabular-nums">
             {formatVndDisplay(priceChild)}
           </span>
         </div>
@@ -457,7 +457,7 @@ export function TourBooking({
       <div className="h-20 lg:hidden" aria-hidden="true" />
 
       {!footerVisible && selectedDeparture ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_32px_-24px_rgba(23,51,43,0.5)] lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-river-bar lg:hidden">
           <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-4 py-3">
             <div className="min-w-0">
               <span className="block truncate text-[0.68rem] text-sage">

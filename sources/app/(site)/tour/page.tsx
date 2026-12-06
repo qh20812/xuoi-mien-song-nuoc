@@ -24,7 +24,7 @@ export default function TourListingPage() {
                 {siteSettings.tagline}
               </span>
             </div>
-            <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.03] font-medium tracking-[-0.03em] text-ink">
+            <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
               Những chuyến xuôi dòng Nam Bộ
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-sage md:text-lg">

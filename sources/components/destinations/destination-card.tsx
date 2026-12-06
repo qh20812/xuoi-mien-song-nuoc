@@ -123,7 +123,7 @@ export function DestinationCard({
 
   if (isLead) {
     return (
-      <article className="group overflow-hidden rounded-[22px] border border-line bg-surface shadow-[0_18px_48px_-24px_rgba(23,51,43,0.14)] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35">
+      <article className="group overflow-hidden rounded-[22px] border border-line bg-surface shadow-river-card transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {destination.image ? (
             <Link

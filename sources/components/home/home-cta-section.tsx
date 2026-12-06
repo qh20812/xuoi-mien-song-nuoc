@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Phone } from "lucide-react";
+import { revealAttrs } from "@/components/site/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import type { ImageAsset } from "@/lib/contracts/home";
@@ -17,13 +18,22 @@ export function HomeCtaSection({ image, settings }: HomeCtaSectionProps) {
       <Container>
         <div className="grid grid-cols-1 overflow-hidden rounded-[24px] border border-line bg-surface lg:grid-cols-12">
           <div className="flex flex-col justify-center p-7 md:p-10 lg:col-span-7 lg:p-14">
-            <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
+            <span
+              {...revealAttrs(0)}
+              className="text-xs font-semibold tracking-[0.14em] text-clay uppercase"
+            >
               Khởi đầu chuyến du khảo
             </span>
-            <h2 className="mt-3 max-w-[15ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-medium tracking-[-0.02em] text-ink">
+            <h2
+              {...revealAttrs(1)}
+              className="mt-3 max-w-[15ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-ink"
+            >
               Sẵn sàng xuôi về vùng sông nước?
             </h2>
-            <p className="mt-4 max-w-lg text-base leading-7 text-sage">
+            <p
+              {...revealAttrs(2)}
+              className="mt-4 max-w-lg text-base leading-7 text-sage"
+            >
               Để lại thông tin để giữ chỗ trong 24 giờ. Nhân viên sẽ liên hệ xác nhận
               lịch trình, điểm đón và hướng dẫn đặt cọc trước khi chuyến đi được chốt.
             </p>

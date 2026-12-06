@@ -13,7 +13,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-[100dvh] flex-col bg-canvas font-sans text-ink">
       <SiteHeader navigation={primaryNavigation} settings={siteSettings} />
-      <main className="flex-1 pt-16 lg:pt-20">
+      <main className="flex-1 pt-16 lg:pt-[72px]">
         <NotFoundContent />
       </main>
       <SiteFooter settings={siteSettings} />

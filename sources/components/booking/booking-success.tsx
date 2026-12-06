@@ -100,7 +100,7 @@ export function BookingSuccess({
             <CircleCheck aria-hidden="true" className="size-4" />
             Đã ghi nhận yêu cầu
           </span>
-          <h1 className="mt-4 font-display text-[clamp(2.25rem,4.8vw,4rem)] leading-[1.05] font-medium tracking-[-0.03em] text-ink">
+          <h1 className="mt-4 font-display text-[clamp(2.25rem,4.8vw,4rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
             Chỗ của bạn đang được giữ
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-sage">
@@ -121,7 +121,7 @@ export function BookingSuccess({
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="flex min-w-0 flex-col gap-8 lg:col-span-7">
-          <section className="rounded-[20px] border border-line bg-surface p-5 shadow-[0_18px_48px_-24px_rgba(23,51,43,0.22)] md:p-7">
+          <section className="rounded-[20px] border border-line bg-surface p-5 shadow-river-panel md:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
               <div>
                 <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-sage uppercase">
@@ -352,7 +352,7 @@ export function BookingSuccess({
           </section>
 
           <section className="rounded-[20px] border border-ink bg-ink p-5 text-contrast-on-accent md:p-6">
-            <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-clay-soft uppercase">
+            <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-aqua uppercase">
               Hỗ trợ trực tiếp
             </span>
             <h2 className="mt-1 font-display text-xl font-semibold text-surface">
@@ -367,7 +367,7 @@ export function BookingSuccess({
                 href={settings.hotlineHref}
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] border border-white/15 px-3 text-sm font-semibold text-surface transition-colors hover:bg-white/10"
               >
-                <Phone aria-hidden="true" className="size-4 text-clay-soft" />
+                <Phone aria-hidden="true" className="size-4 text-aqua" />
                 {settings.hotline}
               </a>
               <a

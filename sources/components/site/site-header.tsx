@@ -5,6 +5,7 @@ import logo from "@/public/logo-xuoi-mien-song-nuoc.png";
 import { Container } from "@/components/ui/container";
 import { buttonVariants } from "@/components/ui/button";
 import { MobileNavigation } from "@/components/site/mobile-navigation";
+import { SiteNav } from "@/components/site/site-nav";
 import type { NavigationItem, SiteSettings } from "@/lib/contracts/site";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +17,7 @@ type SiteHeaderProps = {
 export function SiteHeader({ navigation, settings }: SiteHeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-canvas">
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-20">
+      <Container className="flex h-16 items-center justify-between gap-4 lg:h-[72px]">
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-3 rounded-sm py-1.5 text-left focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas focus-visible:outline-none"
@@ -26,30 +27,20 @@ export function SiteHeader({ navigation, settings }: SiteHeaderProps) {
             src={logo}
             alt=""
             loading="eager"
-            sizes="(min-width: 1280px) 48px, (min-width: 1024px) 40px, 36px"
-            className="size-9 shrink-0 object-contain lg:size-10 xl:size-12"
+            sizes="(min-width: 1024px) 40px, 36px"
+            className="size-9 shrink-0 object-contain lg:size-10"
           />
           <span className="flex flex-col">
-            <span className="font-display text-lg leading-tight font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-clay lg:text-xl">
+            <span className="font-display text-lg leading-tight font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-clay xl:text-xl">
               {settings.name}
             </span>
-            <span className="hidden text-[0.625rem] font-semibold tracking-[0.14em] text-sage uppercase sm:block">
+            <span className="hidden text-[0.625rem] font-semibold tracking-[0.14em] text-sage uppercase xl:block">
               {settings.tagline}
             </span>
           </span>
         </Link>
 
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-4 lg:flex xl:gap-6">
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="py-2 text-sm font-medium whitespace-nowrap text-sage transition-colors hover:text-ink"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <SiteNav navigation={navigation} />
 
         <div className="flex items-center gap-3">
           <a
@@ -72,7 +63,7 @@ export function SiteHeader({ navigation, settings }: SiteHeaderProps) {
             href="/dat-tour"
             className={cn(
               buttonVariants({ variant: "site", size: "site-sm" }),
-              "hidden sm:inline-flex lg:h-12 lg:px-6",
+              "hidden sm:inline-flex lg:h-11 lg:px-6",
             )}
           >
             Đặt tour

@@ -41,6 +41,7 @@ export function DestinationsSection({ destinations }: DestinationsSectionProps) 
           eyebrow="Ghi chép địa danh"
           title="Những miền đất còn giữ nét nguyên sơ"
           description="Từ chợ nổi họp lúc bình minh đến rừng tràm và bãi bồi nơi cuối trời phương Nam."
+          revealOrder={0}
         />
 
         <div className="mt-10 grid grid-cols-1 items-start gap-6 md:grid-cols-12">

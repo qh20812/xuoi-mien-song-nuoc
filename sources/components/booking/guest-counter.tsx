@@ -24,7 +24,7 @@ export function GuestCounter({
       <div>
         <span className="block text-sm font-semibold text-ink">{label}</span>
         <span className="mt-0.5 block text-xs text-sage">{note}</span>
-        <span className="mt-1 block font-mono text-xs text-clay">{priceLabel}</span>
+        <span className="mt-1 block font-mono text-xs text-clay tabular-nums">{priceLabel}</span>
       </div>
       <div className="flex shrink-0 items-center self-start rounded-[8px] border border-line bg-surface sm:self-auto">
         <button

@@ -31,8 +31,8 @@ export function BookingStepper({ currentStep }: BookingStepperProps) {
               <span
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
-                  completed && "border-success bg-success text-white",
-                  active && "border-clay bg-clay text-contrast-on-accent",
+                  completed && "border-ink bg-ink text-contrast-on-accent",
+                  active && "border-ink bg-aqua text-ink",
                   !active && !completed && "border-line bg-surface text-sage",
                 )}
               >

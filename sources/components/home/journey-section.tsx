@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import { revealAttrs } from "@/components/site/reveal";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { JourneyLegData } from "@/lib/contracts/home";
@@ -21,8 +22,12 @@ export function JourneySection({ legs }: JourneySectionProps) {
           <SectionHeading
             eyebrow="Sơ đồ dòng chảy"
             title="Dọc theo triền sông phương Nam"
+            revealOrder={0}
           />
-          <p className="max-w-md text-sm leading-6 text-sage md:text-right">
+          <p
+            {...revealAttrs(1)}
+            className="max-w-md text-sm leading-6 text-sage md:text-right"
+          >
             Sáu chặng nối Sài Gòn với cực Nam Tổ quốc, đi qua miệt vườn, chợ nổi,
             rừng tràm và vùng cửa sông Cà Mau.
           </p>
@@ -31,6 +36,7 @@ export function JourneySection({ legs }: JourneySectionProps) {
         <ol className="relative mx-auto mt-12 max-w-5xl">
           <div
             aria-hidden="true"
+            {...revealAttrs(0)}
             className="absolute top-0 bottom-0 left-4 w-px bg-line md:left-1/2"
           />
           {legs.map((leg, index) => {
@@ -39,12 +45,13 @@ export function JourneySection({ legs }: JourneySectionProps) {
             return (
               <li
                 key={leg.sortOrder}
+                {...revealAttrs(index)}
                 className="relative py-7 pl-12 md:grid md:grid-cols-2 md:gap-12 md:py-8 md:pl-0"
               >
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute top-9 left-4 z-10 size-3.5 -translate-x-1/2 rounded-full border-[3px] bg-surface md:left-1/2",
+                    "absolute top-9 left-4 z-10 size-3.5 -translate-x-1/2 rounded-full border-[3px] bg-aqua md:left-1/2",
                     isEven ? "border-ink" : "border-clay",
                   )}
                 />

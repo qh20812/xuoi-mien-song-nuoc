@@ -102,7 +102,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
 
   if (isLead) {
     return (
-      <article className="group rounded-[22px] border border-line bg-surface p-5 shadow-[0_18px_48px_-24px_rgba(23,51,43,0.14)] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35 md:p-8">
+      <article className="group rounded-[22px] border border-line bg-surface p-5 shadow-river-card transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35 md:p-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             {meta}
@@ -118,7 +118,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
                 {tour.name}
               </Link>
             </h2>
-            <p className="mt-3 font-display text-base leading-snug text-clay">
+            <p className="mt-3 font-display text-base leading-snug font-medium text-clay">
               {tour.tagline}
             </p>
             <p className="mt-3 text-sm leading-6 text-sage md:text-base">
@@ -165,7 +165,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
             {tour.name}
           </Link>
         </h3>
-        <p className="mt-2 font-display text-sm leading-snug text-clay">
+        <p className="mt-2 font-display text-sm leading-snug font-medium text-clay">
           {tour.tagline}
         </p>
         <p className="mt-2 text-sm leading-6 text-sage">{tour.summary}</p>

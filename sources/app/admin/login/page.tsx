@@ -29,7 +29,7 @@ export default async function AdminLoginPage({
   return (
     <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-canvas px-4 py-10">
       <div className="w-full max-w-[880px]">
-        <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_18px_48px_-24px_rgba(23,51,43,0.22)]">
+        <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-river-panel">
           <div className="grid grid-cols-1 lg:grid-cols-10">
             <aside className="hidden bg-ink p-10 lg:col-span-4 lg:flex lg:flex-col">
               <Image
@@ -62,7 +62,7 @@ export default async function AdminLoginPage({
               <p className="text-[11px] font-semibold tracking-[0.16em] text-clay uppercase">
                 Quản trị
               </p>
-              <h1 className="mt-1.5 font-display text-[26px] leading-tight font-medium tracking-[-0.02em] text-ink">
+              <h1 className="mt-1.5 font-display text-[26px] leading-tight font-semibold tracking-[-0.02em] text-ink">
                 Đăng nhập
               </h1>
               <p className="mt-2 text-[13px] text-sage">Dùng email nội bộ đã được cấp.</p>

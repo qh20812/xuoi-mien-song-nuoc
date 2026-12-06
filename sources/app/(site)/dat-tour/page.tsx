@@ -38,7 +38,7 @@ function NoBookableSchedule({ settings }: { settings: SiteSettings }) {
         <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
           Đặt giữ chỗ
         </span>
-        <h1 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.02em] text-ink">
+        <h1 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.02em] text-ink">
           Chưa có lịch khởi hành đang mở
         </h1>
         <p className="mt-4 text-sm leading-6 text-sage md:text-base">

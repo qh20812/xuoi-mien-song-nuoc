@@ -40,19 +40,20 @@ Chỉ dùng các token đã khai báo trong `app/globals.css` (`@theme`).
 
 | Token | Giá trị | Dùng cho |
 |---|---|---|
-| `canvas` | `#F6F1E6` | Nền trang |
-| `surface` | `#FFFDF7` | Nền card, input |
-| `surface-warm` | `#EFE6D5` | Header bảng, hover hàng, chip trung tính |
-| `ink` | `#17332B` | Chữ chính, nền sidebar |
-| `sage` | `#5F6D65` | Chữ phụ, label, meta |
-| `clay` | `#A84A2B` | Hành động chính, mục nav đang chọn, focus ring |
-| `clay-hover` | `#8C3A21` | Hover của hành động chính |
-| `clay-soft` | `#EAD2C5` | Nền nhấn nhẹ (dùng hạn chế) |
-| `contrast-on-accent` | `#FFF9F0` | Chữ trên nền `ink` và nền `clay` |
-| `line` | `rgba(23,51,43,0.16)` | Viền, đường phân cách |
-| `success` | `#2F6A4C` | Đã xác nhận |
-| `warning` | `#8A5B16` | Chờ xác nhận |
-| `danger` | `#A23B32` | Đã huỷ, lỗi, quá hạn |
+| `canvas` | `#F2F8F7` | Nền trang |
+| `surface` | `#FBFEFD` | Nền card, input |
+| `surface-warm` | `#DDF1F1` | Header bảng, hover hàng, chip trung tính |
+| `ink` | `#0A3D45` | Chữ chính, nền sidebar |
+| `sage` | `#4F6D71` | Chữ phụ, label, meta |
+| `clay` | `#0B4F57` | Hành động chính, mục nav đang chọn, focus ring (secondary) |
+| `clay-hover` | `#083E45` | Hover của hành động chính |
+| `clay-soft` | `#C9E9EA` | Nền nhấn nhẹ (dùng hạn chế) |
+| `aqua` | `#85CED1` | Điểm nhấn primary: chip, dot, trạng thái chọn |
+| `contrast-on-accent` | `#F6FCFC` | Chữ trên nền `ink` và nền `clay` |
+| `line` | `rgba(10,61,69,0.16)` | Viền, đường phân cách |
+| `success` | `#1F6B4F` | Đã xác nhận |
+| `warning` | `#9A5B00` | Chờ xác nhận |
+| `danger` | `#B03A48` | Đã huỷ, lỗi, quá hạn |
 
 Không dùng `#000`, `#fff`, xanh dương, hay token shadcn (`accent`, `primary`, `secondary`,
 `muted`) trong khu vực admin — chúng là thang xám, không phải palette thương hiệu.
@@ -63,19 +64,20 @@ Không dùng `#000`, `#fff`, xanh dương, hay token shadcn (`accent`, `primary`
 
 | Vai trò | Class | Ghi chú |
 |---|---|---|
-| H1 trang | `font-display text-[26px] sm:text-[28px] leading-tight font-medium tracking-[-0.02em] text-ink` | Fraunces. Chỉ dùng cho tiêu đề trang |
+| H1 trang | `font-display text-[26px] sm:text-[28px] leading-tight font-semibold tracking-[-0.02em] text-ink` | Be Vietnam Pro 600. Chỉ dùng cho tiêu đề trang |
 | H2 khối | `text-[16px] font-semibold text-ink` | Be Vietnam Pro |
 | Thân | `text-[14px] leading-relaxed text-ink` | |
 | Bảng | `text-[13px]` | |
 | Label | `text-[12px] font-semibold tracking-[0.02em] text-sage` | Nhãn field, tiêu đề cột |
 | Meta | `text-[12px] text-sage` | Thời gian, ghi chú phụ |
-| Mã đơn / tour | `font-mono text-[13px]` | Không đổi chữ, không viết hoa lại |
-| Số KPI | `font-display text-[32px] leading-none font-medium tabular-nums` | |
+| Mã đơn / tour | `font-mono text-[13px] font-semibold tracking-[0.02em]` | Be Vietnam Pro. Không đổi chữ, không viết hoa lại |
+| Số KPI | `font-display text-[32px] leading-none font-semibold tabular-nums` | |
 
 Quy tắc:
 
+- Toàn bộ admin dùng **Be Vietnam Pro**; `font-display`/`font-mono` chỉ là alias tương thích.
 - `font-display` **chỉ** cho H1 và số KPI. Không dùng trong bảng, nút, label.
-- Không dùng `font-serif` — đó là Georgia mặc định, không phải Fraunces.
+- Không dùng `font-serif` hoặc font mono thật; mã đơn phân biệt bằng weight 600 + tracking.
 - Mọi con số trong bảng dùng `tabular-nums`.
 - Không dùng quá 3 cỡ chữ trong một khối.
 
@@ -250,8 +252,8 @@ Kiểm tra bắt buộc: `scrollWidth === innerWidth` ở 375 / 390 / 768 / 1024
 | `border-hairline`, `divide-hairline` | `border-line`, `divide-line` |
 | `text-muted` | `text-sage` |
 | `bg-surface-container*` | `bg-surface-warm` hoặc bỏ nền |
-| `font-serif` | `font-display` |
-| `font-code-id`, `text-code-id` | `font-mono` + cỡ thật |
+| `font-serif` | `font-sans` (Be Vietnam Pro) |
+| `font-code-id`, `text-code-id` | `font-mono` + cỡ thật (alias Be Vietnam Pro) |
 | `font-label-md`, `font-metadata`, `font-headline-sm`, `font-eyebrow`, `font-body-md` | bỏ, dùng `text-[Npx] font-semibold` |
 | `bg-danger-bg` | `bg-danger/10` |
 | `shadow-sm` trên card | bỏ shadow, dùng `border-line` |

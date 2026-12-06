@@ -39,7 +39,7 @@ export default async function ExperienceListingPage() {
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Sổ tay du khảo phương Nam
             </span>
-            <h1 className="mt-4 max-w-[17ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.03] font-medium tracking-[-0.03em] text-ink">
+            <h1 className="mt-4 max-w-[17ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
               Kinh nghiệm xuôi dòng & chạm đất Mũi
             </h1>
           </div>
@@ -78,7 +78,7 @@ export default async function ExperienceListingPage() {
               <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
                 Đồng hành cùng người bản địa
               </span>
-              <h2 className="mt-2 max-w-[22ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-medium text-ink">
+              <h2 className="mt-2 max-w-[22ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-ink">
                 Bạn muốn trải nghiệm thực tế những cung đường này?
               </h2>
             </div>

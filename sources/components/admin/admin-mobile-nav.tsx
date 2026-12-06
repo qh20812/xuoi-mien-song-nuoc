@@ -54,7 +54,7 @@ export function AdminMobileNav({
             sizes="32px"
             className="size-8 shrink-0 object-contain"
           />
-          <span className="truncate font-display text-[15px] text-ink">Xuôi Miền Sông Nước</span>
+          <span className="truncate font-display text-[15px] font-semibold text-ink">Xuôi Miền Sông Nước</span>
         </Link>
 
         <button
@@ -99,7 +99,7 @@ export function AdminMobileNav({
                   className="size-9 shrink-0 object-contain"
                 />
                 <span className="flex min-w-0 flex-col">
-                  <span className="truncate font-display text-[15px] leading-tight text-contrast-on-accent">
+                  <span className="truncate font-display text-[15px] leading-tight font-semibold text-contrast-on-accent">
                     Xuôi Miền Sông Nước
                   </span>
                   <span className="mt-0.5 text-[10px] font-semibold tracking-[0.16em] text-contrast-on-accent/60 uppercase">

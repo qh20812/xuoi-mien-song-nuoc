@@ -8,9 +8,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-be-vietnam-pro);
-  --font-display: var(--font-fraunces);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-heading: var(--font-fraunces);
+  --font-display: var(--font-be-vietnam-pro);
+  --font-mono: var(--font-be-vietnam-pro);
   --color-canvas: var(--site-canvas);
   --color-surface: var(--site-surface);
   --color-surface-warm: var(--site-surface-warm);
@@ -19,6 +18,8 @@
   --color-clay: var(--site-clay);
   --color-clay-hover: var(--site-clay-hover);
   --color-clay-soft: var(--site-clay-soft);
+  --color-aqua: var(--site-aqua);
+  --color-aqua-soft: var(--site-aqua-soft);
   --color-contrast-on-accent: var(--site-contrast);
   --color-line: var(--site-line);
   --color-success: var(--site-success);
@@ -96,19 +97,23 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  --site-canvas: #f6f1e6;
-  --site-surface: #fffdf7;
-  --site-surface-warm: #efe6d5;
-  --site-ink: #17332b;
-  --site-sage: #5f6d65;
-  --site-clay: #a84a2b;
-  --site-clay-hover: #8c3a21;
-  --site-clay-soft: #ead2c5;
-  --site-contrast: #fff9f0;
-  --site-line: rgba(23, 51, 43, 0.16);
-  --site-success: #2f6a4c;
-  --site-warning: #8a5b16;
-  --site-danger: #a23b32;
+  /* Aqua Splash – PANTONE 14-4812 (primary) + secondary đậm cùng họ. */
+  --site-canvas: #f2f8f7;
+  --site-surface: #fbfefd;
+  --site-surface-warm: #ddf1f1;
+  --site-ink: #0a3d45;
+  --site-sage: #4f6d71;
+  --site-clay: #0b4f57;
+  --site-clay-hover: #083e45;
+  --site-clay-soft: #c9e9ea;
+  --site-aqua: #85ced1;
+  --site-aqua-soft: #d9f0f1;
+  --site-contrast: #f6fcfc;
+  --site-line: rgba(10, 61, 69, 0.16);
+  --site-shadow-rgb: 10 61 69;
+  --site-success: #1f6b4f;
+  --site-warning: #9a5b00;
+  --site-danger: #b03a48;
 }
 
 .dark {
@@ -163,3 +168,118 @@
     scroll-behavior: auto;
   }
 }
+
+/*
+ * Scroll reveal (DESIGN.md §9): opacity + translateY 16px, stagger 60ms.
+ * `scripting: enabled` giữ nội dung đọc được khi tắt JS; trình duyệt không
+ * hỗ trợ media feature này cũng bỏ qua khối, nội dung hiển thị tĩnh.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 600ms ease,
+      transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: calc(var(--reveal-order, 0) * 60ms);
+  }
+
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/*
+ * Typing một lần cho H1 hero (xem components/home/hero-title.tsx).
+ * Tắt hoàn toàn khi người dùng giảm chuyển động; caret tự tắt sau khi gõ.
+ */
+@keyframes hero-type-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-caret-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-caret-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+.hero-type-char {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-type-char {
+    opacity: 0;
+    animation: hero-type-in 1ms steps(1, end) both;
+    animation-delay: var(--hero-type-delay, 0ms);
+  }
+
+  .hero-type-caret {
+    display: inline-block;
+    width: 0.06em;
+    height: 0.86em;
+    margin-left: 0.05em;
+    vertical-align: -0.06em;
+    background: currentColor;
+    opacity: 0;
+    animation:
+      hero-caret-show 0s linear var(--hero-caret-delay, 0ms) forwards,
+      hero-caret-blink 1s steps(1, end) calc(var(--hero-caret-delay, 0ms) + 120ms) 3,
+      hero-caret-hide 0s linear calc(var(--hero-caret-delay, 0ms) + 3.2s) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-type-caret {
+    display: none;
+  }
+}
+
+/*
+ * Shadow đi theo màu ink của palette; thay cho các literal rgba cũ.
+ */
+@utility shadow-river-card {
+  box-shadow: 0 18px 48px -24px rgb(var(--site-shadow-rgb) / 0.14);
+}
+
+@utility shadow-river-panel {
+  box-shadow: 0 18px 48px -24px rgb(var(--site-shadow-rgb) / 0.22);
+}
+
+@utility shadow-river-dialog {
+  box-shadow: 0 24px 70px -28px rgb(var(--site-shadow-rgb) / 0.5);
+}
+
+@utility shadow-river-bar {
+  box-shadow: 0 -12px 32px -24px rgb(var(--site-shadow-rgb) / 0.5);
+}
+
+
+
+

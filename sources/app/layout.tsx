@@ -1,23 +1,11 @@
 import type { ReactNode } from "react";
-import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Fraunces, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-be-vietnam-pro",
   weight: ["400", "500", "600", "700"],
-  subsets: ["latin", "vietnamese"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin", "vietnamese"],
-  display: "swap",
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
   subsets: ["latin", "vietnamese"],
   display: "swap",
 });
@@ -38,6 +26,10 @@ function resolveSiteUrl(): string {
   }
   return "http://localhost:3000";
 }
+
+export const viewport: Viewport = {
+  themeColor: "#f2f8f7",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolveSiteUrl()),
@@ -67,7 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="vi"
-      className={`${beVietnamPro.variable} ${fraunces.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      className={`${beVietnamPro.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

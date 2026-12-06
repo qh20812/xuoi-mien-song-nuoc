@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import type { NavigationItem, SiteSettings } from "@/lib/contracts/site";
@@ -17,6 +18,7 @@ export function MobileNavigation({
   settings,
 }: MobileNavigationProps) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -58,16 +60,28 @@ export function MobileNavigation({
           className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-canvas lg:hidden"
         >
           <nav className="mx-auto flex w-full max-w-[1320px] flex-col px-5 py-6">
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-line py-4 font-display text-2xl text-ink transition-colors hover:text-clay"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navigation.map((item) => {
+              const active =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex items-center justify-between border-b border-line py-3.5 text-xl font-medium transition-colors focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none",
+                    active ? "text-ink" : "text-sage hover:text-ink",
+                  )}
+                >
+                  {item.label}
+                  {active ? (
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-aqua" />
+                  ) : null}
+                </Link>
+              );
+            })}
 
             <Link
               href="/dat-tour"

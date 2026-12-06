@@ -24,7 +24,7 @@ export function TourCuisines({ cuisines }: TourCuisinesProps) {
             <div className="flex items-start gap-4">
               <span
                 aria-hidden="true"
-                className="w-8 shrink-0 font-display text-xl text-clay/60 tabular-nums"
+                className="w-8 shrink-0 font-display text-xl font-semibold text-clay/60 tabular-nums"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>

@@ -30,7 +30,7 @@ export function AdminSidebar({
           className="size-10 shrink-0 object-contain"
         />
         <span className="flex min-w-0 flex-col">
-          <span className="font-display text-[15px] leading-tight text-contrast-on-accent">
+          <span className="font-display text-[15px] leading-tight font-semibold text-contrast-on-accent">
             Xuôi Miền Sông Nước
           </span>
           <span className="mt-0.5 text-[10px] font-semibold tracking-[0.16em] text-contrast-on-accent/60 uppercase">

@@ -13,7 +13,7 @@ export default function AdminNotFound() {
     <main className="flex min-h-[100dvh] items-center justify-center bg-canvas px-4 py-12 text-ink">
       <div className="w-full max-w-[520px] rounded-xl border border-line bg-surface p-8 text-center">
         <p className="text-[11px] font-semibold tracking-[0.16em] text-clay">LỖI 404</p>
-        <h1 className="mt-2 font-display text-[26px] leading-tight font-medium tracking-[-0.02em] text-ink">
+        <h1 className="mt-2 font-display text-[26px] leading-tight font-semibold tracking-[-0.02em] text-ink">
           Không tìm thấy đơn này
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed text-sage">

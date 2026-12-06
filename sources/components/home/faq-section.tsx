@@ -21,6 +21,7 @@ export function FaqSection({ faqs, settings }: FaqSectionProps) {
             title="Giải đáp trước ngày khởi hành"
             titleClassName="text-[2rem] md:text-[2.25rem]"
             description="Thông tin rõ ràng về giữ chỗ, trẻ em, hủy dời và điểm đón để bạn chuẩn bị chuyến đi."
+            revealOrder={0}
           />
 
           <div className="mt-6 rounded-[12px] border border-line bg-surface p-5">

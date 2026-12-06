@@ -36,7 +36,7 @@ export default async function DestinationListingPage() {
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Dấu ấn vùng miệt vườn & rừng nước
             </span>
-            <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.03] font-medium tracking-[-0.03em] text-ink">
+            <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
               Những miền đất còn giữ nét nguyên sơ
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-sage md:text-lg">
@@ -85,10 +85,10 @@ export default async function DestinationListingPage() {
       <section className="bg-ink py-16 text-contrast-on-accent lg:py-20">
         <Container className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <span className="text-xs font-semibold tracking-[0.14em] text-clay-soft uppercase">
+            <span className="text-xs font-semibold tracking-[0.14em] text-aqua uppercase">
               Hành trình đã thiết kế sẵn
             </span>
-            <h2 className="mt-3 max-w-[24ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-medium text-surface">
+            <h2 className="mt-3 max-w-[24ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-surface">
               Bạn muốn xuôi dòng ghé thăm những điểm đến này?
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-surface/70 md:text-base">

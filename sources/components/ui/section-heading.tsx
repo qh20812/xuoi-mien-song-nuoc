@@ -1,3 +1,4 @@
+import { revealAttrs } from "@/components/site/reveal";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
@@ -6,6 +7,8 @@ type SectionHeadingProps = {
   description?: string;
   className?: string;
   titleClassName?: string;
+  /** Bật scroll reveal; số càng lớn càng xuất hiện trễ. */
+  revealOrder?: number;
 };
 
 export function SectionHeading({
@@ -14,15 +17,19 @@ export function SectionHeading({
   description,
   className,
   titleClassName,
+  revealOrder,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("max-w-3xl", className)}>
+    <div
+      className={cn("max-w-3xl", className)}
+      {...(revealOrder === undefined ? {} : revealAttrs(revealOrder))}
+    >
       <span className="mb-2 block font-sans text-xs font-semibold tracking-[0.14em] text-sage uppercase">
         {eyebrow}
       </span>
       <h2
         className={cn(
-          "font-display text-[clamp(2rem,5vw,3rem)] leading-[1.08] font-medium tracking-[-0.02em] text-ink",
+          "font-display text-[clamp(2rem,5vw,3rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-ink",
           titleClassName,
         )}
       >

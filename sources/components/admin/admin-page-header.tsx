@@ -50,7 +50,7 @@ export function AdminPageHeader({
         <div className="min-w-0">
           <h1
             className={cn(
-              "font-display text-[26px] leading-tight font-medium tracking-[-0.02em] text-ink sm:text-[28px]",
+              "font-display text-[26px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[28px]",
               titleClassName,
             )}
           >

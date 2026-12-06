@@ -1,4 +1,5 @@
 import { TourCard } from "@/components/tours/tour-card";
+import { revealAttrs } from "@/components/site/reveal";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { TourCardData } from "@/lib/contracts/home";
@@ -19,8 +20,12 @@ export function FeaturedToursSection({ tours }: FeaturedToursSectionProps) {
           <SectionHeading
             eyebrow="Lịch trình chọn lọc"
             title="Những chuyến đi lắng đọng"
+            revealOrder={0}
           />
-          <p className="max-w-md text-sm leading-6 text-sage md:text-right">
+          <p
+            {...revealAttrs(1)}
+            className="max-w-md text-sm leading-6 text-sage md:text-right"
+          >
             Chọn lịch trình phù hợp với quỹ thời gian và chiều sâu trải nghiệm bạn
             đang tìm kiếm.
           </p>

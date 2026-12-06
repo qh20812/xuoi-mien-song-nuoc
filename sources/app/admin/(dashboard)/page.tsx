@@ -75,7 +75,7 @@ export default async function AdminDashboardPage({
                 />
               </span>
               <span
-                className={`mt-3 block font-display text-[32px] leading-none font-medium tabular-nums ${
+                className={`mt-3 block font-display text-[32px] leading-none font-semibold tabular-nums ${
                   count === 0 ? "text-sage" : "text-ink"
                 }`}
               >

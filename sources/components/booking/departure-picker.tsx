@@ -37,7 +37,7 @@ export function DeparturePicker({
                 : "cursor-pointer border-line bg-surface hover:bg-canvas",
               selected &&
                 !soldOut &&
-                "border-2 border-clay bg-clay-soft/35 hover:bg-clay-soft/35",
+                "border-2 border-clay bg-aqua-soft/60 hover:bg-aqua-soft/60",
               "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-clay/50",
             )}
           >
@@ -56,7 +56,7 @@ export function DeparturePicker({
                 className={cn(
                   "size-4 shrink-0 rounded-full border-2",
                   selected && !soldOut
-                    ? "border-clay bg-clay ring-2 ring-clay/20 ring-inset"
+                    ? "border-clay bg-aqua ring-2 ring-clay/20 ring-inset"
                     : "border-sage/50 bg-surface",
                 )}
               />

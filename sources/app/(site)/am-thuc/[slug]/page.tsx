@@ -108,7 +108,7 @@ export default async function CuisineDetailPage({
           </span>
         </div>
 
-        <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.02] font-medium tracking-[-0.03em] text-ink">
+        <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
           {cuisine.name}
         </h1>
         <p className="mt-5 max-w-3xl text-base leading-7 text-sage md:text-lg">
@@ -183,7 +183,7 @@ export default async function CuisineDetailPage({
           </div>
         </div>
 
-        <aside className="rounded-[20px] border border-line bg-surface p-5 shadow-[0_18px_48px_-24px_rgba(23,51,43,0.16)] md:p-6 lg:col-span-5">
+        <aside className="rounded-[20px] border border-line bg-surface p-5 shadow-river-card md:p-6 lg:col-span-5">
           <span className="text-xs font-semibold tracking-[0.14em] text-sage uppercase">
             Hồ sơ món ăn
           </span>

@@ -403,7 +403,7 @@ export function BookingWizard({ tours, settings, initial }: BookingWizardProps) 
           <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
             Đặt giữ chỗ
           </span>
-          <h1 className="mt-2 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.03em] text-ink">
+          <h1 className="mt-2 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
             Chuẩn bị cho chuyến đi
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-sage">

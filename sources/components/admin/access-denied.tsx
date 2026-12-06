@@ -12,7 +12,7 @@ export function AccessDenied({
 }: AccessDeniedProps) {
   return (
     <div className="rounded-xl border border-line bg-surface p-6">
-      <h1 className="font-display text-[22px] font-medium text-ink">{title}</h1>
+      <h1 className="font-display text-[22px] font-semibold text-ink">{title}</h1>
       <p className="mt-2 max-w-[60ch] text-[13px] leading-6 text-sage">{description}</p>
       <Link
         href="/admin"

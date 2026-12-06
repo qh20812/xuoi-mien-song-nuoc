@@ -8,7 +8,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-[100dvh] flex-col bg-canvas font-sans text-ink">
       <SiteHeader navigation={primaryNavigation} settings={siteSettings} />
-      <main className="flex-1 pt-16 lg:pt-20">{children}</main>
+      <main className="flex-1 pt-16 lg:pt-[72px]">{children}</main>
       <SiteFooter settings={siteSettings} />
     </div>
   );
