@@ -28,7 +28,7 @@ function resolveSiteUrl(): string {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f2f8f7",
+  themeColor: "#e7f3f2",
 };
 
 export const metadata: Metadata = {

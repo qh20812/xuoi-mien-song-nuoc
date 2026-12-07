@@ -43,7 +43,7 @@ export function TourCuisines({ cuisines }: TourCuisinesProps) {
                   {cuisine.description}
                 </p>
                 {cuisine.whereToEat ? (
-                  <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-sage/85">
+                  <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-sage">
                     <Utensils
                       aria-hidden="true"
                       className="mt-0.5 size-3.5 shrink-0 text-clay"

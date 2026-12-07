@@ -54,14 +54,14 @@ Giao diện mang cảm giác tươi, tĩnh và đáng tin cậy: mặt nước x
 | Nước sâu đậm | `--accent-hover` | `#083E45` | Hover/pressed của CTA |
 | Aqua nhạt | `--accent-soft` | `#C9E9EA` | Nền chọn nhẹ, highlight không tương tác |
 | Mực nước | `--ink` | `#0A3D45` | Chữ chính, heading, nền footer |
-| Rêu nước | `--muted` | `#4F6D71` | Mô tả, metadata, chữ phụ |
-| Sương aqua | `--canvas` | `#F2F8F7` | Nền chính toàn site |
+| Rêu nước | `--muted` | `#476468` | Mô tả, metadata, chữ phụ |
+| Sương aqua | `--canvas` | `#E7F3F2` | Nền chính toàn site |
 | Bãi bồi | `--surface` | `#FBFEFD` | Nền card, form, modal |
-| Nước nông | `--surface-warm` | `#DDF1F1` | Dải thông tin hoặc section xen kẽ |
-| Đường nước | `--border` | `rgba(10, 61, 69, 0.16)` | Đường phân cách 1px |
+| Nước nông | `--surface-warm` | `#CEE9EA` | Dải thông tin hoặc section xen kẽ |
+| Đường nước | `--border` | `rgba(10, 61, 69, 0.17)` | Đường phân cách 1px |
 | Trắng aqua | `--contrast-on-accent` | `#F6FCFC` | Chữ trên nền đậm |
 | Success | `--success` | `#1F6B4F` | Trạng thái thành công, còn chỗ |
-| Warning | `--warning` | `#9A5B00` | Sắp hết chỗ, lưu ý |
+| Warning | `--warning` | `#925500` | Sắp hết chỗ, lưu ý |
 | Danger | `--danger` | `#B03A48` | Lỗi, hủy đơn, quá hạn |
 
 ### Quy tắc màu
@@ -148,7 +148,7 @@ Base unit: `4px`.
 
 ### Border & Shadow
 
-- Border mặc định `1px solid rgba(10, 61, 69, 0.16)`.
+- Border mặc định `1px solid rgba(10, 61, 69, 0.17)`.
 - Shadow chỉ dùng cho lớp nổi: dropdown, modal, sticky bar.
 - Shadow: `0 18px 48px -24px rgb(var(--site-shadow-rgb) / 0.22)`.
 - Không dùng shadow phát sáng hoặc shadow đen đậm.

@@ -98,21 +98,21 @@
   --sidebar-ring: oklch(0.708 0 0);
 
   /* Aqua Splash – PANTONE 14-4812 (primary) + secondary đậm cùng họ. */
-  --site-canvas: #f2f8f7;
+  --site-canvas: #e7f3f2;
   --site-surface: #fbfefd;
-  --site-surface-warm: #ddf1f1;
+  --site-surface-warm: #cee9ea;
   --site-ink: #0a3d45;
-  --site-sage: #4f6d71;
+  --site-sage: #476468;
   --site-clay: #0b4f57;
   --site-clay-hover: #083e45;
   --site-clay-soft: #c9e9ea;
   --site-aqua: #85ced1;
   --site-aqua-soft: #d9f0f1;
   --site-contrast: #f6fcfc;
-  --site-line: rgba(10, 61, 69, 0.16);
+  --site-line: rgba(10, 61, 69, 0.17);
   --site-shadow-rgb: 10 61 69;
   --site-success: #1f6b4f;
-  --site-warning: #9a5b00;
+  --site-warning: #925500;
   --site-danger: #b03a48;
 }
 
@@ -279,6 +279,10 @@
 @utility shadow-river-bar {
   box-shadow: 0 -12px 32px -24px rgb(var(--site-shadow-rgb) / 0.5);
 }
+
+
+
+
 
 
 

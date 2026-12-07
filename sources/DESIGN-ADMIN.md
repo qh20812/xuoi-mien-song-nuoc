@@ -40,19 +40,19 @@ Chỉ dùng các token đã khai báo trong `app/globals.css` (`@theme`).
 
 | Token | Giá trị | Dùng cho |
 |---|---|---|
-| `canvas` | `#F2F8F7` | Nền trang |
+| `canvas` | `#E7F3F2` | Nền trang |
 | `surface` | `#FBFEFD` | Nền card, input |
-| `surface-warm` | `#DDF1F1` | Header bảng, hover hàng, chip trung tính |
+| `surface-warm` | `#CEE9EA` | Header bảng, hover hàng, chip trung tính |
 | `ink` | `#0A3D45` | Chữ chính, nền sidebar |
-| `sage` | `#4F6D71` | Chữ phụ, label, meta |
+| `sage` | `#476468` | Chữ phụ, label, meta |
 | `clay` | `#0B4F57` | Hành động chính, mục nav đang chọn, focus ring (secondary) |
 | `clay-hover` | `#083E45` | Hover của hành động chính |
 | `clay-soft` | `#C9E9EA` | Nền nhấn nhẹ (dùng hạn chế) |
 | `aqua` | `#85CED1` | Điểm nhấn primary: chip, dot, trạng thái chọn |
 | `contrast-on-accent` | `#F6FCFC` | Chữ trên nền `ink` và nền `clay` |
-| `line` | `rgba(10,61,69,0.16)` | Viền, đường phân cách |
+| `line` | `rgba(10,61,69,0.17)` | Viền, đường phân cách |
 | `success` | `#1F6B4F` | Đã xác nhận |
-| `warning` | `#9A5B00` | Chờ xác nhận |
+| `warning` | `#925500` | Chờ xác nhận |
 | `danger` | `#B03A48` | Đã huỷ, lỗi, quá hạn |
 
 Không dùng `#000`, `#fff`, xanh dương, hay token shadcn (`accent`, `primary`, `secondary`,

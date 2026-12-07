@@ -86,7 +86,7 @@ export function JourneySection({ legs }: JourneySectionProps) {
                   </p>
                   <p className="mt-3 text-sm leading-6 text-sage">{leg.description}</p>
                   {leg.foodNote ? (
-                    <p className="mt-3 text-xs leading-5 text-sage/85">
+                    <p className="mt-3 text-xs leading-5 text-sage">
                       <span className="font-semibold text-ink">Dọc đường:</span>{" "}
                       {leg.foodNote}
                     </p>
