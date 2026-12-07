@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Xuôi Miền Sông Nước",
   },
   description:
-    "Tour miền Tây từ Sài Gòn: chợ nổi Cái Răng, rừng tràm U Minh Hạ, mốc tọa độ Đất Mũi. Đặt giữ chỗ online, xác nhận qua điện thoại/Zalo.",
+    "Tour miền Tây từ Sài Gòn: chợ nổi Cái Răng, rừng tràm U Minh Hạ, mốc tọa độ Đất Mũi. Đặt giữ chỗ online, xác nhận qua Zalo.",
   applicationName: "Xuôi Miền Sông Nước",
   keywords: [
     "tour miền Tây",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Xuôi Miền Sông Nước – Tour miền Tây, U Minh Hạ, Đất Mũi",
     description:
-      "Hành trình Sài Gòn – Cần Thơ – U Minh Hạ – Đất Mũi. Đặt giữ chỗ online, xác nhận qua điện thoại/Zalo.",
+      "Hành trình Sài Gòn – Cần Thơ – U Minh Hạ – Đất Mũi. Đặt giữ chỗ online, xác nhận qua Zalo.",
     locale: "vi_VN",
     type: "website",
   },

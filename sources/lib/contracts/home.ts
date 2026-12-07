@@ -3,6 +3,11 @@ export type ImageAsset = {
   alt: string;
 };
 
+export type HeroMedia = {
+  videoSrc: string;
+  poster: ImageAsset;
+};
+
 export type TourCardData = {
   code: string;
   slug: string;

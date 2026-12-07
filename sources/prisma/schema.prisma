@@ -305,7 +305,7 @@ model Media {
   @@map("media")
 }
 
-// Cấu hình site: hotline, zalo, địa chỉ, social, SEO mặc định...
+// Cấu hình site: Zalo, email, địa chỉ, social, SEO mặc định...
 model Setting {
   key       String   @id @db.VarChar(80)
   value     Json

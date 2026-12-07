@@ -1,8 +1,11 @@
 import type { ImageAsset } from "@/lib/contracts/home";
 
-export const heroImage: ImageAsset = {
-  src: "/images/05-du-khach-tren-ghe-giua-rung-duoc.webp",
-  alt: "Du khách đứng trên mũi ghe gỗ giữa kênh rừng đước",
+export const heroMedia = {
+  videoSrc: "/videos/hero-mua-5.mp4",
+  poster: {
+    src: "/videos/hero-mua-5-poster.webp",
+    alt: "Cột cờ Đất Mũi nhìn qua rừng đước",
+  } satisfies ImageAsset,
 };
 
 export const closingImage: ImageAsset = {

@@ -66,7 +66,7 @@ export const tourDetails: TourDetailData[] = [
       "Tip cho hướng dẫn viên và tài xế (không bắt buộc)",
     ],
     cancellationPolicy:
-      "Hủy miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ hotline để được hỗ trợ. Trường hợp bất khả kháng được bảo lưu hoặc hoàn theo thỏa thuận.",
+      "Hủy miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ Zalo để được hỗ trợ. Trường hợp bất khả kháng được bảo lưu hoặc hoàn theo thỏa thuận.",
     packingNotes:
       "Giày bám tốt hoặc dép quai hậu, áo chống nắng, mũ rộng vành, kem chống muỗi, thuốc say sóng, pin dự phòng. Nên mang áo mưa mỏng vì miền Tây mưa rào bất chợt.",
     coverImage: { src: IMG.xuongMay, alt: "Xuồng máy chạy trên kênh nước phù sa" },
@@ -263,7 +263,7 @@ export const tourDetails: TourDetailData[] = [
       "Tip cho hướng dẫn viên và tài xế (không bắt buộc)",
     ],
     cancellationPolicy:
-      "Hủy miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ hotline để được hỗ trợ.",
+      "Hủy miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ Zalo để được hỗ trợ.",
     packingNotes:
       "Áo chống nắng, mũ, kem chống muỗi, thuốc say sóng, giày bám tốt. Mang theo áo mưa mỏng.",
     coverImage: { src: IMG.gheHang, alt: "Ghe chở hàng trên kênh rộng ven rặng dừa nước" },
@@ -419,7 +419,7 @@ export const tourDetails: TourDetailData[] = [
       "Tip cho hướng dẫn viên và tài xế (không bắt buộc)",
     ],
     cancellationPolicy:
-      "Hủy miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ hotline để được hỗ trợ.",
+      "Hủy miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ Zalo để được hỗ trợ.",
     packingNotes:
       "Quần áo dài tay, kem chống muỗi, đèn pin, dép quai hậu, thuốc dị ứng. Rừng tràm ẩm và nhiều muỗi vào chiều tối.",
     coverImage: { src: IMG.nhaSan, alt: "Xuồng gỗ đậu bên nhà sàn giữa ao bèo" },

@@ -42,15 +42,17 @@ function NoBookableSchedule({ settings }: { settings: SiteSettings }) {
           Chưa có lịch khởi hành đang mở
         </h1>
         <p className="mt-4 text-sm leading-6 text-sage md:text-base">
-          Các chuyến gần nhất đã đóng hoặc hết chỗ. Liên hệ hotline để được xếp
-          chuyến phù hợp, hoặc xem lại danh sách tour đang mở bán.
+          Các chuyến gần nhất đã đóng hoặc hết chỗ. Liên hệ Zalo để được xếp chuyến
+          phù hợp, hoặc xem lại danh sách tour đang mở bán.
         </p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <a
-            href={settings.hotlineHref}
+            href={settings.zaloHref}
+            target="_blank"
+            rel="noreferrer"
             className={buttonVariants({ variant: "site", size: "site" })}
           >
-            Gọi {settings.hotline}
+            Nhắn Zalo
           </a>
           <Link
             href="/tour"

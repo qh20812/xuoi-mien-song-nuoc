@@ -248,10 +248,12 @@ export function TourBooking({
           <p className="rounded-[10px] border border-line bg-surface-warm/60 p-4 text-sm leading-6 text-sage">
             Tour này đang cập nhật lịch khởi hành. Vui lòng liên hệ{" "}
             <a
-              href={settings.hotlineHref}
+              href={settings.zaloHref}
+              target="_blank"
+              rel="noreferrer"
               className="font-semibold text-clay underline-offset-2 hover:underline"
             >
-              {settings.hotline}
+              Zalo: {settings.zalo}
             </a>{" "}
             để được xếp chuyến gần nhất.
           </p>
@@ -428,17 +430,19 @@ export function TourBooking({
                   Cần tư vấn thêm?
                 </span>
                 <span className="mt-0.5 block text-xs leading-5 text-sage">
-                  Điều phối viên hỗ trợ qua điện thoại và Zalo.
+                  Điều phối viên hỗ trợ qua Zalo.
                 </span>
               </div>
             </div>
             <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4 text-sm">
               <a
-                href={settings.hotlineHref}
+                href={settings.zaloHref}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex min-h-10 items-center gap-2 font-semibold text-ink transition-colors hover:text-clay"
               >
-                <Phone aria-hidden="true" className="size-4 text-sage" />
-                {settings.hotline}
+                <MessageCircle aria-hidden="true" className="size-4 text-sage" />
+                Zalo: {settings.zalo}
               </a>
               <a
                 href={settings.zaloHref}

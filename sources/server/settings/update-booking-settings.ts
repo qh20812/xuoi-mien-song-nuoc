@@ -3,7 +3,7 @@
  *
  * Chỉ ghi nhóm `booking` trong bảng `settings` — đây là nhóm mà **cả UI public
  * lẫn server** cùng đọc (`getBookingSettings`), nên đổi ở đây là đổi thật.
- * Nội dung thương hiệu (tên, hotline, địa chỉ) vẫn nằm ở fixture, sửa DB không
+ * Nội dung thương hiệu (tên, Zalo, địa chỉ) vẫn nằm ở fixture, sửa DB không
  * có tác dụng.
  */
 import prisma from "@/lib/prisma";

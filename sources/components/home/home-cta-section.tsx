@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { revealAttrs } from "@/components/site/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -46,11 +46,13 @@ export function HomeCtaSection({ image, settings }: HomeCtaSectionProps) {
                 Đặt giữ chỗ
               </Link>
               <a
-                href={settings.hotlineHref}
+                href={settings.zaloHref}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-clay"
               >
-                <Phone aria-hidden="true" className="size-4 text-sage" />
-                Hotline/Zalo: {settings.hotline}
+                <MessageCircle aria-hidden="true" className="size-4 text-sage" />
+                Zalo: {settings.zalo}
               </a>
             </div>
           </div>

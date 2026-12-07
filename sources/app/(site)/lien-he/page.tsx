@@ -11,7 +11,7 @@ import { listContactFaqs } from "@/server/content/public-faqs";
 export const metadata: Metadata = {
   title: "Liên hệ và hỗ trợ",
   description:
-    "Liên hệ Xuôi Miền Sông Nước để được tư vấn tour, kiểm tra đơn giữ chỗ hoặc trao đổi nhu cầu riêng qua hotline và Zalo.",
+    "Liên hệ Xuôi Miền Sông Nước để được tư vấn tour, kiểm tra đơn giữ chỗ hoặc trao đổi nhu cầu riêng qua Zalo.",
 };
 
 export default async function ContactPage() {
@@ -40,7 +40,7 @@ export default async function ContactPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-sage md:text-lg">
             Cần hỏi về lịch trình, đơn giữ chỗ hay nhu cầu riêng của gia đình? Gửi
-            lời nhắn hoặc liên hệ trực tiếp qua hotline/Zalo.
+            lời nhắn hoặc liên hệ trực tiếp qua Zalo.
           </p>
         </div>
         <div className="lg:col-span-4 lg:flex lg:justify-end">

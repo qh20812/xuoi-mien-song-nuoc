@@ -456,7 +456,7 @@ const TOURS = [
       "VAT (nếu khách cần hoá đơn)",
     ],
     cancellationPolicy:
-      "Huỷ miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ hotline để được hỗ trợ. Trường hợp bất khả kháng (thiên tai, dịch bệnh, lệnh cấm đi lại) được bảo lưu hoặc hoàn theo thoả thuận.",
+      "Huỷ miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ Zalo để được hỗ trợ. Trường hợp bất khả kháng (thiên tai, dịch bệnh, lệnh cấm đi lại) được bảo lưu hoặc hoàn theo thoả thuận.",
     packingNotes:
       "Giày bám tốt hoặc dép quai hậu, áo chống nắng, mũ rộng vành, kem chống muỗi, thuốc say sóng, pin dự phòng. Nên mang áo mưa mỏng vì miền Tây mưa rào bất chợt.",
     coverImageUrl: IMG.xuongMay,
@@ -607,7 +607,7 @@ const TOURS = [
     ],
     excludes: ["Chi phí cá nhân", "Phụ thu phòng đơn", "Phụ thu lễ Tết", "VAT"],
     cancellationPolicy:
-      "Huỷ miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ hotline để được hỗ trợ.",
+      "Huỷ miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ Zalo để được hỗ trợ.",
     packingNotes:
       "Áo chống nắng, mũ, kem chống muỗi, thuốc say sóng, giày bám tốt. Mang theo áo mưa mỏng.",
     coverImageUrl: IMG.gheHang,
@@ -685,7 +685,7 @@ const TOURS = [
     ],
     excludes: ["Đồ uống", "Chi phí cá nhân", "Phụ thu lễ Tết"],
     cancellationPolicy:
-      "Huỷ miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ hotline để được hỗ trợ.",
+      "Huỷ miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ Zalo để được hỗ trợ.",
     packingNotes:
       "Quần áo dài tay, kem chống muỗi, đèn pin, dép quai hậu, thuốc dị ứng. Rừng tràm ẩm và nhiều muỗi vào chiều tối.",
     coverImageUrl: IMG.nhaSan,
@@ -856,7 +856,7 @@ const FAQS = [
   {
     question: "Đặt tour có cần thanh toán trước không?",
     answer:
-      "Không. Website chỉ giữ chỗ, không thu tiền online. Sau khi gửi đơn, nhân viên gọi/Zalo xác nhận và hướng dẫn thanh toán theo thoả thuận.",
+      "Không. Website chỉ giữ chỗ, không thu tiền online. Sau khi gửi đơn, nhân viên sẽ nhắn Zalo xác nhận và hướng dẫn thanh toán theo thoả thuận.",
     category: "booking",
     placement: "contact",
     sortOrder: 6,
@@ -864,7 +864,7 @@ const FAQS = [
   {
     question: "Có thể huỷ đơn đã đặt không?",
     answer:
-      "Có. Vào trang Tra cứu đơn, nhập mã đơn và số điện thoại để huỷ. Bạn có thể tự huỷ trước 3 ngày khởi hành; sát ngày hơn vui lòng gọi hotline. Vì chưa thanh toán online, việc hoàn cọc (nếu có) do bộ phận đặt tour xử lý.",
+      "Có. Vào trang Tra cứu đơn, nhập mã đơn và số điện thoại để huỷ. Bạn có thể tự huỷ trước 3 ngày khởi hành; sát ngày hơn vui lòng nhắn Zalo. Vì chưa thanh toán online, việc hoàn cọc (nếu có) do bộ phận đặt tour xử lý.",
     category: "booking",
     placement: "contact",
     sortOrder: 7,
@@ -879,7 +879,7 @@ const FAQS = [
   {
     question: "Quy trình giữ chỗ và đặt cọc diễn ra như thế nào?",
     answer:
-      "Bạn điền thông tin liên hệ và chọn chuyến mong muốn; website chưa thu tiền online. Trong thời gian giữ chỗ 24 giờ, nhân viên sẽ gọi hoặc nhắn Zalo để xác nhận và hướng dẫn đặt cọc. Đơn được xác nhận sau khi hoàn tất bước này.",
+      "Bạn điền thông tin liên hệ và chọn chuyến mong muốn; website chưa thu tiền online. Trong thời gian giữ chỗ 24 giờ, nhân viên sẽ nhắn Zalo để xác nhận và hướng dẫn đặt cọc. Đơn được xác nhận sau khi hoàn tất bước này.",
     category: "booking",
     placement: "home",
     sortOrder: 9,
@@ -895,7 +895,7 @@ const FAQS = [
   {
     question: "Có thể hủy hoặc dời lịch không?",
     answer:
-      "Bạn có thể tự hủy trước 3 ngày khởi hành hoặc liên hệ hotline nếu sát ngày. Việc dời lịch được hỗ trợ miễn phí; nhân viên sẽ kiểm tra chỗ trống và hướng dẫn thủ tục.",
+      "Bạn có thể tự hủy trước 3 ngày khởi hành hoặc liên hệ Zalo nếu sát ngày. Việc dời lịch được hỗ trợ miễn phí; nhân viên sẽ kiểm tra chỗ trống và hướng dẫn thủ tục.",
     category: "booking",
     placement: "home",
     sortOrder: 11,
@@ -903,7 +903,7 @@ const FAQS = [
   {
     question: "Đón khách ở đâu?",
     answer:
-      "Khách được đón tại trung tâm Quận 1 hoặc Bến xe Miền Tây. Điểm đón cụ thể sẽ được xác nhận qua điện thoại/Zalo trước ngày khởi hành.",
+      "Khách được đón tại trung tâm Quận 1 hoặc Bến xe Miền Tây. Điểm đón cụ thể sẽ được xác nhận qua Zalo trước ngày khởi hành.",
     category: "transport",
     placement: "home",
     sortOrder: 12,
@@ -926,14 +926,13 @@ const MEDIA = [
 ];
 
 // ---------------------------------------------------------------------------
-// CẤU HÌNH SITE (thay hotline/Zalo thật trước khi go-live)
+// CẤU HÌNH SITE (thay Zalo thật trước khi go-live)
 // ---------------------------------------------------------------------------
 const SETTINGS = {
   site: {
     name: "Xuôi Miền Sông Nước",
     slogan: "Xuôi dòng về miền Tây, chạm cực Nam Tổ quốc",
-    hotline: "0900 000 000",
-    zalo: "0900000000",
+    zalo: "0335052506",
     email: "hello@xuoiemiensongnuoc.vn",
     address: "TP. Hồ Chí Minh",
     workingHours: "08:00 – 20:00 hằng ngày",
@@ -948,7 +947,7 @@ const SETTINGS = {
     titleTemplate: "%s | Xuôi Miền Sông Nước",
     defaultTitle: "Xuôi Miền Sông Nước – Tour miền Tây, U Minh Hạ, Đất Mũi",
     defaultDescription:
-      "Tour miền Tây từ Sài Gòn: chợ nổi Cái Răng, rừng tràm U Minh Hạ, mốc toạ độ Đất Mũi. Đặt giữ chỗ online, xác nhận qua điện thoại/Zalo.",
+      "Tour miền Tây từ Sài Gòn: chợ nổi Cái Răng, rừng tràm U Minh Hạ, mốc toạ độ Đất Mũi. Đặt giữ chỗ online, xác nhận qua Zalo.",
     ogImage: IMG.hoangHon,
   },
   booking: {
@@ -957,7 +956,7 @@ const SETTINGS = {
     holdHours: 24,
     cancelCutoffDays: 3,
     cancellationPolicy:
-      "Huỷ miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ hotline để được hỗ trợ. Trường hợp bất khả kháng được bảo lưu hoặc hoàn theo thoả thuận.",
+      "Huỷ miễn phí trước 3 ngày khởi hành. Sát ngày hơn, vui lòng liên hệ Zalo để được hỗ trợ. Trường hợp bất khả kháng được bảo lưu hoặc hoàn theo thoả thuận.",
   },
 };
 

@@ -5,7 +5,7 @@ import {
   ChevronRight,
   Info,
   MapPin,
-  Phone,
+  MessageCircle,
   Utensils,
 } from "lucide-react";
 import { CuisineCard } from "@/components/cuisines/cuisine-card";
@@ -339,11 +339,13 @@ export default async function CuisineDetailPage({
               {tours[0] ? "Đặt giữ chỗ" : "Xem các hành trình"}
             </Link>
             <a
-              href={siteSettings.hotlineHref}
+              href={siteSettings.zaloHref}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-ink transition-colors hover:text-clay"
             >
-              <Phone aria-hidden="true" className="size-4 text-sage" />
-              {siteSettings.hotline}
+              <MessageCircle aria-hidden="true" className="size-4 text-sage" />
+              Zalo: {siteSettings.zalo}
             </a>
           </div>
         </div>

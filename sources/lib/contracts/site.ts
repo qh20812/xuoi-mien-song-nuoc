@@ -2,8 +2,7 @@ export type SiteSettings = {
   name: string;
   tagline: string;
   description: string;
-  hotline: string;
-  hotlineHref: string;
+  zalo: string;
   zaloHref: string;
   email: string;
   emailHref: string;

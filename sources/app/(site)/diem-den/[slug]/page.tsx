@@ -140,7 +140,7 @@ export default async function DestinationDetailPage({
                   Ghi chú di chuyển
                 </dt>
                 <dd className="mt-1 text-sm leading-6 text-ink">
-                  {destination.travelNote || "Liên hệ hotline để được tư vấn lịch trình."}
+                  {destination.travelNote || "Liên hệ Zalo để được tư vấn lịch trình."}
                 </dd>
               </div>
             </div>

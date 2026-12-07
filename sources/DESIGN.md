@@ -172,7 +172,7 @@ Base unit: `4px`.
 
 - Cao `72px` desktop, `64px` mobile.
 - Nền Sương aqua hoặc trong suốt trên hero nếu độ tương phản đủ; khi sticky chuyển sang `--surface`.
-- Trái: badge logo + wordmark (tagline chỉ hiện từ `xl`). Giữa: Tour, Điểm đến, Ẩm thực, Kinh nghiệm, Tra cứu đơn. Phải: hotline/Zalo dạng text link nhỏ (từ `2xl`) và CTA “Đặt tour”.
+- Trái: badge logo + wordmark (tagline chỉ hiện từ `xl`). Giữa: Tour, Điểm đến, Ẩm thực, Kinh nghiệm, Tra cứu đơn. Phải: Zalo dạng text link nhỏ (từ `2xl`) và CTA “Đặt tour”.
 - Item đang active: chữ Mực nước + gạch chân `2px` màu Nước sâu, `aria-current="page"`; hover cũng chạy gạch chân từ giữa ra, 300ms.
 - Mobile: wordmark, nút gọi/Zalo dạng icon có label ẩn, menu mở toàn màn hình; item active có chấm aqua.
 - Không dùng hamburger quá nhỏ; touch target tối thiểu `44 × 44px`.
@@ -284,7 +284,7 @@ Luôn có text, không truyền đạt chỉ bằng màu.
 
 - Nền Mực nước, chữ trắng aqua.
 - Cột: thương hiệu + mô tả ngắn; liên kết khám phá; thông tin liên hệ; chính sách.
-- Hotline/Zalo rõ nhưng không tạo cảm giác khẩn cấp.
+- Zalo rõ nhưng không tạo cảm giác khẩn cấp.
 - Không đặt CTA accent lớn trong footer; footer là nơi kết thúc, không cạnh tranh với booking.
 
 ---
@@ -293,15 +293,16 @@ Luôn có text, không truyền đạt chỉ bằng màu.
 
 ### Hero trang chủ
 
-- Bố cục bất đối xứng: text `52%` bên trái, ảnh dọc `48%` bên phải; không đặt chữ đè ảnh.
-- Nền Sương aqua, có thể có đường kẻ mảnh ngăn cách hai vùng.
+- Hero full-bleed: video nền phủ toàn section, nội dung text nằm trên, không chia 2 cột ảnh.
+- Nền: video `muted loop playsInline` + poster; video làm mờ `2px`, scale `1.02`, phủ `bg-ink/65`; hero dùng chữ sáng (`surface`), CTA teal thêm viền sáng để tách nền. Không dùng overlay sáng toàn màn hình.
 - Eyebrow: `SÀI GÒN · U MINH HẠ · ĐẤT MŨI CÀ MAU`.
 - H1: “Xuôi **miền sông nước**”.
-- Signature: một ảnh nhỏ tỉ lệ dọc `1:2.4` chen trực tiếp giữa các từ trong H1 như dấu chấm câu thị giác; ảnh không che chữ và có alt rỗng nếu chỉ trang trí.
-- Trên mobile, ảnh inline chuyển xuống dưới H1 thành dải ảnh ngắn; không cố giữ inline.
-- Một CTA primary “Đặt tour ngay”; text link “Xem hành trình”.
-- Dưới hero là dải thông tin theo đường kẻ mảnh, không phải 3 card nổi: “Khởi hành từ TP.HCM”, “Giữ chỗ tối đa 24 giờ”, “Tư vấn qua điện thoại/Zalo”.
-- Không dùng overlay tối trên ảnh, không dùng chữ căn giữa toàn bộ hero, không có “scroll to explore”.
+- Text nổi một lần khi vào trang: H1 `translateY(18px) → 0` trong 900ms (không đổi opacity vì đang typing); mô tả fade + `translateY(16px) → 0` sau khi H1 gõ xong.
+- Một CTA primary “Đặt giữ chỗ”; text link “Xem hành trình”.
+- Dưới hero là dải thông tin theo đường kẻ mảnh, không phải 3 card nổi: “Khởi hành từ TP.HCM”, “Giữ chỗ tối đa 24 giờ”, “Tư vấn qua Zalo”.
+- Không dùng chữ căn giữa toàn bộ hero, không có “scroll to explore”.
+- `prefers-reduced-motion`: chỉ hiện poster, không mount video, không chạy hiệu ứng nổi/typing.
+- Video nền phải là bản web-optimized (H.264 MP4, 960×540 hoặc thấp hơn, ≤ 5 MB cho loop 15s).
 
 ### Signature xuyên suốt
 
@@ -381,7 +382,7 @@ Quy tắc UI:
 - Ảnh lớn có caption thật, không dùng ảnh trang trí vô nghĩa.
 - CTA đặt tour xuất hiện sau nội dung, không chen vào mọi đoạn.
 - Bài viết có ngày cập nhật, tác giả/nhà điều hành nếu có dữ liệu thật.
-- Trang liên hệ có form ngắn, hotline/Zalo và địa chỉ thật khi được cung cấp.
+- Trang liên hệ có form ngắn, Zalo và địa chỉ thật khi được cung cấp.
 
 ---
 
@@ -421,6 +422,8 @@ Quy tắc UI:
 - Button active: dịch xuống `1px` hoặc scale `0.99`.
 - Section reveal: opacity + translateY `16px`, stagger `60ms`, không mount toàn bộ cùng lúc.
 - Typing H1 hero: gõ một lần từng ký tự, `45ms/ký tự`, caret nhấp 3 nhịp rồi tắt; không lặp lại. Giảm chuyển động thì hiện đủ chữ, không caret.
+- Hero video: chỉ chạy khi không giảm chuyển động và không bật save-data; poster luôn hiện phía sau; không audio, không controls. Scrim `ink/65` phải giữ tương phản chữ sáng ≥ AA.
+- Hero text nổi một lần khi vào (H1 lift 900ms, mô tả fade+lift sau đó); không float lặp.
 - Nav active/hover: gạch chân `2px` chạy từ giữa ra trong `300ms`; active giữ nguyên, không đổi weight để tránh layout shift.
 - Không dùng animation vô hạn gây phân tâm trên hero, giá hoặc CTA.
 - Chỉ animate `transform` và `opacity`; không animate `top`, `left`, `width`, `height`.
@@ -445,7 +448,7 @@ Khi Stitch cần nội dung, dùng dữ liệu thật từ `prisma/seed.mjs`, kh
 - `XMSN-3N2D` — Sài Gòn – Cần Thơ – Đất Mũi (3N2Đ), giá từ `3.190.000 ₫`.
 - `XMSN-2N1D` — Trải nghiệm U Minh Hạ (2N1Đ), giá từ `1.890.000 ₫`.
 - Điểm đến tiêu biểu: Chợ nổi Cái Răng, Vườn quốc gia U Minh Hạ, Mũi Cà Mau, Nhà công tử Bạc Liêu, Chùa Dơi, Cánh đồng quạt gió Bạc Liêu.
-- Không tự tạo review, rating, số lượt khách, giải thưởng hoặc hotline nếu chưa có dữ liệu.
+- Không tự tạo review, rating, số lượt khách, giải thưởng hoặc số Zalo nếu chưa có dữ liệu.
 
 ### Nghiệp vụ không được thiết kế sai
 
@@ -537,7 +540,7 @@ Sau khi trang chủ được duyệt, dùng chính trang chủ làm visual refer
 - [ ] Không có UI thanh toán.
 - [ ] Tra cứu yêu cầu cả mã đơn và số điện thoại.
 - [ ] Em bé được ghi rõ miễn phí nhưng vẫn tính chỗ.
-- [ ] Không bịa review, rating, hotline hoặc số liệu.
+- [ ] Không bịa review, rating, số Zalo hoặc số liệu.
 - [ ] Ảnh đúng địa danh, có alt text.
 - [ ] Tiếng Việt có dấu, không lorem ipsum.
 - [ ] Font hỗ trợ đầy đủ dấu tiếng Việt.

@@ -10,7 +10,7 @@ import { ProgramIntroSection } from "@/components/home/program-intro-section";
 import { PromiseStrip } from "@/components/home/promise-strip";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { homePageData } from "@/lib/fixtures/home";
-import { closingImage, heroImage } from "@/lib/fixtures/home-media";
+import { closingImage, heroMedia } from "@/lib/fixtures/home-media";
 import { siteSettings } from "@/lib/fixtures/site";
 import { listHomeCuisines } from "@/server/content/public-cuisines";
 import { listHomeDestinations } from "@/server/content/public-destinations";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     absolute: "Xuôi Miền Sông Nước – Mùa 5 | U Minh Hạ – Đất Mũi",
   },
   description:
-    "Mùa 5: 3 ngày 2 đêm khám phá U Minh Hạ – Đất Mũi Cà Mau. Tour miền Tây từ Sài Gòn: chợ nổi Cái Răng, rừng tràm, mốc tọa độ cực Nam. Đặt giữ chỗ online, xác nhận qua điện thoại/Zalo.",
+    "Mùa 5: 3 ngày 2 đêm khám phá U Minh Hạ – Đất Mũi Cà Mau. Tour miền Tây từ Sài Gòn: chợ nổi Cái Răng, rừng tràm, mốc tọa độ cực Nam. Đặt giữ chỗ online, xác nhận qua Zalo.",
 };
 
 export default async function HomePage() {
@@ -33,7 +33,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroSection image={heroImage} />
+      <HeroSection media={heroMedia} />
       <ProgramIntroSection />
       <PromiseStrip />
       <FeaturedToursSection tours={homePageData.tours} />

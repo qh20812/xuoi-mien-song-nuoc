@@ -79,7 +79,7 @@ async function cancelRecord(
     if (daysLeft < settings.cancelCutoffDays) {
       throw new BookingError(
         "CANCEL_TOO_LATE",
-        `Đã quá hạn tự huỷ (phải huỷ trước ${settings.cancelCutoffDays} ngày khởi hành). Vui lòng liên hệ hotline để được hỗ trợ.`,
+        `Đã quá hạn tự huỷ (phải huỷ trước ${settings.cancelCutoffDays} ngày khởi hành). Vui lòng liên hệ Zalo để được hỗ trợ.`,
         409,
         {
           cutoffDays: settings.cancelCutoffDays,

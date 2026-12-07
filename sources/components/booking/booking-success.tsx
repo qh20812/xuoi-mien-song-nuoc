@@ -12,7 +12,6 @@ import {
   Copy,
   MapPin,
   MessageCircle,
-  Phone,
   User,
   Users,
 } from "lucide-react";
@@ -104,7 +103,7 @@ export function BookingSuccess({
             Chỗ của bạn đang được giữ
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-sage">
-            Nhân viên sẽ liên hệ qua điện thoại hoặc Zalo để xác nhận lịch trình,
+            Nhân viên sẽ liên hệ qua Zalo để xác nhận lịch trình,
             điểm đón và hướng dẫn đặt cọc. Đơn chỉ được xác nhận sau khi hoàn tất
             bước này.
           </p>
@@ -346,7 +345,7 @@ export function BookingSuccess({
               <p className="mt-4 border-t border-line pt-4 text-xs leading-5 text-sage">
                 {success.canCancel
                   ? `Có thể tự hủy trước ngày ${formatLongDateVN(success.cancellationDeadline)}.`
-                  : "Đã quá hạn tự hủy, vui lòng liên hệ hotline để được hỗ trợ."}
+                  : "Đã quá hạn tự hủy, vui lòng liên hệ Zalo để được hỗ trợ."}
               </p>
             </div>
           </section>
@@ -362,14 +361,7 @@ export function BookingSuccess({
               Liên hệ điều phối viên để thay đổi điểm đón, nhu cầu ăn uống hoặc kiểm
               tra tình trạng đơn.
             </p>
-            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <a
-                href={settings.hotlineHref}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] border border-white/15 px-3 text-sm font-semibold text-surface transition-colors hover:bg-white/10"
-              >
-                <Phone aria-hidden="true" className="size-4 text-aqua" />
-                {settings.hotline}
-              </a>
+            <div className="mt-4 grid grid-cols-1 gap-2">
               <a
                 href={settings.zaloHref}
                 target="_blank"
@@ -377,7 +369,7 @@ export function BookingSuccess({
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] bg-clay px-3 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
               >
                 <MessageCircle aria-hidden="true" className="size-4" />
-                Nhắn Zalo
+                Zalo: {settings.zalo}
               </a>
             </div>
             <p className="mt-3 text-center text-xs text-surface/50">

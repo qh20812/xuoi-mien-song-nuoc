@@ -132,12 +132,14 @@ export function LookupForm({
         <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
         <p>
           Cần nhập đúng cả mã đơn và số điện thoại đã dùng khi đặt chỗ. Nếu quên mã,
-          vui lòng gọi{" "}
+          vui lòng nhắn Zalo{" "}
           <a
-            href={settings.hotlineHref}
+            href={settings.zaloHref}
+            target="_blank"
+            rel="noreferrer"
             className="font-semibold text-ink underline underline-offset-2 hover:text-clay"
           >
-            {settings.hotline}
+            {settings.zalo}
           </a>
           .
         </p>

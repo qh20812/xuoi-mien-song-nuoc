@@ -128,7 +128,7 @@ export function OrderLookup({ settings }: OrderLookupProps) {
       setCancelError(
         error instanceof OrderApiError
           ? error.message
-          : "Không thể hủy đơn lúc này. Vui lòng thử lại hoặc gọi hotline.",
+          : "Không thể hủy đơn lúc này. Vui lòng thử lại hoặc nhắn Zalo.",
       );
     } finally {
       setCancelSubmitting(false);
@@ -285,14 +285,16 @@ export function OrderLookup({ settings }: OrderLookupProps) {
               Hỗ trợ trực tiếp
             </h3>
             <p className="mt-1 text-xs leading-5 text-sage">
-              Gọi{" "}
+              Nhắn Zalo{" "}
               <a
-                href={settings.hotlineHref}
+                href={settings.zaloHref}
+                target="_blank"
+                rel="noreferrer"
                 className="font-semibold text-ink underline underline-offset-2"
               >
-                {settings.hotline}
+                {settings.zalo}
               </a>{" "}
-              hoặc nhắn Zalo khi cần thay đổi.
+              khi cần thay đổi.
             </p>
           </div>
         </div>

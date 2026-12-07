@@ -222,7 +222,7 @@ export function LookupResult({ order, onRequestCancel }: LookupResultProps) {
                   ? "Đơn đã hết hạn giữ chỗ"
                   : order.cancellation.canCancel
                     ? `Có thể tự hủy đến hết ngày ${formatLongDateVN(order.cancellation.deadline)}.`
-                    : "Đã quá hạn tự hủy, vui lòng liên hệ hotline."}
+                    : "Đã quá hạn tự hủy, vui lòng liên hệ Zalo."}
             </p>
             <p className="mt-1 text-sm leading-6 text-sage">
               {isCancelled && order.cancelReason

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Mail, Phone, Utensils } from "lucide-react";
+import { ChevronRight, Mail, MessageCircle, Utensils } from "lucide-react";
 import { CuisineCatalog } from "@/components/cuisines/cuisine-catalog";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -195,11 +195,13 @@ export default async function CuisineListingPage() {
             </p>
             <div className="mt-5 flex flex-col gap-3 border-t border-line pt-5">
               <a
-                href={siteSettings.hotlineHref}
+                href={siteSettings.zaloHref}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-clay"
               >
-                <Phone aria-hidden="true" className="size-4 text-sage" />
-                {siteSettings.hotline}
+                <MessageCircle aria-hidden="true" className="size-4 text-sage" />
+                Zalo: {siteSettings.zalo}
               </a>
               <a
                 href={siteSettings.emailHref}

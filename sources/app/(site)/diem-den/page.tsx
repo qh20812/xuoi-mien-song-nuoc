@@ -109,10 +109,12 @@ export default async function DestinationListingPage() {
               Xem các tuyến tour
             </Link>
             <a
-              href={siteSettings.hotlineHref}
+              href={siteSettings.zaloHref}
+              target="_blank"
+              rel="noreferrer"
               className="text-sm font-medium text-surface/80 transition-colors hover:text-surface"
             >
-              Hotline tư vấn: {siteSettings.hotline}
+              Zalo tư vấn: {siteSettings.zalo}
             </a>
           </div>
         </Container>

@@ -101,7 +101,7 @@ export function toOrderDto(
             ? "Đơn đã hết hạn giữ chỗ."
             : canCustomerCancel(order, cutoffDays)
               ? `Có thể tự huỷ đến hết ngày ${cancelDeadline(order.departure.departureDate, cutoffDays)}.`
-              : "Đã quá hạn tự huỷ, vui lòng liên hệ hotline.",
+              : "Đã quá hạn tự huỷ, vui lòng liên hệ Zalo.",
     },
     holdExpiresAt: isoOrNull(order.holdExpiresAt),
     createdAt: order.createdAt.toISOString(),

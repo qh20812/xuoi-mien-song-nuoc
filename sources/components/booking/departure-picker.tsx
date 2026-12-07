@@ -16,7 +16,7 @@ export function DeparturePicker({
   if (departures.length === 0) {
     return (
       <p className="rounded-[10px] border border-line bg-surface-warm/60 p-4 text-sm text-sage">
-        Tour này đang cập nhật lịch khởi hành. Vui lòng liên hệ hotline để được hỗ trợ.
+        Tour này đang cập nhật lịch khởi hành. Vui lòng liên hệ Zalo để được hỗ trợ.
       </p>
     );
   }

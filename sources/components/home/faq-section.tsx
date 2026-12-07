@@ -1,4 +1,4 @@
-import { ChevronDown, MessageCircle, Phone } from "lucide-react";
+import { ChevronDown, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { FaqData } from "@/lib/contracts/home";
@@ -29,15 +29,17 @@ export function FaqSection({ faqs, settings }: FaqSectionProps) {
               Cần hỗ trợ riêng?
             </span>
             <p className="mt-1 text-sm leading-6 text-sage">
-              Nhân viên điều phối hỗ trợ qua điện thoại và Zalo.
+              Nhân viên điều phối hỗ trợ qua Zalo.
             </p>
             <div className="mt-4 flex flex-col gap-2">
               <a
-                href={settings.hotlineHref}
+                href={settings.zaloHref}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-clay transition-colors hover:text-clay-hover"
               >
-                <Phone aria-hidden="true" className="size-4" />
-                Gọi {settings.hotline}
+                <MessageCircle aria-hidden="true" className="size-4" />
+                Zalo: {settings.zalo}
               </a>
               <a
                 href={settings.zaloHref}

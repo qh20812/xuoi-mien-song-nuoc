@@ -134,15 +134,15 @@ export default async function AdminSettingsPage({
       <section className="rounded-xl border border-line bg-surface-warm/60 p-4 md:p-5">
         <h2 className="text-[14px] font-semibold text-ink">Thông tin thương hiệu</h2>
         <p className="mt-1 text-[12px] leading-6 text-sage">
-          Tên site, hotline, Zalo, email và địa chỉ đang đọc từ fixture
+          Tên site, Zalo, email và địa chỉ đang đọc từ fixture
           (<code className="rounded bg-surface px-1 py-0.5">lib/fixtures/site.ts</code>),
           không đọc từ database — sửa ở đây sẽ không đổi nội dung công khai. Bản
           đang dùng:
         </p>
         <dl className="mt-3 grid grid-cols-1 gap-2 text-[13px] sm:grid-cols-2">
           <div>
-            <dt className="text-[12px] text-sage">Hotline</dt>
-            <dd className="text-ink">{siteSettings.hotline}</dd>
+            <dt className="text-[12px] text-sage">Zalo</dt>
+            <dd className="text-ink">{siteSettings.zalo}</dd>
           </div>
           <div>
             <dt className="text-[12px] text-sage">Email</dt>

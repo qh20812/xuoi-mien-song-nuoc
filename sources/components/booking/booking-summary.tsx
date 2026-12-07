@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CalendarDays, MapPin, MessageCircle, Phone, Users } from "lucide-react";
+import { CalendarDays, MapPin, MessageCircle, Users } from "lucide-react";
 import { calculateBookingPreview } from "@/lib/booking/preview";
 import type {
   BookingGuestCounts,
@@ -145,11 +145,13 @@ export function BookingSummary({
 
       <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4 text-sm">
         <a
-          href={settings.hotlineHref}
+          href={settings.zaloHref}
+          target="_blank"
+          rel="noreferrer"
           className="inline-flex min-h-10 items-center gap-2 font-medium text-ink transition-colors hover:text-clay"
         >
-          <Phone aria-hidden="true" className="size-4 text-sage" />
-          {settings.hotline}
+          <MessageCircle aria-hidden="true" className="size-4 text-sage" />
+          Zalo: {settings.zalo}
         </a>
         <a
           href={settings.zaloHref}

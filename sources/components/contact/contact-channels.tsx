@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/contracts/site";
 
 type ContactChannelsProps = {
@@ -14,16 +14,18 @@ export function ContactChannels({ settings }: ContactChannelsProps) {
           Kênh liên hệ trực tiếp
         </span>
         <h2 className="mt-1 font-display text-xl font-semibold text-ink">
-          Hotline & Zalo
+          Zalo
         </h2>
 
         <div className="mt-4 rounded-[12px] bg-surface-warm p-4">
-          <span className="block text-xs text-sage">Hotline / Zalo</span>
+          <span className="block text-xs text-sage">Zalo</span>
           <a
-            href={settings.hotlineHref}
+            href={settings.zaloHref}
+            target="_blank"
+            rel="noreferrer"
             className="mt-1 block font-mono text-2xl font-semibold text-ink transition-colors hover:text-clay"
           >
-            {settings.hotline}
+            {settings.zalo}
           </a>
           <span className="mt-1 block text-xs text-sage">
             Hỗ trợ Zalo {settings.supportHours}
@@ -39,13 +41,6 @@ export function ContactChannels({ settings }: ContactChannelsProps) {
           >
             <MessageCircle aria-hidden="true" className="size-4" />
             Nhắn Zalo
-          </a>
-          <a
-            href={settings.hotlineHref}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] border border-line bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-warm"
-          >
-            <Phone aria-hidden="true" className="size-4 text-sage" />
-            Gọi điện
           </a>
         </div>
 

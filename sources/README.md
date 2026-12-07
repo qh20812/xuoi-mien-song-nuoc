@@ -413,7 +413,7 @@ Lưu ý production:
 
 1. Đổi mật khẩu admin mặc định (`admin@xuoiemiensongnuoc.vn` / `Xmsn@2026`) — đăng nhập
    rồi vào `/admin/account`.
-2. Thay hotline/Zalo placeholder trong bảng `settings`
+2. Thay Zalo placeholder trong bảng `settings`
    (`0900 000 000` / `0900000000`).
 3. Đặt `AUTH_SECRET`, `IP_HASH_SALT` thật; bật HTTPS.
 4. Job định kỳ: VPS dùng systemd timer; Vercel dùng `vercel.json` (daily) +

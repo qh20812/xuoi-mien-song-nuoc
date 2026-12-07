@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, MessageCircle, Phone, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import type { NavigationItem, SiteSettings } from "@/lib/contracts/site";
 import { cn } from "@/lib/utils";
@@ -96,20 +96,13 @@ export function MobileNavigation({
 
             <div className="mt-6 flex flex-col gap-3 text-sm text-sage">
               <a
-                href={settings.hotlineHref}
-                className="inline-flex min-h-11 items-center gap-3 hover:text-ink"
-              >
-                <Phone aria-hidden="true" className="size-4 text-clay" />
-                Hotline: {settings.hotline}
-              </a>
-              <a
                 href={settings.zaloHref}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-11 items-center gap-3 hover:text-ink"
               >
                 <MessageCircle aria-hidden="true" className="size-4 text-clay" />
-                Zalo · {settings.supportHours}
+                Zalo: {settings.zalo}
               </a>
             </div>
           </nav>

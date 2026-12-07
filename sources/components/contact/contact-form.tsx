@@ -88,7 +88,7 @@ export function ContactForm() {
       setSubmitted(true);
     } catch {
       setServerError(
-        "Không thể gửi lời nhắn lúc này. Vui lòng thử lại hoặc gọi hotline.",
+        "Không thể gửi lời nhắn lúc này. Vui lòng thử lại hoặc nhắn Zalo.",
       );
     } finally {
       setSubmitting(false);
@@ -104,8 +104,7 @@ export function ContactForm() {
         Gửi lời nhắn cho đội ngũ
       </h2>
       <p className="mt-2 max-w-xl text-sm leading-6 text-sage">
-        Điền thông tin cần hỗ trợ. Nhân viên sẽ liên hệ lại qua điện thoại hoặc
-        Zalo.
+        Điền thông tin cần hỗ trợ. Nhân viên sẽ liên hệ lại qua Zalo.
       </p>
 
       {submitted ? (
@@ -123,7 +122,7 @@ export function ContactForm() {
               Đã gửi lời nhắn
             </span>
             <p className="mt-1 text-sm leading-6 text-sage">
-              Nhân viên sẽ liên hệ lại qua điện thoại hoặc Zalo để trao đổi chi
+              Nhân viên sẽ liên hệ lại qua Zalo để trao đổi chi
               tiết.
             </p>
           </div>

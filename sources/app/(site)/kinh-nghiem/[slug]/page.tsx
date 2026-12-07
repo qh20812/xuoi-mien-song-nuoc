@@ -7,7 +7,6 @@ import {
   ChevronRight,
   Clock3,
   MessageCircle,
-  Phone,
 } from "lucide-react";
 import { ArticleBody } from "@/components/posts/article-body";
 import { ArticleToc } from "@/components/posts/article-toc";
@@ -214,11 +213,13 @@ export default async function ExperienceDetailPage({
             </p>
             <div className="mt-3 flex flex-col gap-2">
               <a
-                href={siteSettings.hotlineHref}
+                href={siteSettings.zaloHref}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-clay"
               >
-                <Phone aria-hidden="true" className="size-4 text-sage" />
-                {siteSettings.hotline}
+                <MessageCircle aria-hidden="true" className="size-4 text-sage" />
+                Zalo: {siteSettings.zalo}
               </a>
               <a
                 href={siteSettings.zaloHref}

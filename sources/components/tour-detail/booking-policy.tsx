@@ -40,7 +40,7 @@ export function BookingPolicy({ settings }: BookingPolicyProps) {
           </h3>
           <p className="mt-2 text-sm leading-6 text-sage">
             Hủy trước ít nhất {cancelCutoffDays} ngày: miễn phí và hoàn 100% tiền
-            cọc. Trong vòng {cancelCutoffDays} ngày, vui lòng liên hệ hotline; khoản
+            cọc. Trong vòng {cancelCutoffDays} ngày, vui lòng liên hệ Zalo; khoản
             hoàn được tính theo chi phí thực tế đã phát sinh.
           </p>
         </div>

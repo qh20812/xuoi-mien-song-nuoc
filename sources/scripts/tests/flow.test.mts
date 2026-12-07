@@ -192,7 +192,7 @@ test("cấu hình settings trong DB chảy vào cấu hình UI (B5)", async () =
     assert.equal(settings.booking.maxGuestsPerOrder, 15);
 
     // Nội dung thương hiệu vẫn lấy từ fixture, không đọc DB.
-    assert.ok(settings.hotline.length > 0);
+    assert.ok(settings.zalo.length > 0);
 
     // Giá trị rác do admin nhập phải bị kẹp về khoảng an toàn.
     await createTestSettings(prisma, {

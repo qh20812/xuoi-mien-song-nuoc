@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import type { SiteSettings } from "@/lib/contracts/site";
 
@@ -96,22 +96,13 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
             <ul className="flex flex-col gap-3 text-sm text-surface/70">
               <li>
                 <a
-                  href={settings.hotlineHref}
-                  className="inline-flex items-start gap-2.5 transition-colors hover:text-surface"
-                >
-                  <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-aqua" />
-                  {settings.hotline}
-                </a>
-              </li>
-              <li>
-                <a
                   href={settings.zaloHref}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-start gap-2.5 transition-colors hover:text-surface"
                 >
                   <MessageCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-aqua" />
-                  Zalo · {settings.supportHours}
+                  Zalo: {settings.zalo}
                 </a>
               </li>
               <li>

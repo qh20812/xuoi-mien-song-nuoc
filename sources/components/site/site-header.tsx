@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MessageCircle, Phone } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import logo from "@/public/logo-xuoi-mien-song-nuoc.png";
 import { Container } from "@/components/ui/container";
 import { buttonVariants } from "@/components/ui/button";
@@ -44,20 +44,13 @@ export function SiteHeader({ navigation, settings }: SiteHeaderProps) {
 
         <div className="flex items-center gap-3">
           <a
-            href={settings.hotlineHref}
-            className="hidden min-h-11 items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-clay 2xl:flex"
-          >
-            <Phone aria-hidden="true" className="size-4 text-sage" />
-            Hotline: {settings.hotline}
-          </a>
-          <a
             href={settings.zaloHref}
             target="_blank"
             rel="noreferrer"
             className="hidden min-h-11 items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-clay 2xl:flex"
           >
             <MessageCircle aria-hidden="true" className="size-4 text-sage" />
-            Zalo
+            Zalo: {settings.zalo}
           </a>
           <Link
             href="/dat-tour"

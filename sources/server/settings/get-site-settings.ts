@@ -1,7 +1,7 @@
 /**
  * Cấu hình site cho các trang public.
  *
- * Nội dung thương hiệu (tên, hotline, Zalo, địa chỉ) vẫn lấy từ fixture, còn
+ * Nội dung thương hiệu (tên, Zalo, địa chỉ) vẫn lấy từ fixture, còn
  * nhóm `booking` đọc từ bảng `settings` để UI và server dùng chung một nguồn —
  * admin đổi `holdHours`/`cancelCutoffDays`/`maxGuestsPerOrder` thì UI đổi theo.
  */

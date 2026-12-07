@@ -72,14 +72,16 @@ export function NotFoundContent() {
                 ))}
               </ul>
               <p className="mt-2 text-sm leading-6 text-sage">
-                Cần người điều phối? Gọi{" "}
+                Cần người điều phối? Nhắn Zalo{" "}
                 <a
-                  href={siteSettings.hotlineHref}
+                  href={siteSettings.zaloHref}
+                  target="_blank"
+                  rel="noreferrer"
                   className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
                 >
-                  {siteSettings.hotline}
-                </a>{" "}
-                hoặc nhắn Zalo, hỗ trợ {siteSettings.supportHours}.
+                  {siteSettings.zalo}
+                </a>
+                , hỗ trợ {siteSettings.supportHours}.
               </p>
             </div>
           </div>
