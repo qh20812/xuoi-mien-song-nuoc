@@ -16,7 +16,7 @@ export function PostCard({ post, variant }: PostCardProps) {
 
   const meta = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-sage">
-      <span className="rounded-full bg-surface-warm px-2.5 py-1 font-medium text-ink">
+      <span className="rounded-full border border-white/40 bg-white/35 px-2.5 py-1 font-medium text-ink">
         {post.topicLabel}
       </span>
       <span className="inline-flex items-center gap-1.5">
@@ -33,7 +33,7 @@ export function PostCard({ post, variant }: PostCardProps) {
   const image = (
     <div
       className={cn(
-        "relative overflow-hidden bg-surface-warm",
+        "relative overflow-hidden bg-surface-warm/40",
         isLead ? "aspect-[4/3] lg:h-full lg:min-h-[440px] lg:aspect-auto" : "aspect-[16/9]",
       )}
     >
@@ -50,7 +50,7 @@ export function PostCard({ post, variant }: PostCardProps) {
 
   if (isLead) {
     return (
-      <article className="group overflow-hidden rounded-[22px] border border-line bg-surface shadow-river-card transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35">
+      <article className="glass-regular group overflow-hidden rounded-[24px] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <Link
             href={articleHref}
@@ -86,7 +86,7 @@ export function PostCard({ post, variant }: PostCardProps) {
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35">
+    <article className="glass-static group flex h-full flex-col overflow-hidden rounded-[24px] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80">
       <Link href={articleHref} aria-label={`Đọc ${post.title}`}>
         {image}
       </Link>

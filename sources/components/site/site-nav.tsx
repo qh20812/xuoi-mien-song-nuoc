@@ -28,7 +28,7 @@ export function SiteNav({ navigation }: SiteNavProps) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative inline-flex items-center py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas focus-visible:outline-none",
+                  "group relative inline-flex items-center py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-4 focus-visible:ring-offset-surface focus-visible:outline-none",
                   active ? "text-ink" : "text-sage hover:text-ink",
                 )}
               >

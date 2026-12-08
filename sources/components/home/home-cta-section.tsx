@@ -14,9 +14,9 @@ type HomeCtaSectionProps = {
 
 export function HomeCtaSection({ image, settings }: HomeCtaSectionProps) {
   return (
-    <section className="bg-canvas pb-16 md:pb-24">
+    <section className="pb-16 md:pb-24">
       <Container>
-        <div className="grid grid-cols-1 overflow-hidden rounded-[24px] border border-line bg-surface lg:grid-cols-12">
+        <div className="glass-regular grid grid-cols-1 overflow-hidden rounded-[24px] lg:grid-cols-12">
           <div className="flex flex-col justify-center p-7 md:p-10 lg:col-span-7 lg:p-14">
             <span
               {...revealAttrs(0)}
@@ -57,7 +57,7 @@ export function HomeCtaSection({ image, settings }: HomeCtaSectionProps) {
             </div>
           </div>
 
-          <div className="relative min-h-[320px] border-t border-line lg:col-span-5 lg:min-h-full lg:border-t-0 lg:border-l">
+          <div className="relative min-h-[320px] border-t border-white/30 lg:col-span-5 lg:min-h-full lg:border-t-0 lg:border-l">
             <Image
               src={image.src}
               alt={image.alt}

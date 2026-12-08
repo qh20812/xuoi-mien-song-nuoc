@@ -49,8 +49,8 @@ export function ArticleToc({ sections, compact = false }: ArticleTocProps) {
         className={cn(
           "flex items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 text-sm transition-colors",
           active
-            ? "bg-surface-warm font-semibold text-ink"
-            : "text-sage hover:bg-surface-warm hover:text-ink",
+            ? "bg-white/35 font-semibold text-ink"
+            : "text-sage hover:bg-white/25 hover:text-ink",
         )}
       >
         <span className="truncate">{section.title}</span>
@@ -63,7 +63,7 @@ export function ArticleToc({ sections, compact = false }: ArticleTocProps) {
 
   if (compact) {
     return (
-      <details className="group rounded-[16px] border border-line bg-surface p-4 lg:hidden">
+      <details className="glass-thin group rounded-[20px] p-4 lg:hidden">
         <summary className="flex list-none items-center justify-between gap-3 text-sm font-semibold text-ink">
           <span className="flex items-center gap-2">
             <ListTree aria-hidden="true" className="size-4 text-clay" />
@@ -74,7 +74,7 @@ export function ArticleToc({ sections, compact = false }: ArticleTocProps) {
             className="size-4 text-sage transition-transform group-open:rotate-180"
           />
         </summary>
-        <nav className="mt-3 flex flex-col gap-0.5 border-t border-line pt-3">
+        <nav className="mt-3 flex flex-col gap-0.5 border-t border-white/30 pt-3">
           {links}
         </nav>
       </details>
@@ -82,12 +82,12 @@ export function ArticleToc({ sections, compact = false }: ArticleTocProps) {
   }
 
   return (
-    <div className="hidden rounded-[16px] border border-line bg-surface p-5 lg:block">
+    <div className="glass-static hidden rounded-[20px] p-5 lg:block">
       <h2 className="flex items-center gap-2 text-xs font-semibold tracking-[0.1em] text-ink uppercase">
         <ListTree aria-hidden="true" className="size-4 text-clay" />
         Mục lục bài viết
       </h2>
-      <nav className="mt-3 flex flex-col gap-0.5 border-t border-line pt-3">
+      <nav className="mt-3 flex flex-col gap-0.5 border-t border-white/30 pt-3">
         {links}
       </nav>
     </div>

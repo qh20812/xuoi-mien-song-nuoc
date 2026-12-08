@@ -25,7 +25,7 @@ export function AdminPageHeader({
   titleClassName,
 }: AdminPageHeaderProps) {
   return (
-    <div className="flex flex-col gap-4 border-b border-line pb-5">
+    <div className="flex flex-col gap-4 border-b border-white/30 pb-5">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12px] text-sage">
         {breadcrumb.map((item, index) => (
           <span key={`${item.label}-${index}`} className="flex items-center gap-1.5">

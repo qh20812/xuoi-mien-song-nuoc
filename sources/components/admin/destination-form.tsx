@@ -14,12 +14,12 @@ type DestinationFormProps = {
 };
 
 const fieldClass =
-  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const textareaClass =
-  "w-full rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "w-full rounded-[12px] border border-white/45 bg-white/35 px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const labelClass = "text-[12px] font-semibold text-sage";
 const primaryButtonClass =
-  "h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
+  "glass-primary h-10 rounded-[14px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
 
 const CATEGORY_VALUES = Object.keys(CATEGORY_LABELS) as DestinationCategory[];
 
@@ -65,7 +65,7 @@ export function DestinationForm({
             defaultValue={destination?.slug ?? ""}
             className={
               isEdit
-                ? `${fieldClass} cursor-not-allowed bg-surface-warm text-sage`
+                ? `${fieldClass} cursor-not-allowed bg-white/20 text-sage`
                 : fieldClass
             }
           />
@@ -239,7 +239,7 @@ export function DestinationForm({
         </div>
       </div>
 
-      <fieldset className="rounded-xl border border-line bg-surface-warm/40 p-4">
+      <fieldset className="rounded-[16px] border border-white/40 bg-white/25 p-4">
         <legend className="px-1 text-[12px] font-semibold text-sage">
           Tour liên kết
         </legend>
@@ -257,7 +257,7 @@ export function DestinationForm({
                   name="tourIds"
                   value={tour.id}
                   defaultChecked={destination?.tourIds.includes(tour.id)}
-                  className="mt-0.5 size-4 rounded border-line text-clay focus-visible:ring-2 focus-visible:ring-clay/40"
+                  className="mt-0.5 size-4 rounded border-white/40 text-clay focus-visible:ring-2 focus-visible:ring-clay/40"
                 />
                 <span>
                   <span className="font-mono text-[12px] text-clay">{tour.code}</span>{" "}

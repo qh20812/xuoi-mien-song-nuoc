@@ -15,9 +15,10 @@ export function JourneySection({ legs }: JourneySectionProps) {
   return (
     <section
       id="hanh-trinh"
-      className="scroll-mt-24 border-y border-line bg-surface-warm py-16 md:py-24"
+      className="scroll-mt-24 py-16 md:py-24"
     >
       <Container>
+        <div className="glass-static rounded-[28px] p-6 md:p-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="Sơ đồ dòng chảy"
@@ -96,6 +97,7 @@ export function JourneySection({ legs }: JourneySectionProps) {
             );
           })}
         </ol>
+        </div>
       </Container>
     </section>
   );

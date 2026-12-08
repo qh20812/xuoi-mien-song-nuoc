@@ -34,7 +34,7 @@ const INITIAL_VALUES: ContactFormValues = {
 };
 
 const inputClass =
-  "h-12 w-full rounded-[10px] border border-line bg-surface px-4 text-base text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20";
+  "h-12 w-full rounded-[12px] border border-white/45 bg-white/35 px-4 text-base text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -96,7 +96,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-[20px] border border-line bg-surface p-5 md:p-8">
+    <div className="glass-regular rounded-[24px] p-5 md:p-8">
       <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-sage uppercase">
         Mẫu liên hệ
       </span>
@@ -258,7 +258,7 @@ export function ContactForm() {
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "contact-message-error" : undefined}
             className={cn(
-              "min-h-32 w-full resize-y rounded-[10px] border border-line bg-surface px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20",
+              "min-h-32 w-full resize-y rounded-[12px] border border-white/45 bg-white/35 px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20",
               errors.message && "border-danger",
             )}
             placeholder="Số người dự kiến, ngày đi hoặc nội dung cần tư vấn…"
@@ -271,7 +271,7 @@ export function ContactForm() {
           </div>
         </div>
 
-        <p className="rounded-[10px] bg-canvas p-3 text-xs leading-5 text-sage">
+        <p className="rounded-[12px] border border-white/40 bg-white/30 p-3 text-xs leading-5 text-sage">
           Thông tin bạn gửi chỉ được dùng để phản hồi yêu cầu tư vấn. Không nhập
           dữ liệu nhạy cảm như mật khẩu hoặc thông tin thẻ.
         </p>

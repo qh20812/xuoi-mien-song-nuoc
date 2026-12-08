@@ -21,6 +21,7 @@ import type { SiteSettings } from "@/lib/contracts/site";
 import type { TourDepartureOption, TourDetailData } from "@/lib/contracts/tour";
 import {
   formatLongDateVN,
+  formatGuestPrice,
   formatVndDisplay,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -84,13 +85,13 @@ function GuestRow({
           {priceLabel}
         </span>
       </div>
-      <div className="flex shrink-0 items-center rounded-[8px] border border-line bg-surface">
+      <div className="flex shrink-0 items-center rounded-[12px] border border-white/40 bg-white/30">
         <button
           type="button"
           aria-label={`Giảm ${label}`}
           disabled={!canDecrease}
           onClick={() => onChange(-1)}
-          className="flex size-11 items-center justify-center rounded-l-[8px] text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-35"
+          className="flex size-11 items-center justify-center rounded-l-[12px] text-ink transition-colors hover:bg-white/40 disabled:cursor-not-allowed disabled:opacity-35"
         >
           <Minus aria-hidden="true" className="size-4" />
         </button>
@@ -102,7 +103,7 @@ function GuestRow({
           aria-label={`Tăng ${label}`}
           disabled={!canIncrease}
           onClick={() => onChange(1)}
-          className="flex size-11 items-center justify-center rounded-r-[8px] text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-35"
+          className="flex size-11 items-center justify-center rounded-r-[12px] text-ink transition-colors hover:bg-white/40 disabled:cursor-not-allowed disabled:opacity-35"
         >
           <Plus aria-hidden="true" className="size-4" />
         </button>
@@ -200,7 +201,7 @@ export function TourBooking({
   }
 
   const panel = (
-    <div className="rounded-[20px] border border-line bg-surface p-5 shadow-river-panel md:p-6">
+    <div className="glass-regular rounded-[24px] p-5 md:p-6">
       <div className="border-b border-line pb-4">
         <span className="text-[0.68rem] font-semibold tracking-[0.13em] text-sage uppercase">
           Giá tour trọn gói từ
@@ -226,7 +227,7 @@ export function TourBooking({
         <div className="flex items-center justify-between gap-3 text-ink">
           <span>Trẻ em (5–10 tuổi)</span>
           <span className="font-mono text-xs text-clay tabular-nums">
-            {formatVndDisplay(priceChild)}
+            {formatGuestPrice(priceChild)}
           </span>
         </div>
         <div className="flex items-start justify-between gap-3 text-ink">
@@ -245,7 +246,7 @@ export function TourBooking({
           Chọn ngày khởi hành
         </legend>
         {departures.length === 0 ? (
-          <p className="rounded-[10px] border border-line bg-surface-warm/60 p-4 text-sm leading-6 text-sage">
+          <p className="rounded-[12px] border border-white/40 bg-white/30 p-4 text-sm leading-6 text-sage">
             Tour này đang cập nhật lịch khởi hành. Vui lòng liên hệ{" "}
             <a
               href={settings.zaloHref}
@@ -267,13 +268,13 @@ export function TourBooking({
               <label
                 key={departure.id}
                 className={cn(
-                  "flex min-h-14 items-center justify-between gap-3 rounded-[10px] border p-3 transition-colors",
+                  "flex min-h-14 items-center justify-between gap-3 rounded-[12px] border p-3 transition-colors",
                   soldOut
-                    ? "cursor-not-allowed border-line bg-canvas/60 opacity-60"
-                    : "cursor-pointer border-line bg-surface hover:bg-canvas",
+                    ? "cursor-not-allowed border-white/30 bg-white/20 opacity-60"
+                    : "cursor-pointer border-white/40 bg-white/30 hover:bg-white/50",
                   selected &&
                     !soldOut &&
-                    "border-2 border-clay bg-clay-soft/35 hover:bg-clay-soft/35",
+                    "border-2 border-clay bg-clay-soft/55 hover:bg-clay-soft/55",
                   "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-clay/50",
                 )}
               >
@@ -295,7 +296,7 @@ export function TourBooking({
                       "size-4 rounded-full border-2",
                       selected && !soldOut
                         ? "border-clay bg-clay ring-2 ring-clay/20 ring-inset"
-                        : "border-sage/50 bg-surface",
+                        : "border-sage/50 bg-white/60",
                     )}
                   />
                   <span>
@@ -350,7 +351,7 @@ export function TourBooking({
           <GuestRow
             label="Trẻ em"
             note="5–10 tuổi"
-            priceLabel={formatVndDisplay(priceChild)}
+            priceLabel={formatGuestPrice(priceChild)}
             value={guestCounts.children}
             canDecrease={guestCounts.children > 0}
             canIncrease={totalGuests < maxGuests}
@@ -382,7 +383,7 @@ export function TourBooking({
           {totalGuests} khách · giá cuối cùng do nhân viên xác nhận
         </p>
 
-        <div className="mt-4 rounded-[10px] border border-line bg-canvas p-3">
+        <div className="mt-4 rounded-[12px] border border-white/40 bg-white/25 p-3">
           <p className="flex items-start gap-2 text-[0.72rem] leading-5 text-sage">
             <ShieldCheck
               aria-hidden="true"
@@ -415,12 +416,14 @@ export function TourBooking({
   return (
     <>
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className="order-2 min-w-0 lg:order-1 lg:col-span-8">{children}</div>
+        <div className="order-2 min-w-0 lg:order-1 lg:col-span-8">
+          <div className="glass-thick rounded-[28px] p-6 md:p-8 [&>div>section:first-child]:border-t-0 [&>div>section:first-child]:pt-0">{children}</div>
+        </div>
 
         <aside className="order-1 self-start lg:sticky lg:top-28 lg:order-2 lg:col-span-4">
           {panel}
 
-          <div className="mt-5 rounded-[20px] border border-line bg-surface p-5">
+          <div className="glass-static mt-5 rounded-[24px] p-5">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-clay-soft text-clay">
                 <Phone aria-hidden="true" className="size-4" />
@@ -461,7 +464,7 @@ export function TourBooking({
       <div className="h-20 lg:hidden" aria-hidden="true" />
 
       {!footerVisible && selectedDeparture ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-river-bar lg:hidden">
+        <div className="glass-thin fixed inset-x-0 bottom-0 z-30 border-x-0 border-b-0 border-t border-white/40 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_32px_-24px_rgb(10_61_69/0.5)] lg:hidden">
           <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-4 py-3">
             <div className="min-w-0">
               <span className="block truncate text-[0.68rem] text-sage">

@@ -51,7 +51,7 @@ export default async function CuisineListingPage() {
 
   return (
     <>
-      <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
+      <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
         <nav
           aria-label="Đường dẫn trang"
           className="flex flex-wrap items-center gap-1.5 text-xs text-sage"
@@ -63,7 +63,7 @@ export default async function CuisineListingPage() {
           <span className="font-medium text-ink">Ẩm thực Nam Bộ</span>
         </nav>
 
-        <section className="mt-6 grid grid-cols-1 items-end gap-8 border-b border-line pb-8 lg:grid-cols-12">
+        <section className="glass-regular mt-6 grid grid-cols-1 items-end gap-8 rounded-[28px] p-6 md:p-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Dư hương đồng bằng & mặn mòi sông nước
@@ -91,7 +91,7 @@ export default async function CuisineListingPage() {
           {cuisines.length > 0 ? (
             <CuisineCatalog cuisines={cuisines} />
           ) : (
-            <div className="rounded-[20px] border border-dashed border-line bg-surface-warm/35 p-10 text-center">
+            <div className="glass-static rounded-[24px] border-dashed p-10 text-center">
               <Utensils aria-hidden="true" className="mx-auto size-6 text-sage" />
               <p className="mt-3 text-sm text-sage">
                 Chưa có món ăn nào trong database.
@@ -100,7 +100,7 @@ export default async function CuisineListingPage() {
           )}
         </div>
 
-        <section className="mt-16 rounded-[20px] border border-line bg-surface-warm/55 p-6 md:p-9">
+        <section className="glass-static mt-16 rounded-[28px] p-6 md:p-9">
           <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
             Quy luật tự nhiên của phù sa
           </span>
@@ -128,8 +128,9 @@ export default async function CuisineListingPage() {
         </section>
       </Container>
 
-      <section className="border-t border-line bg-surface py-16 lg:py-24">
-        <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="pb-16 lg:pb-24">
+        <Container>
+          <div className="glass-regular grid grid-cols-1 items-start gap-10 rounded-[28px] p-6 md:p-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Hành trình trải nghiệm thực tế
@@ -172,7 +173,7 @@ export default async function CuisineListingPage() {
                 <Link
                   key={tour.code}
                   href={`/tour/${tour.slug}`}
-                  className="rounded-[10px] border border-line bg-canvas p-3 transition-colors hover:border-clay/40"
+                  className="rounded-[12px] border border-white/40 bg-white/30 p-3 transition-colors hover:border-clay/40"
                 >
                   <span className="block font-mono text-[0.65rem] text-clay">
                     {tour.code}
@@ -185,7 +186,7 @@ export default async function CuisineListingPage() {
             </div>
           </div>
 
-          <div className="rounded-[20px] border border-line bg-canvas p-6 lg:col-span-5 md:p-8">
+          <div className="rounded-[20px] border border-white/40 bg-white/30 p-6 lg:col-span-5 md:p-8">
             <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-sage uppercase">
               Tư vấn khẩu vị riêng
             </span>
@@ -214,6 +215,7 @@ export default async function CuisineListingPage() {
                 {siteSettings.email}
               </a>
             </div>
+          </div>
           </div>
         </Container>
       </section>

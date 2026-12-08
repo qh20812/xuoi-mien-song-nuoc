@@ -24,10 +24,10 @@ export const metadata = {
 };
 
 const fieldClass =
-  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const labelClass = "text-[12px] font-semibold text-sage";
 const ghostButtonClass =
-  "h-9 rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-9 rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 type Filter = {
   entity?: string;
@@ -98,7 +98,7 @@ export default async function AdminAuditPage({
 
       <form
         method="get"
-        className="rounded-xl border border-line bg-surface p-4"
+        className="glass-regular rounded-[20px] p-4"
         aria-label="Lọc nhật ký"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
@@ -185,7 +185,7 @@ export default async function AdminAuditPage({
         <div className="mt-3 flex items-center gap-3">
           <button
             type="submit"
-            className="h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
+            className="glass-primary h-10 rounded-[12px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
           >
             Lọc
           </button>
@@ -199,7 +199,7 @@ export default async function AdminAuditPage({
       </form>
 
       {result.rows.length === 0 ? (
-        <div className="rounded-xl border border-line bg-surface py-12 text-center">
+        <div className="glass-static rounded-[20px] py-12 text-center">
           {hasFilter ? (
             <>
               <p className="text-[13px] text-sage">Không có bản ghi phù hợp.</p>
@@ -216,10 +216,10 @@ export default async function AdminAuditPage({
         </div>
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-xl border border-line bg-surface xl:block">
+          <div className="glass-static hidden overflow-x-auto rounded-[20px] xl:block">
             <table className="w-full text-left text-[13px]">
               <thead>
-                <tr className="border-b border-line bg-surface-warm">
+                <tr className="border-b border-white/30 bg-white/25">
                   <th scope="col" className="px-4 py-3 text-[12px] font-semibold text-sage">
                     Thời gian
                   </th>
@@ -237,9 +237,9 @@ export default async function AdminAuditPage({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-white/30">
                 {result.rows.map((row) => (
-                  <tr key={row.id} className="align-top transition-colors hover:bg-surface-warm/50">
+                  <tr key={row.id} className="align-top transition-colors hover:bg-white/25">
                     <td className="px-4 py-3 text-sage tabular-nums">
                       {formatDateTimeVN(row.createdAt)}
                     </td>
@@ -267,7 +267,7 @@ export default async function AdminAuditPage({
 
           <ul className="flex flex-col gap-3 xl:hidden">
             {result.rows.map((row) => (
-              <li key={row.id} className="rounded-xl border border-line bg-surface p-4">
+              <li key={row.id} className="glass-static rounded-[20px] p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-[12px] text-sage tabular-nums">
@@ -278,12 +278,12 @@ export default async function AdminAuditPage({
                     </p>
                     <p className="mt-0.5 font-mono text-[11px] text-sage">{row.action}</p>
                   </div>
-                  <span className="inline-flex shrink-0 rounded-full bg-surface-warm px-2.5 py-1 text-[12px] font-medium text-sage">
+                  <span className="inline-flex shrink-0 rounded-full border border-white/40 bg-white/35 px-2.5 py-1 text-[12px] font-medium text-sage">
                     {auditEntityLabel(row.entity)}
                   </span>
                 </div>
 
-                <div className="mt-3 flex flex-col gap-2 border-t border-line pt-3 text-[12px]">
+                <div className="mt-3 flex flex-col gap-2 border-t border-white/30 pt-3 text-[12px]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sage">Người thực hiện</span>
                     <span className="text-right">
@@ -343,7 +343,7 @@ function ActionCell({ row }: { row: AdminAuditRow }) {
 function EntityCell({ row }: { row: AdminAuditRow }) {
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-      <span className="rounded-full bg-surface-warm px-2.5 py-1 text-[12px] font-medium text-sage">
+      <span className="rounded-full border border-white/40 bg-white/35 px-2.5 py-1 text-[12px] font-medium text-sage">
         {auditEntityLabel(row.entity)}
       </span>
       {row.entityId !== null ? (

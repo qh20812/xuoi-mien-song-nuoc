@@ -31,10 +31,10 @@ export function TourCard({ tour, variant = "featured" }: TourCardProps) {
 
   if (variant === "compact") {
     return (
-      <article className="flex flex-col justify-between rounded-[20px] border border-line bg-surface p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/40 md:p-6">
+      <article className="glass-static flex flex-col justify-between rounded-[24px] p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80 md:p-6">
         <div>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded border border-line bg-surface-warm px-2.5 py-1 font-mono text-[0.7rem] tracking-[0.02em] text-ink">
+            <span className="rounded-[8px] border border-white/50 bg-white/40 px-2.5 py-1 font-mono text-[0.7rem] tracking-[0.02em] text-ink">
               {tour.code}
             </span>
             <span
@@ -71,7 +71,7 @@ export function TourCard({ tour, variant = "featured" }: TourCardProps) {
           </div>
         </div>
 
-        <div className="mt-5 flex items-end justify-between gap-4 border-t border-line pt-4">
+        <div className="mt-5 flex items-end justify-between gap-4 border-t border-line/70 pt-4">
           <div>
             <span className="block text-xs text-sage">Giá từ</span>
             <span className="font-display text-xl font-semibold text-ink tabular-nums">
@@ -90,9 +90,9 @@ export function TourCard({ tour, variant = "featured" }: TourCardProps) {
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/40">
+    <article className="glass-regular group flex h-full flex-col overflow-hidden rounded-[24px] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80">
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5 pb-4 md:px-6">
-        <span className="rounded border border-line bg-surface-warm px-2.5 py-1 font-mono text-xs tracking-[0.02em] text-ink">
+        <span className="rounded-[8px] border border-white/50 bg-white/40 px-2.5 py-1 font-mono text-xs tracking-[0.02em] text-ink">
           {tour.code}
         </span>
         <span
@@ -106,7 +106,7 @@ export function TourCard({ tour, variant = "featured" }: TourCardProps) {
       </div>
 
       {tour.image ? (
-        <div className="relative mx-5 aspect-[16/10] overflow-hidden rounded-[14px] bg-surface-warm md:mx-6">
+        <div className="relative mx-5 aspect-[16/10] overflow-hidden rounded-[18px] border border-white/30 bg-surface-warm/40 md:mx-6">
           <Image
             src={tour.image.src}
             alt={tour.image.alt}
@@ -142,7 +142,7 @@ export function TourCard({ tour, variant = "featured" }: TourCardProps) {
         <p className="mt-3 text-sm leading-6 text-sage md:text-base">{tour.summary}</p>
 
         {tour.highlights.length > 0 ? (
-          <div className="mt-5 grid grid-cols-1 gap-2 border-t border-line pt-4 text-xs text-ink sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-2 border-t border-line/70 pt-4 text-xs text-ink sm:grid-cols-2">
             {tour.highlights.map((highlight) => (
               <span key={highlight} className="flex items-start gap-2">
                 <span
@@ -156,7 +156,7 @@ export function TourCard({ tour, variant = "featured" }: TourCardProps) {
         ) : null}
       </div>
 
-      <div className="mt-auto flex flex-wrap items-end justify-between gap-4 border-t border-line bg-surface-warm/45 px-5 py-5 md:px-6">
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-4 border-t border-white/30 bg-white/15 px-5 py-5 md:px-6">
         <div>
           <span className="block text-xs text-sage">Giá trọn gói từ</span>
           <span className="font-display text-2xl font-semibold text-ink tabular-nums">

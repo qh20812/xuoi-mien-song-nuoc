@@ -398,7 +398,7 @@ export function BookingWizard({ tours, settings, initial }: BookingWizardProps) 
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col justify-between gap-6 border-b border-line pb-6 md:flex-row md:items-end">
+      <div className="glass-regular flex flex-col justify-between gap-6 rounded-[28px] p-6 md:flex-row md:items-end md:p-8">
         <div>
           <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
             Đặt giữ chỗ
@@ -426,7 +426,7 @@ export function BookingWizard({ tours, settings, initial }: BookingWizardProps) 
         </div>
       ) : null}
 
-      <details className="group rounded-[16px] border border-line bg-surface lg:hidden">
+      <details className="glass-thin group rounded-[20px] lg:hidden">
         <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 p-4">
           <div className="min-w-0">
             <span className="block truncate text-sm font-semibold text-ink">
@@ -450,7 +450,7 @@ export function BookingWizard({ tours, settings, initial }: BookingWizardProps) 
             />
           </div>
         </summary>
-        <div className="border-t border-line p-4">
+        <div className="border-t border-white/30 p-4">
           <BookingSummary
             tour={selectedTour}
             departure={selectedDeparture}
@@ -465,7 +465,7 @@ export function BookingWizard({ tours, settings, initial }: BookingWizardProps) 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="min-w-0 lg:col-span-8">
           <form noValidate onSubmit={handleSubmit}>
-            <div className="rounded-[20px] border border-line bg-surface p-4 md:p-7">
+            <div className="glass-regular rounded-[28px] p-4 md:p-7">
               {step === 1 ? (
                 <StepTourSelection
                   tours={tours}
@@ -517,7 +517,10 @@ export function BookingWizard({ tours, settings, initial }: BookingWizardProps) 
                 <button
                   type="button"
                   onClick={() => goToStep((step - 1) as Step)}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-ink px-5 text-sm font-semibold text-ink transition-colors hover:bg-ink/5"
+                  className={cn(
+                    buttonVariants({ variant: "site-outline", size: "site" }),
+                    "w-full sm:w-auto",
+                  )}
                 >
                   <ArrowLeft aria-hidden="true" className="size-4" />
                   Quay lại

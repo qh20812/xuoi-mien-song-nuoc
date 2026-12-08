@@ -7,7 +7,7 @@ import type {
 } from "@/lib/contracts/booking";
 import type { SiteSettings } from "@/lib/contracts/site";
 import type { TourDepartureOption } from "@/lib/contracts/tour";
-import { formatLongDateVN, formatVndDisplay } from "@/lib/format";
+import { formatGuestPrice, formatLongDateVN, formatVndDisplay } from "@/lib/format";
 
 type BookingSummaryProps = {
   tour: BookingTourOption;
@@ -39,11 +39,11 @@ export function BookingSummary({
     <div
       className={
         embedded
-          ? "bg-surface"
-          : "rounded-[20px] border border-line bg-surface p-5 shadow-river-panel"
+          ? "bg-white/20"
+          : "glass-regular rounded-[24px] p-5"
       }
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-surface-warm">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-surface-warm/40">
         {tour.coverImage ? (
           <Image
             src={tour.coverImage.src}
@@ -56,7 +56,7 @@ export function BookingSummary({
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="rounded border border-line bg-surface-warm px-2.5 py-1 font-mono text-[0.7rem] text-clay">
+        <span className="rounded-[8px] border border-white/50 bg-white/40 px-2.5 py-1 font-mono text-[0.7rem] text-clay">
           {tour.code}
         </span>
         <span className="text-xs text-sage">
@@ -67,7 +67,7 @@ export function BookingSummary({
         {tour.name}
       </h2>
 
-      <div className="mt-4 flex flex-col gap-3 border-t border-line pt-4">
+      <div className="mt-4 flex flex-col gap-3 border-t border-white/30 pt-4">
         <div className="flex items-start gap-2.5">
           <CalendarDays aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-sage" />
           <div>
@@ -97,7 +97,7 @@ export function BookingSummary({
         </div>
       </div>
 
-      <div className="mt-4 rounded-[12px] border border-line bg-canvas p-4">
+      <div className="mt-4 rounded-[16px] border border-white/40 bg-white/30 p-4">
         <div className="flex items-center justify-between gap-3 text-sm">
           <span className="text-sage">
             {guests.adults} × Người lớn
@@ -112,7 +112,7 @@ export function BookingSummary({
               {guests.children} × Trẻ em
             </span>
             <span className="font-mono text-xs text-ink tabular-nums">
-              {formatVndDisplay(guests.children * preview.priceChild)}
+              {formatGuestPrice(guests.children * preview.priceChild)}
             </span>
           </div>
         ) : null}
@@ -132,7 +132,7 @@ export function BookingSummary({
             </span>
           </div>
         ) : null}
-        <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-line pt-3">
+        <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-white/30 pt-3">
           <span className="text-sm font-semibold text-ink">Tạm tính</span>
           <span className="font-display text-xl font-semibold text-clay tabular-nums">
             {formatVndDisplay(preview.total)}
@@ -143,7 +143,7 @@ export function BookingSummary({
         </p>
       </div>
 
-      <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4 text-sm">
+      <div className="mt-4 flex flex-col gap-2 border-t border-white/30 pt-4 text-sm">
         <a
           href={settings.zaloHref}
           target="_blank"

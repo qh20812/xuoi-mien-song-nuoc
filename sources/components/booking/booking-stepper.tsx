@@ -26,14 +26,14 @@ export function BookingStepper({ currentStep }: BookingStepperProps) {
               aria-current={active ? "step" : undefined}
             >
               {index > 0 ? (
-                <span aria-hidden="true" className="h-px min-w-3 flex-1 bg-line" />
+                <span aria-hidden="true" className="h-px min-w-3 flex-1 bg-white/50" />
               ) : null}
               <span
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
                   completed && "border-ink bg-ink text-contrast-on-accent",
-                  active && "border-ink bg-aqua text-ink",
-                  !active && !completed && "border-line bg-surface text-sage",
+                  active && "border-clay bg-clay text-contrast-on-accent",
+                  !active && !completed && "border-white/50 bg-white/35 text-sage",
                 )}
               >
                 {completed ? <Check aria-hidden="true" className="size-3.5" /> : step.number}

@@ -137,7 +137,7 @@ export function OrderLookup({ settings }: OrderLookupProps) {
 
   return (
     <div className="flex flex-col gap-8">
-      <section className="grid grid-cols-1 items-end gap-6 border-b border-line pb-8 lg:grid-cols-12">
+      <section className="glass-regular grid grid-cols-1 items-end gap-6 rounded-[28px] p-6 md:p-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
             Tra cứu & quản lý đơn giữ chỗ
@@ -151,7 +151,7 @@ export function OrderLookup({ settings }: OrderLookupProps) {
           </p>
         </div>
         <div className="lg:col-span-5 lg:flex lg:justify-end">
-          <div className="inline-flex items-start gap-3 rounded-[12px] border border-line bg-surface px-4 py-3">
+          <div className="inline-flex items-start gap-3 rounded-[16px] border border-white/40 bg-white/30 px-4 py-3">
             <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-clay" />
             <span className="text-sm leading-6 text-sage">
               Xác thực bằng mã đơn và số điện thoại. Hệ thống không tiết lộ thông
@@ -203,7 +203,7 @@ export function OrderLookup({ settings }: OrderLookupProps) {
             type="button"
             onClick={() => setJustCancelled(false)}
             aria-label="Đóng thông báo"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full text-sage transition-colors hover:bg-surface hover:text-ink"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full text-sage transition-colors hover:bg-white/30 hover:text-ink"
           >
             <X aria-hidden="true" className="size-4" />
           </button>
@@ -212,8 +212,8 @@ export function OrderLookup({ settings }: OrderLookupProps) {
 
       {loading ? (
         <div aria-busy="true" aria-label="Đang tải kết quả tra cứu" className="flex flex-col gap-4">
-          <div className="h-24 animate-pulse rounded-[20px] border border-line bg-surface" />
-          <div className="h-64 animate-pulse rounded-[20px] border border-line bg-surface" />
+          <div className="h-24 animate-pulse rounded-[20px] border border-white/40 bg-white/30" />
+          <div className="h-64 animate-pulse rounded-[20px] border border-white/40 bg-white/30" />
         </div>
       ) : null}
 
@@ -244,8 +244,8 @@ export function OrderLookup({ settings }: OrderLookupProps) {
       ) : null}
 
       {!loading && !order ? (
-        <section className="rounded-[20px] border border-dashed border-line bg-surface-warm/35 p-6 text-center">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-surface text-clay">
+        <section className="glass-static rounded-[24px] border-dashed p-6 text-center">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-white/40 text-clay">
             <Search aria-hidden="true" className="size-5" />
           </span>
           <h2 className="mt-4 font-display text-xl font-semibold text-ink">
@@ -260,7 +260,7 @@ export function OrderLookup({ settings }: OrderLookupProps) {
 
       {order ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-[14px] border border-line bg-surface p-4">
+          <div className="glass-static rounded-[20px] p-4">
             <Clock3 aria-hidden="true" className="size-5 text-clay" />
             <h3 className="mt-2 text-sm font-semibold text-ink">
               Giữ chỗ {settings.booking.holdHours} giờ
@@ -269,7 +269,7 @@ export function OrderLookup({ settings }: OrderLookupProps) {
               Chưa thu tiền trực tuyến. Nhân viên hướng dẫn đặt cọc sau khi liên hệ.
             </p>
           </div>
-          <div className="rounded-[14px] border border-line bg-surface p-4">
+          <div className="glass-static rounded-[20px] p-4">
             <RotateCcw aria-hidden="true" className="size-5 text-clay" />
             <h3 className="mt-2 text-sm font-semibold text-ink">
               Dời lịch miễn phí thủ tục
@@ -279,7 +279,7 @@ export function OrderLookup({ settings }: OrderLookupProps) {
               giá mới.
             </p>
           </div>
-          <div className="rounded-[14px] border border-line bg-surface p-4">
+          <div className="glass-static rounded-[20px] p-4">
             <MessageCircle aria-hidden="true" className="size-5 text-clay" />
             <h3 className="mt-2 text-sm font-semibold text-ink">
               Hỗ trợ trực tiếp

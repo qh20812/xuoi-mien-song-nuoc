@@ -75,7 +75,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
     ]);
 
   return (
-    <Container className="pb-16 md:pb-24">
+    <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
       <TourHeading tour={tour} />
       <TourGallery images={galleryImages} />
 

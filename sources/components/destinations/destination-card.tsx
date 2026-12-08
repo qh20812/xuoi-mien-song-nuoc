@@ -31,7 +31,7 @@ function DestinationVisual({
   return (
     <div
       className={cn(
-        "relative h-full overflow-hidden bg-surface-warm",
+        "relative h-full overflow-hidden bg-surface-warm/40",
         visualClass(variant),
       )}
     >
@@ -71,7 +71,7 @@ function RelatedTours({ destination }: { destination: DestinationListingData }) 
         <Link
           key={tour.code}
           href={`/tour/${tour.slug}`}
-          className="rounded border border-line bg-surface-warm px-2 py-0.5 font-mono text-[0.65rem] text-clay transition-colors hover:border-clay/40 hover:bg-clay-soft/40"
+          className="rounded-[8px] border border-white/40 bg-white/30 px-2 py-0.5 font-mono text-[0.65rem] text-clay transition-colors hover:border-clay/40 hover:bg-clay-soft/40"
           title={tour.name}
         >
           {tour.code}
@@ -84,10 +84,10 @@ function RelatedTours({ destination }: { destination: DestinationListingData }) 
 function DestinationTags({ destination }: { destination: DestinationListingData }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="rounded-full bg-surface-warm px-2.5 py-1 text-[0.68rem] font-medium text-ink">
+      <span className="rounded-full border border-white/40 bg-white/35 px-2.5 py-1 text-[0.68rem] font-medium text-ink">
         {destination.province}
       </span>
-      <span className="rounded-full bg-clay-soft/45 px-2.5 py-1 text-[0.68rem] font-medium text-ink">
+      <span className="rounded-full border border-white/30 bg-clay-soft/60 px-2.5 py-1 text-[0.68rem] font-medium text-ink">
         {destination.categoryGroupLabel}
       </span>
     </div>
@@ -123,7 +123,7 @@ export function DestinationCard({
 
   if (isLead) {
     return (
-      <article className="group overflow-hidden rounded-[22px] border border-line bg-surface shadow-river-card transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35">
+      <article className="glass-regular group overflow-hidden rounded-[24px] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {destination.image ? (
             <Link
@@ -167,7 +167,7 @@ export function DestinationCard({
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-4">
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-white/30 pt-4">
               <RelatedTours destination={destination} />
               <DetailLink destination={destination} />
             </div>
@@ -178,14 +178,14 @@ export function DestinationCard({
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35">
+    <article className="glass-static group flex h-full flex-col overflow-hidden rounded-[24px] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80">
       <div className="p-4 pb-0">
         <DestinationTags destination={destination} />
       </div>
 
       <Link
         href={`/diem-den/${destination.slug}`}
-        className="mx-4 mt-3 block overflow-hidden rounded-[14px]"
+        className="mx-4 mt-3 block overflow-hidden rounded-[18px]"
         aria-label={`Xem ${destination.name}`}
       >
         <DestinationVisual destination={destination} variant={variant} />
@@ -214,7 +214,7 @@ export function DestinationCard({
           {destination.shortDescription}
         </p>
 
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-line pt-4">
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-white/30 pt-4">
           <RelatedTours destination={destination} />
           <DetailLink destination={destination} className="ml-auto" />
         </div>

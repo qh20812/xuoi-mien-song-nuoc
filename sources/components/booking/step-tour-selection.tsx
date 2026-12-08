@@ -57,10 +57,10 @@ export function StepTourSelection({
               <label
                 key={tour.slug}
                 className={cn(
-                  "group relative flex cursor-pointer flex-col overflow-hidden rounded-[16px] border bg-surface transition-[border-color,transform]",
+                  "group relative flex cursor-pointer flex-col overflow-hidden rounded-[18px] border bg-white/30 transition-[border-color,transform]",
                   selected
-                    ? "border-2 border-clay"
-                    : "border-line hover:-translate-y-0.5 hover:border-ink/40",
+                    ? "border-2 border-clay bg-clay-soft/35"
+                    : "border-white/40 hover:-translate-y-0.5 hover:border-white/80",
                   "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-clay/50",
                 )}
               >
@@ -72,7 +72,7 @@ export function StepTourSelection({
                   onChange={() => onSelectTour(tour)}
                   className="sr-only"
                 />
-                <div className="relative aspect-[16/10] overflow-hidden bg-surface-warm">
+                <div className="relative aspect-[16/10] overflow-hidden bg-surface-warm/40">
                   {tour.coverImage ? (
                     <Image
                       src={tour.coverImage.src}
@@ -93,7 +93,7 @@ export function StepTourSelection({
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="size-4 rounded-full border border-line"
+                        className="size-4 rounded-full border border-white/50"
                       />
                     )}
                   </div>
@@ -103,7 +103,7 @@ export function StepTourSelection({
                   <span className="mt-1 text-xs text-sage">
                     {tour.durationDays} ngày {tour.durationNights} đêm
                   </span>
-                  <span className="mt-3 border-t border-line pt-3 font-display text-lg font-semibold text-ink tabular-nums">
+                  <span className="mt-3 border-t border-white/30 pt-3 font-display text-lg font-semibold text-ink tabular-nums">
                     {formatVndDisplay(tour.priceAdult)}
                   </span>
                 </div>
@@ -133,7 +133,7 @@ export function StepTourSelection({
         <h2 className="text-sm font-semibold tracking-[0.08em] text-ink uppercase">
           3. Số lượng khách
         </h2>
-        <div className="mt-4 rounded-[16px] border border-line bg-surface p-4 md:p-5">
+        <div className="mt-4 rounded-[18px] border border-white/40 bg-white/30 p-4 md:p-5">
           <GuestCounter
             label="Người lớn"
             note="Từ 11 tuổi trở lên"
@@ -145,8 +145,16 @@ export function StepTourSelection({
           />
           <GuestCounter
             label="Trẻ em"
-            note="Từ 5 đến 10 tuổi · 70% giá người lớn"
-            priceLabel={`${formatVndDisplay(preview.priceChild)} / khách`}
+            note={
+              preview.priceChild > 0
+                ? "Từ 5 đến 10 tuổi"
+                : "Từ 5 đến 10 tuổi · Miễn phí"
+            }
+            priceLabel={
+              preview.priceChild > 0
+                ? `${formatVndDisplay(preview.priceChild)} / khách`
+                : "Miễn phí"
+            }
             value={guests.children}
             canDecrease={guests.children > 0}
             canIncrease={seats < maxSeats}
@@ -162,7 +170,7 @@ export function StepTourSelection({
             onChange={(delta) => onChangeGuests("infants", delta)}
           />
 
-          <div className="mt-4 flex flex-col justify-between gap-2 rounded-[10px] bg-canvas p-3 text-xs text-sage sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-col justify-between gap-2 rounded-[12px] border border-white/40 bg-white/30 p-3 text-xs text-sage sm:flex-row sm:items-center">
             <span className="font-medium text-ink">
               Tổng số ghế: <strong className="text-clay">{seats} chỗ</strong>
             </span>

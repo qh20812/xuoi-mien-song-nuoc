@@ -33,7 +33,7 @@ export function ShareButton({ title }: ShareButtonProps) {
       <button
         type="button"
         onClick={share}
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-[8px] border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:bg-surface-warm focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-[12px] border border-white/50 bg-white/35 px-3 text-xs font-semibold text-ink transition-colors hover:bg-white/55 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
       >
         <Share2 aria-hidden="true" className="size-3.5" />
         Chia sẻ bài viết

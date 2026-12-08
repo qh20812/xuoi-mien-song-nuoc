@@ -35,7 +35,7 @@ export function DestinationsSection({ destinations }: DestinationsSectionProps) 
   if (destinations.length === 0) return null;
 
   return (
-    <section id="diem-den" className="scroll-mt-24 bg-canvas py-16 md:py-24">
+    <section id="diem-den" className="scroll-mt-24 py-16 md:py-24">
       <Container>
         <SectionHeading
           eyebrow="Ghi chép địa danh"
@@ -49,11 +49,11 @@ export function DestinationsSection({ destinations }: DestinationsSectionProps) 
             <Link
               key={destination.slug}
               href={`/diem-den/${destination.slug}`}
-              className={cn("group flex flex-col", columnClasses[index])}
+              className={cn("glass-static group flex flex-col rounded-[24px] p-3 transition-transform duration-300 hover:-translate-y-0.5 md:p-4", columnClasses[index])}
             >
               <div
                 className={cn(
-                  "relative overflow-hidden rounded-[16px] border border-line bg-surface",
+                  "relative overflow-hidden rounded-[18px] border border-white/40 bg-surface-warm/40",
                   ratioClasses[index],
                 )}
               >
@@ -65,7 +65,7 @@ export function DestinationsSection({ destinations }: DestinationsSectionProps) 
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
-              <div className="mt-4">
+              <div className="mt-4 px-2 pb-1">
                 <span className="text-[0.7rem] font-semibold tracking-[0.13em] text-clay uppercase">
                   {destination.province}
                 </span>

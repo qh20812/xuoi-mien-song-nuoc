@@ -12,12 +12,12 @@ type FaqFormProps = {
 };
 
 const fieldClass =
-  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const textareaClass =
-  "w-full rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "w-full rounded-[12px] border border-white/45 bg-white/35 px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const labelClass = "text-[12px] font-semibold text-sage";
 const primaryButtonClass =
-  "h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
+  "glass-primary h-10 rounded-[14px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
 
 export function FaqForm({ action, faq, submitLabel }: FaqFormProps) {
   return (
@@ -114,7 +114,7 @@ export function FaqForm({ action, faq, submitLabel }: FaqFormProps) {
           type="checkbox"
           name="isActive"
           defaultChecked={faq?.isActive ?? true}
-          className="size-4 rounded border-line text-clay focus-visible:ring-2 focus-visible:ring-clay/40"
+          className="size-4 rounded border-white/40 text-clay focus-visible:ring-2 focus-visible:ring-clay/40"
         />
         Hiển thị công khai
       </label>

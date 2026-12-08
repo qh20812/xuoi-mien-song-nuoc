@@ -12,8 +12,8 @@ export function TourGallery({ images }: TourGalleryProps) {
   return (
     <section aria-label="Thư viện ảnh tour" className="pb-10 md:pb-14">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <figure className="lg:col-span-7">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] border border-line bg-surface">
+        <figure className="glass-regular rounded-[24px] p-2 lg:col-span-7">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] border border-white/30 bg-surface-warm/30">
             <Image
               src={main.src}
               alt={main.alt}
@@ -23,7 +23,7 @@ export function TourGallery({ images }: TourGalleryProps) {
               className="object-cover"
             />
           </div>
-          <figcaption className="mt-3 text-sm leading-6 text-sage">
+          <figcaption className="mt-3 px-2 pb-1 text-sm leading-6 text-sage">
             {main.alt}
           </figcaption>
         </figure>
@@ -31,8 +31,8 @@ export function TourGallery({ images }: TourGalleryProps) {
         {secondary.length > 0 ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
             {secondary.slice(0, 3).map((image) => (
-              <figure key={`${image.src}-${image.alt}`}>
-                <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] border border-line bg-surface lg:aspect-[16/7]">
+              <figure key={`${image.src}-${image.alt}`} className="glass-static rounded-[20px] p-1.5">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] border border-white/30 bg-surface-warm/30 lg:aspect-[16/7]">
                   <Image
                     src={image.src}
                     alt={image.alt}
@@ -41,7 +41,7 @@ export function TourGallery({ images }: TourGalleryProps) {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mt-2 line-clamp-1 text-xs text-sage">
+                <figcaption className="mt-2 line-clamp-1 px-2 pb-1 text-xs text-sage">
                   {image.alt}
                 </figcaption>
               </figure>

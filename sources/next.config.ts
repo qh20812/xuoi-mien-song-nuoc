@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
         pathname: cloudName ? `/${cloudName}/image/upload/**` : "/**",
       },
+      {
+        protocol: "https",
+        hostname: "img.youtube.com",
+        pathname: "/vi/**",
+      },
     ],
   },
   experimental: {

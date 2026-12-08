@@ -15,7 +15,7 @@ export function PackingChecklist({ items }: PackingChecklistProps) {
   const checkedCount = checked.filter(Boolean).length;
 
   return (
-    <div className="rounded-[16px] border border-line bg-surface p-5">
+    <div className="glass-static rounded-[20px] p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-xs font-semibold tracking-[0.1em] text-ink uppercase">
           <Backpack aria-hidden="true" className="size-4 text-clay" />
@@ -27,7 +27,7 @@ export function PackingChecklist({ items }: PackingChecklistProps) {
             "rounded-full px-2 py-0.5 font-mono text-[0.65rem]",
             checkedCount === items.length
               ? "bg-success text-white"
-              : "bg-surface-warm text-sage",
+              : "border border-white/40 bg-white/35 text-sage",
           )}
         >
           {checkedCount}/{items.length}
@@ -37,13 +37,13 @@ export function PackingChecklist({ items }: PackingChecklistProps) {
         Danh sách tham khảo từ bài viết. Đánh dấu những món bạn đã chuẩn bị.
       </p>
 
-      <fieldset className="mt-3 border-t border-line pt-2">
+      <fieldset className="mt-3 border-t border-white/30 pt-2">
         <legend className="sr-only">Danh sách hành lý cần chuẩn bị</legend>
         <div className="flex flex-col">
           {items.map((item, index) => (
             <label
               key={item}
-              className="flex cursor-pointer items-start gap-3 rounded-[6px] px-2 py-2 text-xs leading-5 text-ink transition-colors hover:bg-surface-warm/60"
+              className="flex cursor-pointer items-start gap-3 rounded-[8px] px-2 py-2 text-xs leading-5 text-ink transition-colors hover:bg-white/30"
             >
               <input
                 type="checkbox"

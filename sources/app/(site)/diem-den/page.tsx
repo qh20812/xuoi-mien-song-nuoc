@@ -30,8 +30,8 @@ export default async function DestinationListingPage() {
 
   return (
     <>
-      <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
-        <section className="grid grid-cols-1 items-end gap-8 border-b border-line pb-8 lg:grid-cols-12">
+      <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
+        <section className="glass-regular grid grid-cols-1 items-end gap-8 rounded-[28px] p-6 md:p-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Dấu ấn vùng miệt vườn & rừng nước
@@ -47,7 +47,7 @@ export default async function DestinationListingPage() {
           </div>
 
           <div className="lg:col-span-4 lg:flex lg:justify-end">
-            <div className="flex flex-col gap-3 rounded-[16px] bg-surface-warm p-5">
+            <div className="flex flex-col gap-3 rounded-[18px] border border-white/45 bg-white/30 p-5">
               <div className="flex items-center gap-2.5 text-sm font-semibold text-ink">
                 <MapPin aria-hidden="true" className="size-4 text-clay" />
                 {destinations.length} điểm đến
@@ -56,7 +56,7 @@ export default async function DestinationListingPage() {
                 <Route aria-hidden="true" className="size-4 text-sage" />
                 {connectedCount} điểm thuộc {tourCount} tuyến tour
               </div>
-              <p className="border-t border-line pt-3 text-xs leading-5 text-sage">
+              <p className="border-t border-line/70 pt-3 text-xs leading-5 text-sage">
                 Trải trên {provinceCount} tỉnh/thành đang có trong dữ liệu.
               </p>
             </div>
@@ -64,8 +64,8 @@ export default async function DestinationListingPage() {
         </section>
 
         {destinations.length === 0 ? (
-          <section className="mx-auto mt-8 flex max-w-xl flex-col items-center rounded-[20px] border border-dashed border-line bg-surface-warm/35 p-10 text-center">
-            <span className="flex size-12 items-center justify-center rounded-full bg-surface text-clay">
+          <section className="glass-static mx-auto mt-8 flex max-w-xl flex-col items-center rounded-[24px] border-dashed p-10 text-center">
+            <span className="flex size-12 items-center justify-center rounded-full bg-white/40 text-clay">
               <MapPin aria-hidden="true" className="size-5" />
             </span>
             <h2 className="mt-4 font-display text-xl font-semibold text-ink">
@@ -82,40 +82,42 @@ export default async function DestinationListingPage() {
         )}
       </Container>
 
-      <section className="bg-ink py-16 text-contrast-on-accent lg:py-20">
-        <Container className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <span className="text-xs font-semibold tracking-[0.14em] text-aqua uppercase">
-              Hành trình đã thiết kế sẵn
-            </span>
-            <h2 className="mt-3 max-w-[24ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-surface">
-              Bạn muốn xuôi dòng ghé thăm những điểm đến này?
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-surface/70 md:text-base">
-              Các hành trình hiện có đưa bạn qua những điểm đến tiêu biểu bằng xe
-              du lịch và đường thủy. Lịch khởi hành, giá và số chỗ được cập nhật
-              theo từng chuyến.
-            </p>
-          </div>
+      <section className="pb-16 md:pb-24">
+        <Container>
+          <div className="glass-dark grid grid-cols-1 items-center gap-8 rounded-[28px] p-6 text-contrast-on-accent md:p-10 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <span className="text-xs font-semibold tracking-[0.14em] text-aqua uppercase">
+                Hành trình đã thiết kế sẵn
+              </span>
+              <h2 className="mt-3 max-w-[24ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-surface">
+                Bạn muốn xuôi dòng ghé thăm những điểm đến này?
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-surface/70 md:text-base">
+                Các hành trình hiện có đưa bạn qua những điểm đến tiêu biểu bằng xe
+                du lịch và đường thủy. Lịch khởi hành, giá và số chỗ được cập nhật
+                theo từng chuyến.
+              </p>
+            </div>
 
-          <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">
-            <Link
-              href="/tour"
-              className={cn(
-                buttonVariants({ variant: "site", size: "site" }),
-                "w-full sm:w-auto",
-              )}
-            >
-              Xem các tuyến tour
-            </Link>
-            <a
-              href={siteSettings.zaloHref}
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm font-medium text-surface/80 transition-colors hover:text-surface"
-            >
-              Zalo tư vấn: {siteSettings.zalo}
-            </a>
+            <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">
+              <Link
+                href="/tour"
+                className={cn(
+                  buttonVariants({ variant: "site", size: "site" }),
+                  "w-full sm:w-auto",
+                )}
+              >
+                Xem các tuyến tour
+              </Link>
+              <a
+                href={siteSettings.zaloHref}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm font-medium text-surface/80 transition-colors hover:text-surface"
+              >
+                Zalo tư vấn: {siteSettings.zalo}
+              </a>
+            </div>
           </div>
         </Container>
       </section>

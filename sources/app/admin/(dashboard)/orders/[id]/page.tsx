@@ -41,7 +41,7 @@ function SectionCard({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+    <section className="glass-static rounded-[20px] p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-[16px] font-semibold text-ink">{title}</h2>
         {aside}
@@ -179,7 +179,7 @@ export default async function AdminOrderDetailPage({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[13px]">
                 <thead>
-                  <tr className="border-b border-line">
+                  <tr className="border-b border-white/30">
                     <th scope="col" className="py-2 pr-3 text-[12px] font-semibold text-sage">
                       #
                     </th>
@@ -197,7 +197,7 @@ export default async function AdminOrderDetailPage({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line">
+                <tbody className="divide-y divide-white/30">
                   {order.passengers.map((passenger, index) => (
                     <tr key={`${passenger.fullName ?? "khach"}-${index}`}>
                       <td className="py-2.5 pr-3 tabular-nums text-sage">{index + 1}</td>
@@ -238,7 +238,7 @@ export default async function AdminOrderDetailPage({
                   {formatVndDisplay(order.pricing.surcharge)}
                 </dd>
               </div>
-              <div className="mt-1 flex items-baseline justify-between gap-3 border-t border-line pt-3">
+              <div className="mt-1 flex items-baseline justify-between gap-3 border-t border-white/30 pt-3">
                 <dt className="text-[14px] font-semibold text-ink">Tổng cộng</dt>
                 <dd className="whitespace-nowrap font-mono text-[20px] font-semibold tabular-nums text-ink">
                   {formatVndDisplay(order.pricing.totalAmount)}
@@ -276,7 +276,7 @@ export default async function AdminOrderDetailPage({
                     id="assignee"
                     name="assigneeId"
                     defaultValue={order.assignedAdmin?.id ?? ""}
-                    className="h-10 rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+                    className="h-10 rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
                   >
                     <option value="">Chưa giao</option>
                     {assignees.map((admin) => (
@@ -287,7 +287,7 @@ export default async function AdminOrderDetailPage({
                   </select>
                   <button
                     type="submit"
-                    className="h-9 self-start rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+                    className="h-9 self-start rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
                   >
                     Lưu phân công
                   </button>
@@ -295,7 +295,7 @@ export default async function AdminOrderDetailPage({
 
                 <form
                   action={saveAdminNoteAction}
-                  className="flex flex-col gap-2 border-t border-line pt-3"
+                  className="flex flex-col gap-2 border-t border-white/30 pt-3"
                 >
                   <input type="hidden" name="orderId" value={order.id} />
                   <label
@@ -311,11 +311,11 @@ export default async function AdminOrderDetailPage({
                     maxLength={2000}
                     defaultValue={order.adminNote ?? ""}
                     placeholder="Khách hẹn gọi lại, cần xe 7 chỗ…"
-                    className="w-full rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+                    className="w-full rounded-[12px] border border-white/45 bg-white/35 px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
                   />
                   <button
                     type="submit"
-                    className="h-9 self-start rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+                    className="h-9 self-start rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
                   >
                     Lưu ghi chú
                   </button>
@@ -359,12 +359,12 @@ export default async function AdminOrderDetailPage({
         {order.statusHistory.length === 0 ? (
           <p className="text-[13px] text-sage">Chưa có ghi nhận nào.</p>
         ) : (
-          <ol className="relative flex flex-col gap-5 border-l border-line pl-6">
+          <ol className="relative flex flex-col gap-5 border-l border-white/30 pl-6">
             {order.statusHistory.map((row, index) => (
               <li key={`${row.createdAt}-${index}`} className="relative">
                 <span
                   aria-hidden="true"
-                  className={`absolute top-1.5 -left-[29px] size-2 rounded-full ring-4 ring-surface ${
+                  className={`absolute top-1.5 -left-[29px] size-2 rounded-full ring-4 ring-white ${
                     index === 0 ? "bg-clay" : "bg-ink/30"
                   }`}
                 />

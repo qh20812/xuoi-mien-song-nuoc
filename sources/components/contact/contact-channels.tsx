@@ -9,7 +9,7 @@ type ContactChannelsProps = {
 export function ContactChannels({ settings }: ContactChannelsProps) {
   return (
     <div className="flex flex-col gap-5">
-      <section className="rounded-[20px] border border-line bg-surface p-5 md:p-6">
+      <section className="glass-regular rounded-[24px] p-5 md:p-6">
         <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-clay uppercase">
           Kênh liên hệ trực tiếp
         </span>
@@ -17,7 +17,7 @@ export function ContactChannels({ settings }: ContactChannelsProps) {
           Zalo
         </h2>
 
-        <div className="mt-4 rounded-[12px] bg-surface-warm p-4">
+        <div className="mt-4 rounded-[16px] border border-white/40 bg-white/30 p-4">
           <span className="block text-xs text-sage">Zalo</span>
           <a
             href={settings.zaloHref}
@@ -32,19 +32,19 @@ export function ContactChannels({ settings }: ContactChannelsProps) {
           </span>
         </div>
 
-        <div className="mt-4 flex flex-col gap-3 border-t border-line pt-4">
+        <div className="mt-4 flex flex-col gap-3 border-t border-white/30 pt-4">
           <a
             href={settings.zaloHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] bg-clay px-4 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
+            className="glass-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-[14px] px-4 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
           >
             <MessageCircle aria-hidden="true" className="size-4" />
             Nhắn Zalo
           </a>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4 text-sm">
+        <div className="mt-4 flex flex-col gap-2 border-t border-white/30 pt-4 text-sm">
           <a
             href={settings.emailHref}
             className="inline-flex items-start gap-2 break-all text-sage transition-colors hover:text-ink"
@@ -59,7 +59,7 @@ export function ContactChannels({ settings }: ContactChannelsProps) {
         </div>
       </section>
 
-      <section className="rounded-[20px] border border-line bg-surface-warm/45 p-5 md:p-6">
+      <section className="glass-static rounded-[24px] p-5 md:p-6">
         <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-clay uppercase">
           Trước khi gửi lời nhắn
         </span>

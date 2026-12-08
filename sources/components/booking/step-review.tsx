@@ -8,7 +8,7 @@ import type {
 import type { SiteSettings } from "@/lib/contracts/site";
 import type { TourDepartureOption } from "@/lib/contracts/tour";
 import { calculateBookingPreview } from "@/lib/booking/preview";
-import { formatLongDateVN, formatVndDisplay } from "@/lib/format";
+import { formatGuestPrice, formatLongDateVN, formatVndDisplay } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 type StepReviewProps = {
@@ -40,12 +40,12 @@ export function StepReview({
 
   return (
     <div className="flex flex-col gap-7">
-      <section className="rounded-[16px] border border-line bg-surface p-4 md:p-6">
+      <section className="rounded-[20px] border border-white/40 bg-white/30 p-4 md:p-6">
         <h2 className="text-sm font-semibold tracking-[0.08em] text-ink uppercase">
           Thông tin giữ chỗ
         </h2>
 
-        <div className="mt-4 grid grid-cols-1 gap-5 border-t border-line pt-4 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-5 border-t border-white/30 pt-4 sm:grid-cols-2">
           <div className="flex items-start gap-2.5">
             <User aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-sage" />
             <div>
@@ -82,13 +82,13 @@ export function StepReview({
           </div>
         </div>
 
-        <div className="mt-4 border-t border-line pt-4">
+        <div className="mt-4 border-t border-white/30 pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="block text-[0.7rem] text-sage">Tour đã chọn</span>
               <span className="block text-sm font-semibold text-ink">{tour.name}</span>
             </div>
-            <span className="rounded border border-line bg-surface-warm px-2 py-1 font-mono text-[0.7rem] text-clay">
+            <span className="rounded-[8px] border border-white/50 bg-white/40 px-2 py-1 font-mono text-[0.7rem] text-clay">
               {tour.code}
             </span>
           </div>
@@ -112,7 +112,7 @@ export function StepReview({
             </p>
           ) : null}
           {contact.customerNote ? (
-            <p className="mt-3 rounded-[8px] bg-canvas p-3 text-xs leading-5 text-sage">
+            <p className="mt-3 rounded-[12px] border border-white/40 bg-white/30 p-3 text-xs leading-5 text-sage">
               <span className="font-semibold text-ink">Ghi chú:</span>{" "}
               {contact.customerNote}
             </p>
@@ -120,13 +120,13 @@ export function StepReview({
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-[16px] border border-line bg-surface">
-        <div className="flex items-center justify-between gap-3 border-b border-line bg-surface-warm/50 px-4 py-3 md:px-6">
+      <section className="overflow-hidden rounded-[20px] border border-white/40 bg-white/30">
+        <div className="flex items-center justify-between gap-3 border-b border-white/30 bg-white/25 px-4 py-3 md:px-6">
           <h2 className="text-sm font-semibold text-ink">Chi phí tạm tính</h2>
           <span className="text-xs text-sage">Đơn vị: VND</span>
         </div>
         <div className="p-4 md:p-6">
-          <div className="flex items-center justify-between gap-4 border-b border-line pb-3 text-sm">
+          <div className="flex items-center justify-between gap-4 border-b border-white/30 pb-3 text-sm">
             <span className="text-ink">
               {guests.adults} × Người lớn
             </span>
@@ -135,17 +135,17 @@ export function StepReview({
             </span>
           </div>
           {guests.children > 0 ? (
-            <div className="flex items-center justify-between gap-4 border-b border-line py-3 text-sm">
+            <div className="flex items-center justify-between gap-4 border-b border-white/30 py-3 text-sm">
               <span className="text-ink">
                 {guests.children} × Trẻ em 5–10 tuổi
               </span>
               <span className="font-mono text-xs text-ink tabular-nums">
-                {formatVndDisplay(guests.children * preview.priceChild)}
+                {formatGuestPrice(guests.children * preview.priceChild)}
               </span>
             </div>
           ) : null}
           {guests.infants > 0 ? (
-            <div className="flex items-center justify-between gap-4 border-b border-line py-3 text-sm">
+            <div className="flex items-center justify-between gap-4 border-b border-white/30 py-3 text-sm">
               <span className="text-ink">
                 {guests.infants} × Em bé
               </span>
@@ -153,7 +153,7 @@ export function StepReview({
             </div>
           ) : null}
           {preview.surchargePerPerson > 0 ? (
-            <div className="flex items-center justify-between gap-4 border-b border-line py-3 text-sm">
+            <div className="flex items-center justify-between gap-4 border-b border-white/30 py-3 text-sm">
               <span className="text-ink">Phụ thu ngày lễ</span>
               <span className="font-mono text-xs text-ink tabular-nums">
                 {formatVndDisplay(preview.billedGuests * preview.surchargePerPerson)}
@@ -180,7 +180,7 @@ export function StepReview({
         <BookingPolicy settings={settings} />
       </div>
 
-      <section className="rounded-[16px] border border-line bg-surface-warm/50 p-4 md:p-5">
+      <section className="rounded-[20px] border border-white/40 bg-white/30 p-4 md:p-5">
         <label htmlFor="booking-terms" className="flex cursor-pointer items-start gap-3">
           <input
             id="booking-terms"

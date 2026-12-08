@@ -29,7 +29,7 @@ export function TourDestinations({ destinations }: TourDestinationsProps) {
             href={`/diem-den/${destination.slug}`}
             className="group flex items-start gap-4 border-t border-line py-4"
           >
-            <div className="relative size-20 shrink-0 overflow-hidden rounded-[10px] border border-line bg-surface">
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-[12px] border border-white/40 bg-white/30">
               <Image
                 src={destination.image.src}
                 alt={destination.image.alt}

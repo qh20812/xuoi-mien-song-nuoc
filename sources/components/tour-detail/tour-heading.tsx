@@ -34,7 +34,7 @@ export function TourHeading({ tour }: TourHeadingProps) {
       </nav>
 
       <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-        <span className="rounded-[6px] border border-line bg-surface px-3 py-1 font-mono text-xs tracking-[0.03em] text-ink">
+        <span className="rounded-[8px] border border-white/50 bg-white/40 px-3 py-1 font-mono text-xs tracking-[0.03em] text-ink">
           MÃ TOUR: {tour.code}
         </span>
         <span className="inline-flex items-center gap-1.5 text-sm text-sage">

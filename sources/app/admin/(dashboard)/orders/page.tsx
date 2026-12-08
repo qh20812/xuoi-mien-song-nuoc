@@ -34,7 +34,7 @@ function buildHref(
 }
 
 const fieldClass =
-  "h-10 rounded-[10px] border border-line bg-surface text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 rounded-[12px] border border-white/45 bg-white/35 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 export default async function AdminOrdersPage({
   searchParams,
@@ -79,7 +79,7 @@ export default async function AdminOrdersPage({
             {canExport ? (
               <a
                 href={`/api/admin/orders/export${exportQuery ? `?${exportQuery}` : ""}`}
-                className="inline-flex h-10 items-center rounded-[10px] border border-line px-4 text-[13px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+                className="inline-flex h-10 items-center rounded-[12px] border border-white/50 bg-white/30 px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
               >
                 Xuất CSV
               </a>
@@ -90,7 +90,7 @@ export default async function AdminOrdersPage({
 
       <form
         method="get"
-        className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 md:flex-row md:items-end"
+        className="glass-regular flex flex-col gap-4 rounded-[20px] p-4 md:flex-row md:items-end"
       >
         <div className="flex w-full flex-col gap-1.5 md:w-[200px] md:shrink-0">
           <label htmlFor="filter-status" className="text-[12px] font-semibold text-sage">
@@ -149,7 +149,7 @@ export default async function AdminOrdersPage({
         <div className="flex items-center gap-3">
           <button
             type="submit"
-            className="h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
+            className="glass-primary h-10 rounded-[12px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
           >
             Lọc
           </button>
@@ -163,7 +163,7 @@ export default async function AdminOrdersPage({
       </form>
 
       {result.orders.length === 0 ? (
-        <div className="rounded-xl border border-line bg-surface py-12 text-center">
+        <div className="glass-static rounded-[20px] py-12 text-center">
           {hasFilter ? (
             <>
               <p className="text-[13px] text-sage">Không có đơn phù hợp.</p>
@@ -180,10 +180,10 @@ export default async function AdminOrdersPage({
         </div>
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-xl border border-line bg-surface xl:block">
+          <div className="glass-static hidden overflow-x-auto rounded-[20px] xl:block">
             <table className="w-full text-left text-[13px]">
               <thead>
-                <tr className="border-b border-line bg-surface-warm">
+                <tr className="border-b border-white/30 bg-white/25">
                   <th scope="col" className="px-4 py-3 text-[12px] font-semibold text-sage">
                     Mã đơn
                   </th>
@@ -216,9 +216,9 @@ export default async function AdminOrdersPage({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-white/30">
                 {result.orders.map((order) => (
-                  <tr key={order.id} className="h-[52px] transition-colors hover:bg-surface-warm/50">
+                  <tr key={order.id} className="h-[52px] transition-colors hover:bg-white/25">
                     <td className="px-4 py-2.5 align-middle">
                       <Link
                         href={`/admin/orders/${order.id}`}
@@ -263,7 +263,7 @@ export default async function AdminOrdersPage({
               <Link
                 key={order.id}
                 href={`/admin/orders/${order.id}`}
-                className="rounded-xl border border-line bg-surface p-4 transition-colors hover:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
+                className="glass-static rounded-[20px] p-4 transition-colors hover:border-white/80 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
               >
                 <span className="flex items-start justify-between gap-2">
                   <span className="font-mono text-[13px] text-ink">{order.code}</span>

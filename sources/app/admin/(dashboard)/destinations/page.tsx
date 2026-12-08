@@ -24,7 +24,7 @@ const OK_MESSAGE: Record<string, string> = {
 };
 
 const linkClass =
-  "inline-flex min-h-9 items-center rounded-[8px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "inline-flex min-h-9 items-center rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 export default async function AdminDestinationsPage({
   searchParams,
@@ -69,7 +69,7 @@ export default async function AdminDestinationsPage({
         </p>
       ) : null}
 
-      <details className="rounded-xl border border-line bg-surface p-4 md:p-5">
+      <details className="glass-thick rounded-[24px] p-4 md:p-5">
         <summary className="cursor-pointer text-[15px] font-semibold text-ink">
           Thêm điểm đến
         </summary>
@@ -84,14 +84,14 @@ export default async function AdminDestinationsPage({
       </details>
 
       {destinations.length === 0 ? (
-        <div className="rounded-xl border border-line bg-surface py-12 text-center">
+        <div className="glass-static rounded-[20px] py-12 text-center">
           <p className="text-[13px] text-sage">Chưa có điểm đến nào trong database.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+        <div className="glass-static overflow-x-auto rounded-[20px]">
           <table className="w-full text-left text-[13px]">
             <thead>
-              <tr className="border-b border-line bg-surface-warm">
+              <tr className="border-b border-white/30 bg-white/25">
                 <th scope="col" className="px-4 py-3 text-[12px] font-semibold text-sage">
                   Điểm đến
                 </th>
@@ -115,7 +115,7 @@ export default async function AdminDestinationsPage({
             </thead>
             <tbody>
               {destinations.map((destination) => (
-                <tr key={destination.id} className="border-b border-line last:border-b-0">
+                <tr key={destination.id} className="border-b border-white/30 last:border-b-0">
                   <td className="px-4 py-3">
                     <span className="block font-medium text-ink">{destination.name}</span>
                     <span className="font-mono text-[12px] text-sage">{destination.slug}</span>
@@ -129,7 +129,7 @@ export default async function AdminDestinationsPage({
                       className={
                         destination.status === "published"
                           ? "inline-flex rounded-full bg-success/10 px-2.5 py-1 text-[12px] font-medium text-success"
-                          : "inline-flex rounded-full bg-surface-warm px-2.5 py-1 text-[12px] font-medium text-sage"
+                          : "inline-flex rounded-full border border-white/40 bg-white/35 px-2.5 py-1 text-[12px] font-medium text-sage"
                       }
                     >
                       {DESTINATION_STATUS_LABEL[destination.status]}

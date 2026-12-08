@@ -15,9 +15,10 @@ export function CuisineSection({ cuisines }: CuisineSectionProps) {
   return (
     <section
       id="am-thuc"
-      className="scroll-mt-24 border-y border-line bg-surface py-16 md:py-24"
+      className="scroll-mt-24 py-16 md:py-24"
     >
       <Container>
+        <div className="glass-static rounded-[28px] p-6 md:p-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="Hương vị đồng bằng"
@@ -75,6 +76,7 @@ export function CuisineSection({ cuisines }: CuisineSectionProps) {
             </li>
           ))}
         </ol>
+        </div>
       </Container>
     </section>
   );

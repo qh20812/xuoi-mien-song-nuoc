@@ -9,7 +9,7 @@ import {
 } from "@/lib/media/resize-for-upload";
 
 const fieldClass =
-  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const labelClass = "text-[12px] font-semibold text-sage";
 
 type Stage = "idle" | "compressing" | "uploading";
@@ -100,7 +100,7 @@ export function MediaUploadForm() {
             type="file"
             required
             accept="image/jpeg,image/png,image/webp,image/avif"
-            className="block w-full cursor-pointer rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px] text-ink file:mr-3 file:rounded-[8px] file:border-0 file:bg-surface-warm file:px-3 file:py-1.5 file:text-[12px] file:font-semibold file:text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+            className="block w-full cursor-pointer rounded-[12px] border border-white/45 bg-white/35 px-3 py-2 text-[13px] text-ink file:mr-3 file:rounded-[10px] file:border-0 file:bg-white/35 file:px-3 file:py-1.5 file:text-[12px] file:font-semibold file:text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
           />
           <p className="text-[12px] text-sage">
             JPEG, PNG, WebP hoặc AVIF · tối đa {MAX_UPLOAD_LABEL} · ảnh lớn được tự nén
@@ -144,7 +144,7 @@ export function MediaUploadForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-10 items-center justify-center rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none disabled:opacity-60"
+          className="glass-primary inline-flex h-10 items-center justify-center rounded-[14px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none disabled:opacity-60"
         >
           {stage === "compressing"
             ? "Đang nén ảnh…"

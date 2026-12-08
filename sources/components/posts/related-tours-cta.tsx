@@ -18,10 +18,10 @@ export function RelatedToursCta({ tours }: RelatedToursCtaProps) {
         return (
           <article
             key={tour.code}
-            className="flex flex-col gap-4 rounded-[16px] border border-line bg-surface p-4 md:flex-row md:items-center md:justify-between md:p-5"
+            className="flex flex-col gap-4 rounded-[18px] border border-white/40 bg-white/30 p-4 md:flex-row md:items-center md:justify-between md:p-5"
           >
             <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center">
-              <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[10px] bg-surface-warm">
+              <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[12px] bg-surface-warm/40">
                 <Image
                   src={tour.coverImage.src}
                   alt={tour.coverImage.alt}
@@ -35,7 +35,7 @@ export function RelatedToursCta({ tours }: RelatedToursCtaProps) {
                   <span className="font-mono text-[0.68rem] text-clay">
                     {tour.code}
                   </span>
-                  <span className="rounded-full bg-surface-warm px-2 py-0.5 text-[0.65rem] text-ink">
+                  <span className="rounded-full border border-white/40 bg-white/35 px-2 py-0.5 text-[0.65rem] text-ink">
                     {tour.durationDays} ngày {tour.durationNights} đêm
                   </span>
                 </div>
@@ -61,7 +61,7 @@ export function RelatedToursCta({ tours }: RelatedToursCtaProps) {
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center justify-between gap-4 border-t border-line pt-3 md:justify-end md:border-t-0 md:pt-0">
+            <div className="flex shrink-0 items-center justify-between gap-4 border-t border-white/30 pt-3 md:justify-end md:border-t-0 md:pt-0">
               <div>
                 <span className="block text-[0.68rem] text-sage">Giá từ</span>
                 <span className="font-display text-lg font-semibold text-ink tabular-nums">
@@ -70,7 +70,7 @@ export function RelatedToursCta({ tours }: RelatedToursCtaProps) {
               </div>
               <Link
                 href={`/tour/${tour.slug}`}
-                className="inline-flex min-h-11 items-center justify-center rounded-[8px] bg-clay px-4 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
+                className="glass-primary inline-flex min-h-11 items-center justify-center rounded-[14px] px-4 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
               >
                 Xem tour
               </Link>

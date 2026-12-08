@@ -27,11 +27,12 @@ export default async function AdminLoginPage({
   const year = await getCopyrightYear();
 
   return (
-    <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-canvas px-4 py-10">
-      <div className="w-full max-w-[880px]">
-        <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-river-panel">
+    <main className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-canvas px-4 py-10">
+      <div className="site-ambient" aria-hidden="true" />
+      <div className="relative z-10 w-full max-w-[880px]">
+        <div className="glass-regular overflow-hidden rounded-[28px]">
           <div className="grid grid-cols-1 lg:grid-cols-10">
-            <aside className="hidden bg-ink p-10 lg:col-span-4 lg:flex lg:flex-col">
+            <aside className="hidden border-r border-white/10 bg-ink/90 p-10 lg:col-span-4 lg:flex lg:flex-col">
               <Image
                 src={logo}
                 alt=""

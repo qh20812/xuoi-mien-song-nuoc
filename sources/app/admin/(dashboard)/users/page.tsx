@@ -28,12 +28,12 @@ const OK_MESSAGE: Record<string, string> = {
 };
 
 const fieldClass =
-  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const labelClass = "text-[12px] font-semibold text-sage";
 const primaryButtonClass =
-  "h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
+  "glass-primary h-10 rounded-[14px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
 const ghostButtonClass =
-  "h-9 rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-9 rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 export default async function AdminUsersPage({
   searchParams,
@@ -82,7 +82,7 @@ export default async function AdminUsersPage({
         </p>
       ) : null}
 
-      <section className="rounded-xl border border-line bg-surface p-4 md:p-5">
+      <section className="glass-thick rounded-[24px] p-4 md:p-5">
         <h2 className="text-[15px] font-semibold text-ink">Thêm tài khoản</h2>
 
         <form
@@ -153,10 +153,10 @@ export default async function AdminUsersPage({
         </form>
       </section>
 
-      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+      <div className="glass-static overflow-x-auto rounded-[20px]">
         <table className="w-full text-left text-[13px]">
           <thead>
-            <tr className="border-b border-line bg-surface-warm">
+            <tr className="border-b border-white/30 bg-white/25">
               <th scope="col" className="px-4 py-3 text-[12px] font-semibold text-sage">
                 Tài khoản
               </th>
@@ -176,12 +176,12 @@ export default async function AdminUsersPage({
           </thead>
           <tbody>
             {users.map((user) => (
-              <tr key={user.id} className="border-b border-line align-top last:border-b-0">
+              <tr key={user.id} className="border-b border-white/30 align-top last:border-b-0">
                 <td className="px-4 py-3">
                   <span className="block font-medium text-ink">
                     {user.name}
                     {user.isSelf ? (
-                      <span className="ml-2 rounded bg-surface-warm px-1.5 py-0.5 text-[11px] text-sage">
+                      <span className="ml-2 rounded border border-white/40 bg-white/35 px-1.5 py-0.5 text-[11px] text-sage">
                         bạn
                       </span>
                     ) : null}
@@ -209,7 +209,7 @@ export default async function AdminUsersPage({
 
                 <td className="px-4 py-3">
                   <div className="flex flex-col gap-2">
-                    <details className="rounded-[10px] border border-line bg-surface-warm/60">
+                    <details className="rounded-[12px] border border-white/40 bg-white/25">
                       <summary className="cursor-pointer px-3 py-2 text-[12px] font-semibold text-ink">
                         Sửa
                       </summary>
@@ -261,7 +261,7 @@ export default async function AdminUsersPage({
                             name="isActive"
                             defaultChecked={user.isActive}
                             disabled={user.isSelf}
-                            className="size-4 rounded border-line"
+                            className="size-4 rounded border-white/40"
                           />
                           Đang hoạt động
                           {user.isSelf ? (
@@ -279,7 +279,7 @@ export default async function AdminUsersPage({
                       </form>
                     </details>
 
-                    <details className="rounded-[10px] border border-line bg-surface-warm/60">
+                    <details className="rounded-[12px] border border-white/40 bg-white/25">
                       <summary className="cursor-pointer px-3 py-2 text-[12px] font-semibold text-ink">
                         Đặt lại mật khẩu
                       </summary>
@@ -316,7 +316,7 @@ export default async function AdminUsersPage({
                         <input type="hidden" name="userId" value={user.id} />
                         <button
                           type="submit"
-                          className="h-9 rounded-[10px] border border-danger/30 px-3 text-[12px] font-semibold text-danger transition-colors hover:bg-danger/10 focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:outline-none"
+                          className="h-9 rounded-[12px] border border-danger/30 px-3 text-[12px] font-semibold text-danger transition-colors hover:bg-danger/10 focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:outline-none"
                         >
                           Xoá tài khoản
                         </button>

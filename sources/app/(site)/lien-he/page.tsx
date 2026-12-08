@@ -18,7 +18,7 @@ export default async function ContactPage() {
   const contactFaqs = await listContactFaqs();
 
   return (
-    <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
+    <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
       <nav
         aria-label="Đường dẫn trang"
         className="flex flex-wrap items-center gap-1.5 text-xs text-sage"
@@ -30,7 +30,7 @@ export default async function ContactPage() {
         <span className="font-medium text-ink">Liên hệ & hỗ trợ</span>
       </nav>
 
-      <section className="mt-6 grid grid-cols-1 items-end gap-8 border-b border-line pb-8 lg:grid-cols-12">
+      <section className="glass-regular mt-6 grid grid-cols-1 items-end gap-8 rounded-[28px] p-6 md:p-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
             Kết nối với đội ngũ điều phối
@@ -44,7 +44,7 @@ export default async function ContactPage() {
           </p>
         </div>
         <div className="lg:col-span-4 lg:flex lg:justify-end">
-          <div className="inline-flex items-start gap-3 rounded-[12px] border border-line bg-surface px-4 py-3">
+          <div className="inline-flex items-start gap-3 rounded-[16px] border border-white/40 bg-white/30 px-4 py-3">
             <ShieldCheck
               aria-hidden="true"
               className="mt-0.5 size-4 shrink-0 text-clay"

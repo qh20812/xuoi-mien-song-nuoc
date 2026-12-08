@@ -42,7 +42,7 @@ export function AdminMobileNav({
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-line bg-canvas px-4 lg:hidden">
+      <header className="glass-regular sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-x-0 border-t-0 border-b border-white/30 px-4 lg:hidden">
         <Link
           href="/admin"
           className="flex min-w-0 items-center gap-2.5 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
@@ -63,7 +63,7 @@ export function AdminMobileNav({
           aria-expanded={open}
           aria-controls="admin-mobile-nav"
           aria-label="Mở menu quản trị"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-line text-ink transition-colors hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-[12px] border border-white/50 bg-white/30 text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
         >
           <Menu aria-hidden="true" className="size-5" />
         </button>
@@ -83,13 +83,13 @@ export function AdminMobileNav({
             role="dialog"
             aria-modal="true"
             aria-label="Điều hướng quản trị"
-            className="relative flex h-full w-[300px] max-w-[85vw] flex-col bg-ink"
+            className="glass-dark-static relative flex h-full w-[300px] max-w-[85vw] flex-col border-y-0 border-l-0 border-r border-white/10"
           >
             <div className="relative flex items-center px-5 py-4">
               <Link
                 href="/admin"
                 onClick={() => setOpen(false)}
-                className="flex min-w-0 items-center gap-3 pr-10 focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-ink focus-visible:outline-none"
+                className="flex min-w-0 items-center gap-3 pr-10 focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-ink focus-visible:outline-none"
               >
                 <Image
                   src={logo}
@@ -112,7 +112,7 @@ export function AdminMobileNav({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Đóng menu quản trị"
-                className="absolute top-1/2 right-3 inline-flex size-11 shrink-0 -translate-y-1/2 items-center justify-center rounded-[10px] text-contrast-on-accent/70 transition-colors hover:bg-contrast-on-accent/10 hover:text-contrast-on-accent focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+                className="absolute top-1/2 right-3 inline-flex size-11 shrink-0 -translate-y-1/2 items-center justify-center rounded-[10px] text-contrast-on-accent/70 transition-colors hover:bg-white/10 hover:text-contrast-on-accent focus-visible:ring-2 focus-visible:ring-aqua focus-visible:outline-none"
               >
                 <X aria-hidden="true" className="size-5" />
               </button>
@@ -126,7 +126,7 @@ export function AdminMobileNav({
               />
             </div>
 
-            <div className="mt-auto border-t border-contrast-on-accent/10 px-5 py-4">
+            <div className="mt-auto border-t border-white/10 px-5 py-4">
               <p className="text-[10px] font-semibold tracking-[0.16em] text-contrast-on-accent/60 uppercase">
                 Quản trị viên
               </p>
@@ -137,7 +137,7 @@ export function AdminMobileNav({
               <form action={logoutAction} className="mt-3">
                 <button
                   type="submit"
-                  className="inline-flex min-h-9 items-center text-[12px] font-medium text-contrast-on-accent/70 underline underline-offset-4 transition-colors hover:text-contrast-on-accent focus-visible:ring-2 focus-visible:ring-clay focus-visible:outline-none"
+                  className="inline-flex min-h-9 items-center text-[12px] font-medium text-contrast-on-accent/70 underline underline-offset-4 transition-colors hover:text-contrast-on-accent focus-visible:ring-2 focus-visible:ring-aqua focus-visible:outline-none"
                 >
                   Đăng xuất
                 </button>

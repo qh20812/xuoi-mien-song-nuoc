@@ -20,16 +20,16 @@ export const metadata = {
 };
 
 const STATUS_BADGE: Record<string, string> = {
-  new: "bg-clay/15 text-clay",
-  read: "bg-surface-warm text-sage",
-  replied: "bg-success/10 text-success",
-  spam: "bg-danger/10 text-danger",
+  new: "border border-white/30 bg-clay-soft/60 text-clay",
+  read: "border border-white/40 bg-white/35 text-sage",
+  replied: "border border-success/20 bg-success/10 text-success",
+  spam: "border border-danger/20 bg-danger/10 text-danger",
 };
 
 const fieldClass =
-  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const ghostButtonClass =
-  "h-9 rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-9 rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 export default async function AdminMessagesPage({
   searchParams,
@@ -85,7 +85,7 @@ export default async function AdminMessagesPage({
 
       <form
         method="get"
-        className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 sm:flex-row sm:items-end"
+        className="glass-regular flex flex-col gap-3 rounded-[20px] p-4 sm:flex-row sm:items-end"
       >
         {status ? <input type="hidden" name="status" value={status} /> : null}
         <div className="flex w-full flex-col gap-1.5 sm:max-w-[320px]">
@@ -103,7 +103,7 @@ export default async function AdminMessagesPage({
         <div className="flex items-center gap-3">
           <button
             type="submit"
-            className="h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
+            className="glass-primary h-10 rounded-[12px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
           >
             Tìm
           </button>
@@ -117,7 +117,7 @@ export default async function AdminMessagesPage({
       </form>
 
       {result.messages.length === 0 ? (
-        <div className="rounded-xl border border-line bg-surface py-12 text-center">
+        <div className="glass-static rounded-[20px] py-12 text-center">
           <p className="text-[13px] text-sage">
             {status || q ? "Không có lời nhắn phù hợp." : "Chưa có lời nhắn nào."}
           </p>
@@ -125,7 +125,7 @@ export default async function AdminMessagesPage({
       ) : (
         <ul className="flex flex-col gap-3">
           {result.messages.map((message) => (
-            <li key={message.id} className="rounded-xl border border-line bg-surface p-4">
+            <li key={message.id} className="glass-static rounded-[20px] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-[14px] font-semibold text-ink">{message.name}</p>
@@ -159,7 +159,7 @@ export default async function AdminMessagesPage({
                 {message.message}
               </p>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/30 pt-3">
                 {message.status !== "read" ? (
                   <form action={setContactStatusAction}>
                     <input type="hidden" name="messageId" value={message.id} />
@@ -209,7 +209,7 @@ export default async function AdminMessagesPage({
                   <input type="hidden" name="returnTo" value={currentQuery} />
                   <button
                     type="submit"
-                    className="h-9 rounded-[10px] border border-danger/30 px-3 text-[12px] font-semibold text-danger transition-colors hover:bg-danger/10 focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:outline-none"
+                    className="h-9 rounded-[12px] border border-danger/30 bg-danger/5 px-3 text-[12px] font-semibold text-danger transition-colors hover:bg-danger/10 focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:outline-none"
                   >
                     Xoá
                   </button>
@@ -262,12 +262,12 @@ function StatusChip({
       className={cn(
         "inline-flex min-h-9 items-center gap-2 rounded-full border px-3 text-[12px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none",
         active
-          ? "border-clay bg-clay/10 text-clay"
-          : "border-line bg-surface text-sage hover:border-clay hover:text-ink",
+          ? "border-clay bg-clay-soft/60 text-clay"
+          : "border-white/45 bg-white/30 text-sage hover:border-white/80 hover:text-ink",
       )}
     >
       {label}
-      <span className="rounded-full bg-surface-warm px-1.5 text-[11px] text-sage">
+      <span className="rounded-full border border-white/40 bg-white/35 px-1.5 text-[11px] text-sage">
         {count}
       </span>
     </Link>

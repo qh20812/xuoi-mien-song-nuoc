@@ -65,7 +65,7 @@ export default async function AdminDashboardPage({
             <Link
               key={card.status}
               href={`/admin/orders?status=${card.status}`}
-              className="group rounded-xl border border-line bg-surface p-5 transition-colors hover:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
+              className="glass-static group rounded-[20px] p-5 transition-colors hover:border-white/80 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
             >
               <span className="flex items-start justify-between gap-3">
                 <span className="text-[13px] font-medium text-sage">{card.label}</span>
@@ -98,15 +98,15 @@ export default async function AdminDashboardPage({
         </div>
 
         {orders.length === 0 ? (
-          <div className="rounded-xl border border-line bg-surface py-12 text-center">
+          <div className="glass-static rounded-[20px] py-12 text-center">
             <p className="text-[13px] text-sage">Chưa có đơn nào.</p>
           </div>
         ) : (
           <>
-            <div className="hidden overflow-x-auto rounded-xl border border-line bg-surface md:block">
+            <div className="glass-static hidden overflow-x-auto rounded-[20px] md:block">
               <table className="w-full text-left text-[13px]">
                 <thead>
-                  <tr className="border-b border-line bg-surface-warm">
+                  <tr className="border-b border-white/30 bg-white/25">
                     <th scope="col" className="px-4 py-3 text-[12px] font-semibold text-sage">
                       Mã đơn
                     </th>
@@ -130,9 +130,9 @@ export default async function AdminDashboardPage({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line">
+                <tbody className="divide-y divide-white/30">
                   {orders.map((order) => (
-                    <tr key={order.id} className="h-[52px] transition-colors hover:bg-surface-warm/50">
+                    <tr key={order.id} className="h-[52px] transition-colors hover:bg-white/25">
                       <td className="px-4 py-2.5 align-middle">
                         <Link
                           href={`/admin/orders/${order.id}`}
@@ -173,7 +173,7 @@ export default async function AdminDashboardPage({
                 <Link
                   key={order.id}
                   href={`/admin/orders/${order.id}`}
-                  className="rounded-xl border border-line bg-surface p-4 transition-colors hover:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
+                  className="glass-static rounded-[20px] p-4 transition-colors hover:border-white/80 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
                 >
                   <span className="flex items-start justify-between gap-2">
                     <span className="font-mono text-[13px] text-ink">{order.code}</span>

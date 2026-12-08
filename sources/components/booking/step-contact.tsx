@@ -36,7 +36,7 @@ const PASSENGER_LABELS = {
 } as const;
 
 const inputClass =
-  "h-12 w-full rounded-[10px] border border-line bg-surface px-4 text-base text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20";
+  "h-12 w-full rounded-[12px] border border-white/45 bg-white/35 px-4 text-base text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20";
 
 function fieldErrorId(field: string) {
   return `${field}-error`;
@@ -61,7 +61,7 @@ export function StepContact({
         <h2 className="text-sm font-semibold tracking-[0.08em] text-ink uppercase">
           Thông tin người đại diện
         </h2>
-        <div className="mt-4 rounded-[16px] border border-line bg-surface p-4 md:p-6">
+        <div className="mt-4 rounded-[18px] border border-white/40 bg-white/30 p-4 md:p-6">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div>
               <label
@@ -225,7 +225,7 @@ export function StepContact({
                 errors.customerNote ? fieldErrorId("customerNote") : undefined
               }
               className={cn(
-                "min-h-24 w-full resize-y rounded-[10px] border border-line bg-surface px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20",
+                "min-h-24 w-full resize-y rounded-[12px] border border-white/45 bg-white/35 px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20",
                 errors.customerNote && "border-danger",
               )}
               placeholder="Ví dụ: một thành viên ăn chay, trẻ nhỏ cần ghế gần cửa sổ…"
@@ -244,7 +244,7 @@ export function StepContact({
 
       <details
         open={hasPassengerErrors || undefined}
-        className="group rounded-[16px] border border-line bg-surface"
+        className="group rounded-[20px] border border-white/40 bg-white/30"
       >
         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 md:px-6">
           <span className="flex items-center gap-2.5">
@@ -264,7 +264,7 @@ export function StepContact({
           />
         </summary>
 
-        <div className="border-t border-line p-4 md:p-6">
+        <div className="border-t border-white/30 p-4 md:p-6">
           <p className="mb-4 text-xs leading-5 text-sage">
             Bạn có thể bổ sung tên và năm sinh để nhân viên chuẩn bị danh sách
             đoàn. Bỏ trống nếu muốn cung cấp sau.
@@ -279,7 +279,7 @@ export function StepContact({
               return (
                 <div
                   key={index}
-                  className="grid grid-cols-1 gap-3 border-t border-line pt-4 first:border-t-0 first:pt-0 sm:grid-cols-[8rem_1fr_7rem]"
+                  className="grid grid-cols-1 gap-3 border-t border-white/30 pt-4 first:border-t-0 first:pt-0 sm:grid-cols-[8rem_1fr_7rem]"
                 >
                   <span className="self-center text-xs font-semibold text-ink">
                     Khách {index + 1}

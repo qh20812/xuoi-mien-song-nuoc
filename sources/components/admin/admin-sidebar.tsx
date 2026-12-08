@@ -17,10 +17,10 @@ export function AdminSidebar({
   logoutAction,
 }: AdminSidebarProps) {
   return (
-    <aside className="hidden bg-ink lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[248px] lg:shrink-0 lg:flex-col">
+    <aside className="glass-dark-static hidden border-y-0 border-l-0 border-r border-white/10 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[248px] lg:shrink-0 lg:flex-col">
       <Link
         href="/admin"
-        className="flex items-center gap-3 px-5 py-5 focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-ink focus-visible:outline-none"
+        className="flex items-center gap-3 px-5 py-5 focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-ink focus-visible:outline-none"
       >
         <Image
           src={logo}
@@ -46,7 +46,7 @@ export function AdminSidebar({
         />
       </div>
 
-      <div className="mt-auto border-t border-contrast-on-accent/10 px-5 py-4">
+      <div className="mt-auto border-t border-white/10 px-5 py-4">
         <p className="text-[10px] font-semibold tracking-[0.16em] text-contrast-on-accent/60 uppercase">
           Quản trị viên
         </p>
@@ -55,7 +55,7 @@ export function AdminSidebar({
         <form action={logoutAction} className="mt-3">
           <button
             type="submit"
-            className="inline-flex min-h-9 items-center text-[12px] font-medium text-contrast-on-accent/70 underline underline-offset-4 transition-colors hover:text-contrast-on-accent focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-ink focus-visible:outline-none"
+            className="inline-flex min-h-9 items-center text-[12px] font-medium text-contrast-on-accent/70 underline underline-offset-4 transition-colors hover:text-contrast-on-accent focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-ink focus-visible:outline-none"
           >
             Đăng xuất
           </button>

@@ -13,7 +13,7 @@ export function ProgramIntroSection() {
   return (
     <section
       id="gioi-thieu-chuong-trinh"
-      className="scroll-mt-24 bg-canvas py-16 md:py-24"
+      className="scroll-mt-24 py-16 md:py-24"
     >
       <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5" {...revealAttrs(0)}>
@@ -41,7 +41,7 @@ export function ProgramIntroSection() {
           </Link>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7">
+        <div className="glass-regular rounded-[24px] p-6 md:p-8 lg:col-span-6 lg:col-start-7">
           <div className="space-y-5">
             {paragraphs.map((paragraph, index) => (
               <p

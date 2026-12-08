@@ -61,6 +61,23 @@ test("dùng giá của chuyến khởi hành khi có, không có thì rơi về 
   assert.equal(withoutDeparture.surchargePerPerson, 0);
 });
 
+test("giá trẻ em 0đ: trẻ em miễn phí nhưng vẫn chiếm chỗ và chịu phụ thu lễ", () => {
+  const preview = calculateBookingPreview(
+    { priceAdult: 4_000_000, priceChild: 0 },
+    departure({
+      priceAdult: 4_000_000,
+      priceChild: 0,
+      holidaySurcharge: 200_000,
+    }),
+    { adults: 1, children: 2, infants: 0 },
+  );
+
+  assert.equal(preview.priceChild, 0);
+  assert.equal(preview.seats, 3);
+  assert.equal(preview.billedGuests, 3);
+  assert.equal(preview.total, 4_000_000 + 3 * 200_000);
+});
+
 test("phụ thu lễ chỉ áp cho người lớn + trẻ em, không áp cho em bé", () => {
   const preview = calculateBookingPreview(
     tour,

@@ -43,7 +43,7 @@ export function ItineraryTimeline({ tour }: ItineraryTimelineProps) {
               <span className="font-mono text-xs font-semibold tracking-[0.08em] text-clay uppercase">
                 Ngày {String(day.dayNumber).padStart(2, "0")}
               </span>
-              <span className="rounded-[8px] border border-line bg-surface px-3 py-1.5 text-xs text-sage">
+              <span className="rounded-[10px] border border-white/40 bg-white/30 px-3 py-1.5 text-xs text-sage">
                 Ăn: {day.meals.breakfast} · {day.meals.lunch} · {day.meals.dinner}
               </span>
             </div>

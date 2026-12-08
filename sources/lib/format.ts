@@ -5,6 +5,11 @@ export function formatVndDisplay(amount: number): string {
   return `${amount.toLocaleString("vi-VN")} ₫`;
 }
 
+/** Giá trẻ em: 0đ hiển thị "Miễn phí" thay vì "0 ₫". */
+export function formatGuestPrice(amount: number): string {
+  return amount > 0 ? formatVndDisplay(amount) : "Miễn phí";
+}
+
 /** Che số điện thoại trước khi hiển thị lại cho khách. */
 export function maskPhone(phone: string): string {
   if (phone.length < 8) return "***";

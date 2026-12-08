@@ -170,7 +170,7 @@ export function AdminNavLinks({
   })).filter((group) => group.links.length > 0);
 
   return (
-    <nav aria-label="Điều hướng quản trị" className="flex flex-col gap-5 px-3 py-2">
+    <nav aria-label="Điều hướng quản trị" className="flex flex-col gap-6 px-3 py-3">
       {groups.map((group) => (
         <div key={group.label} className="flex flex-col gap-1">
           <p className="px-3 pb-1 text-[10px] font-semibold tracking-[0.16em] text-contrast-on-accent/60 uppercase">
@@ -191,16 +191,16 @@ export function AdminNavLinks({
                 aria-current={active ? "page" : undefined}
                 aria-label={badge ? `${label}, ${badge} tin mới` : undefined}
                 className={cn(
-                  "relative flex min-h-11 items-center gap-3 rounded-md px-3 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-ink focus-visible:outline-none",
+                  "relative flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-ink focus-visible:outline-none",
                   active
-                    ? "bg-contrast-on-accent/10 text-contrast-on-accent"
-                    : "text-contrast-on-accent/60 hover:bg-contrast-on-accent/5 hover:text-contrast-on-accent",
+                    ? "bg-white/10 text-contrast-on-accent"
+                    : "text-contrast-on-accent/60 hover:bg-white/5 hover:text-contrast-on-accent",
                 )}
               >
                 {active ? (
                   <span
                     aria-hidden="true"
-                    className="absolute top-1/2 left-0 h-5 w-[3px] -translate-y-1/2 rounded-r bg-clay"
+                    className="absolute top-1/2 left-0 h-5 w-[3px] -translate-y-1/2 rounded-r bg-aqua"
                   />
                 ) : null}
                 <Icon aria-hidden="true" className="size-[18px] shrink-0" />
@@ -208,7 +208,7 @@ export function AdminNavLinks({
                 {badge ? (
                   <span
                     aria-hidden="true"
-                    className="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-clay px-1.5 py-0.5 text-[10px] leading-none font-semibold text-contrast-on-accent tabular-nums"
+                    className="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-aqua px-1.5 py-0.5 text-[10px] leading-none font-semibold text-ink tabular-nums"
                   >
                     {badge}
                   </span>

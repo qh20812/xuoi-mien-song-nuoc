@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { AccessDenied } from "@/components/admin/access-denied";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { TourDraftForm } from "@/components/admin/tour-draft-form";
 import { requireCapabilityPage } from "@/lib/auth/session";
+import { makeTourDraftKey } from "@/lib/admin/tour-draft";
 import { listMediaImageUrls } from "@/server/media/admin-media";
 import { createTourAction } from "../actions";
 
@@ -12,14 +14,14 @@ export const metadata = {
 };
 
 const fieldClass =
-  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const textareaClass =
-  "w-full rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "w-full rounded-[12px] border border-white/45 bg-white/35 px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const labelClass = "text-[12px] font-semibold text-sage";
 const primaryButtonClass =
-  "h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
+  "glass-primary h-10 rounded-[14px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
 const ghostButtonClass =
-  "h-10 inline-flex items-center rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "inline-flex h-10 items-center rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 export default async function AdminTourCreatePage({
   searchParams,
@@ -60,9 +62,11 @@ export default async function AdminTourCreatePage({
         </p>
       ) : null}
 
-      <form
+      <TourDraftForm
         action={createTourAction}
-        className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-4 md:p-5"
+        mode="create"
+        draftKey={makeTourDraftKey("create", admin.id)}
+        className="glass-thick flex flex-col gap-5 rounded-[24px] p-4 md:p-5"
       >
         <fieldset className="flex flex-col gap-3">
           <legend className="text-[15px] font-semibold text-ink">Thông tin chung</legend>
@@ -128,7 +132,7 @@ export default async function AdminTourCreatePage({
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">Thời lượng, giá &amp; trạng thái</legend>
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -152,9 +156,17 @@ export default async function AdminTourCreatePage({
             </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="basePriceChild" className={labelClass}>
-                Giá trẻ em *
+                Giá trẻ em (để trống = miễn phí)
               </label>
-              <input id="basePriceChild" name="basePriceChild" type="number" min={0} step={1000} required className={fieldClass} />
+              <input
+                id="basePriceChild"
+                name="basePriceChild"
+                type="number"
+                min={0}
+                step={1000}
+                placeholder="0"
+                className={fieldClass}
+              />
             </div>
             <div className="flex flex-col gap-1.5 md:col-span-2">
               <label htmlFor="childAgeNote" className={labelClass}>
@@ -179,13 +191,13 @@ export default async function AdminTourCreatePage({
               </select>
             </div>
             <label className="flex items-center gap-2 self-end text-[12px] text-ink">
-              <input type="checkbox" name="isFeatured" className="size-4 rounded border-line" />
+              <input type="checkbox" name="isFeatured" className="size-4 rounded border-white/40" />
               Tour nổi bật
             </label>
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">Ảnh bìa</legend>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="coverImageUrl" className={labelClass}>
@@ -207,7 +219,7 @@ export default async function AdminTourCreatePage({
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">
             Nội dung nổi bật, gallery &amp; OG
           </legend>
@@ -253,7 +265,7 @@ export default async function AdminTourCreatePage({
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">Chính sách, dặn dò &amp; SEO</legend>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div className="flex flex-col gap-1.5">
@@ -283,7 +295,7 @@ export default async function AdminTourCreatePage({
           </div>
         </fieldset>
 
-        <div className="flex items-center gap-3 border-t border-line pt-4">
+        <div className="flex items-center gap-3 border-t border-white/30 pt-4">
           <button type="submit" className={primaryButtonClass}>
             Tạo tour
           </button>
@@ -291,7 +303,7 @@ export default async function AdminTourCreatePage({
             Huỷ
           </Link>
         </div>
-      </form>
+      </TourDraftForm>
     </div>
   );
 }

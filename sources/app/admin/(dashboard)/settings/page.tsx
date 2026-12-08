@@ -12,7 +12,7 @@ export const metadata = {
 };
 
 const fieldClass =
-  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const labelClass = "text-[12px] font-semibold text-sage";
 
 const FIELDS = [
@@ -89,7 +89,7 @@ export default async function AdminSettingsPage({
 
       <form
         action={saveBookingSettingsAction}
-        className="rounded-xl border border-line bg-surface p-4 md:p-5"
+        className="glass-thick rounded-[24px] p-4 md:p-5"
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {FIELDS.map((field) => (
@@ -118,10 +118,10 @@ export default async function AdminSettingsPage({
           ))}
         </div>
 
-        <div className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+        <div className="mt-5 flex items-center gap-3 border-t border-white/30 pt-4">
           <button
             type="submit"
-            className="h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
+            className="glass-primary h-10 rounded-[14px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
           >
             Lưu cấu hình
           </button>
@@ -131,11 +131,11 @@ export default async function AdminSettingsPage({
         </div>
       </form>
 
-      <section className="rounded-xl border border-line bg-surface-warm/60 p-4 md:p-5">
+      <section className="glass-static rounded-[24px] p-4 md:p-5">
         <h2 className="text-[14px] font-semibold text-ink">Thông tin thương hiệu</h2>
         <p className="mt-1 text-[12px] leading-6 text-sage">
           Tên site, Zalo, email và địa chỉ đang đọc từ fixture
-          (<code className="rounded bg-surface px-1 py-0.5">lib/fixtures/site.ts</code>),
+          (<code className="rounded border border-white/40 bg-white/35 px-1 py-0.5">lib/fixtures/site.ts</code>),
           không đọc từ database — sửa ở đây sẽ không đổi nội dung công khai. Bản
           đang dùng:
         </p>

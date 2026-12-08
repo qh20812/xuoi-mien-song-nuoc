@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AccessDenied } from "@/components/admin/access-denied";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { TourDraftCleaner } from "@/components/admin/tour-draft-cleaner";
+import { TourDraftForm } from "@/components/admin/tour-draft-form";
 import { requireCapabilityPage } from "@/lib/auth/session";
+import { makeTourDraftKey } from "@/lib/admin/tour-draft";
 import { formatVndDisplay } from "@/lib/format";
 import {
   TOUR_STATUS_LABEL,
@@ -27,14 +30,14 @@ const OK_MESSAGE: Record<string, string> = {
 };
 
 const fieldClass =
-  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const textareaClass =
-  "w-full rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "w-full rounded-[12px] border border-white/45 bg-white/35 px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const labelClass = "text-[12px] font-semibold text-sage";
 const primaryButtonClass =
-  "h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
+  "glass-primary h-10 rounded-[14px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
 const ghostButtonClass =
-  "h-9 rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-9 rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 export default async function AdminTourEditPage({
   params,
@@ -56,6 +59,15 @@ export default async function AdminTourEditPage({
 
   const mediaUrls = await listMediaImageUrls();
   const okMessage = query.ok ? OK_MESSAGE[query.ok] : null;
+  const draftKeys =
+    query.ok === "created"
+      ? [
+          makeTourDraftKey("create", admin.id),
+          makeTourDraftKey("edit", admin.id, tour.slug),
+        ]
+      : query.ok === "saved"
+        ? [makeTourDraftKey("edit", admin.id, tour.slug)]
+        : [];
 
   return (
     <div className="flex flex-col gap-6">
@@ -73,6 +85,8 @@ export default async function AdminTourEditPage({
           </Link>
         }
       />
+
+      {draftKeys.length > 0 ? <TourDraftCleaner keys={draftKeys} /> : null}
 
       {okMessage ? (
         <p
@@ -92,7 +106,7 @@ export default async function AdminTourEditPage({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface p-4">
+      <div className="glass-static flex flex-wrap items-center gap-2 rounded-[20px] p-4">
         <span className="text-[12px] font-semibold text-sage">Trạng thái bán:</span>
         {(["draft", "published", "archived"] as const).map((status) => (
           <form key={status} action={setTourStatusAction}>
@@ -103,7 +117,7 @@ export default async function AdminTourEditPage({
               disabled={tour.status === status}
               className={
                 tour.status === status
-                  ? "h-9 rounded-[10px] border border-clay bg-clay/10 px-3 text-[12px] font-semibold text-clay"
+                  ? "h-9 rounded-[12px] border border-clay bg-clay-soft/60 px-3 text-[12px] font-semibold text-clay"
                   : ghostButtonClass
               }
             >
@@ -116,9 +130,11 @@ export default async function AdminTourEditPage({
         </span>
       </div>
 
-      <form
+      <TourDraftForm
         action={updateTourContentAction}
-        className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-4 md:p-5"
+        mode="edit"
+        draftKey={makeTourDraftKey("edit", admin.id, tour.slug)}
+        className="glass-thick flex flex-col gap-5 rounded-[24px] p-4 md:p-5"
       >
         <input type="hidden" name="slug" value={tour.slug} />
 
@@ -182,7 +198,7 @@ export default async function AdminTourEditPage({
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">
             Thời lượng &amp; giá
           </legend>
@@ -238,7 +254,7 @@ export default async function AdminTourEditPage({
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor="basePriceChild" className={labelClass}>
-                Giá trẻ em *
+                Giá trẻ em (để trống = miễn phí)
               </label>
               <input
                 id="basePriceChild"
@@ -246,8 +262,8 @@ export default async function AdminTourEditPage({
                 type="number"
                 min={0}
                 step={1000}
-                required
-                defaultValue={tour.basePriceChild}
+                placeholder="0"
+                defaultValue={tour.basePriceChild > 0 ? tour.basePriceChild : ""}
                 className={fieldClass}
               />
             </div>
@@ -285,14 +301,14 @@ export default async function AdminTourEditPage({
                 type="checkbox"
                 name="isFeatured"
                 defaultChecked={tour.isFeatured}
-                className="size-4 rounded border-line"
+                className="size-4 rounded border-white/40"
               />
               Tour nổi bật
             </label>
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">Ảnh bìa</legend>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_180px]">
@@ -321,7 +337,7 @@ export default async function AdminTourEditPage({
             </div>
 
             {tour.coverImageUrl ? (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] border border-line bg-surface-warm">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] border border-white/40 bg-surface-warm/40">
                 <Image
                   src={tour.coverImageUrl}
                   alt=""
@@ -331,14 +347,14 @@ export default async function AdminTourEditPage({
                 />
               </div>
             ) : (
-              <div className="flex aspect-[4/3] items-center justify-center rounded-[10px] border border-dashed border-line text-[12px] text-sage">
+              <div className="flex aspect-[4/3] items-center justify-center rounded-[12px] border border-dashed border-white/40 text-[12px] text-sage">
                 Chưa có ảnh bìa
               </div>
             )}
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">
             Nội dung nổi bật, gallery &amp; OG
           </legend>
@@ -413,7 +429,7 @@ export default async function AdminTourEditPage({
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">
             Chính sách &amp; dặn dò
           </legend>
@@ -449,7 +465,7 @@ export default async function AdminTourEditPage({
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">SEO</legend>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -481,7 +497,7 @@ export default async function AdminTourEditPage({
           </div>
         </fieldset>
 
-        <div className="flex items-center gap-3 border-t border-line pt-4">
+        <div className="flex items-center gap-3 border-t border-white/30 pt-4">
           <button type="submit" className={primaryButtonClass}>
             Lưu thay đổi
           </button>
@@ -492,9 +508,9 @@ export default async function AdminTourEditPage({
             Huỷ
           </Link>
         </div>
-      </form>
+      </TourDraftForm>
 
-      <details className="rounded-xl border border-danger/30 bg-danger/5 p-4">
+      <details className="rounded-[20px] border border-danger/30 bg-danger/5 p-4">
         <summary className="cursor-pointer text-[13px] font-semibold text-danger">
           Xoá tour
         </summary>

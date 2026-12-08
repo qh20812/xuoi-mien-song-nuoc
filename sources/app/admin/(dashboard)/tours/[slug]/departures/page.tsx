@@ -30,16 +30,16 @@ const OK_MESSAGE: Record<string, string> = {
 };
 
 const fieldClass =
-  "h-10 rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-10 rounded-[12px] border border-white/45 bg-white/35 px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const labelClass = "text-[12px] font-semibold text-sage";
 const primaryButtonClass =
-  "h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
+  "glass-primary h-10 rounded-[14px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
 const secondaryButtonClass =
-  "h-9 rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
+  "h-9 rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
 
 const STATUS_BADGE: Record<string, string> = {
   open: "bg-success/10 text-success",
-  closed: "bg-surface-warm text-sage",
+  closed: "border border-white/40 bg-white/35 text-sage",
   cancelled: "bg-danger/10 text-danger",
 };
 
@@ -99,7 +99,7 @@ export default async function AdminTourDeparturesPage({
 
       <section
         aria-labelledby="add-departure"
-        className="rounded-xl border border-line bg-surface p-4 md:p-5"
+        className="glass-thick rounded-[24px] p-4 md:p-5"
       >
         <h2 id="add-departure" className="text-[15px] font-semibold text-ink">
           Thêm chuyến khởi hành
@@ -188,7 +188,11 @@ export default async function AdminTourDeparturesPage({
               type="number"
               min={0}
               step={1000}
-              placeholder={String(tour.basePriceChild)}
+              placeholder={
+                tour.basePriceChild > 0
+                  ? String(tour.basePriceChild)
+                  : "Miễn phí"
+              }
               className={fieldClass}
             />
           </div>
@@ -221,14 +225,14 @@ export default async function AdminTourDeparturesPage({
       </section>
 
       {departures.length === 0 ? (
-        <div className="rounded-xl border border-line bg-surface py-12 text-center">
+        <div className="glass-static rounded-[20px] py-12 text-center">
           <p className="text-[13px] text-sage">Tour chưa có chuyến nào.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+        <div className="glass-static overflow-x-auto rounded-[20px]">
           <table className="w-full text-left text-[13px]">
             <thead>
-              <tr className="border-b border-line bg-surface-warm">
+              <tr className="border-b border-white/30 bg-white/25">
                 <th scope="col" className="px-4 py-3 text-[12px] font-semibold text-sage">
                   Khởi hành
                 </th>
@@ -254,7 +258,7 @@ export default async function AdminTourDeparturesPage({
                 const statusLabel = DEPARTURE_STATUS_LABEL[departure.status];
 
                 return (
-                  <tr key={departure.id} className="border-b border-line align-top last:border-b-0">
+                  <tr key={departure.id} className="border-b border-white/30 align-top last:border-b-0">
                     <td className="px-4 py-3">
                       <span className="block font-medium text-ink">
                         {formatDateVN(departure.departureDate)}
@@ -265,7 +269,7 @@ export default async function AdminTourDeparturesPage({
                         </span>
                       ) : null}
                       {departure.isPast ? (
-                        <span className="mt-1 inline-block rounded bg-surface-warm px-1.5 py-0.5 text-[11px] text-sage">
+                        <span className="mt-1 inline-block rounded border border-white/40 bg-white/35 px-1.5 py-0.5 text-[11px] text-sage">
                           đã qua
                         </span>
                       ) : null}
@@ -300,9 +304,11 @@ export default async function AdminTourDeparturesPage({
                         formatVndDisplay(departure.priceAdult)
                       )}
                       <span className="block text-[12px] text-sage">
-                        {departure.priceChild === null
-                          ? "trẻ em: theo tour"
-                          : `trẻ em: ${formatVndDisplay(departure.priceChild)}`}
+                        {departure.priceChild !== null
+                          ? `trẻ em: ${formatVndDisplay(departure.priceChild)}`
+                          : tour.basePriceChild > 0
+                            ? "trẻ em: theo tour"
+                            : "trẻ em: miễn phí"}
                       </span>
                       {departure.holidaySurcharge > 0 ? (
                         <span className="block text-[12px] text-sage">
@@ -368,7 +374,7 @@ export default async function AdminTourDeparturesPage({
                           ) : null}
                         </div>
 
-                        <details className="rounded-[10px] border border-line bg-surface-warm/60">
+                        <details className="rounded-[12px] border border-white/40 bg-white/25">
                           <summary className="cursor-pointer px-3 py-2 text-[12px] font-semibold text-ink">
                             Sửa chuyến
                           </summary>
@@ -484,6 +490,11 @@ export default async function AdminTourDeparturesPage({
                                 type="number"
                                 min={0}
                                 step={1000}
+                                placeholder={
+                                  tour.basePriceChild > 0
+                                    ? String(tour.basePriceChild)
+                                    : "Miễn phí"
+                                }
                                 defaultValue={departure.priceChild ?? ""}
                                 className={fieldClass}
                               />

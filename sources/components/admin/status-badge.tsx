@@ -4,14 +4,14 @@ import { cn } from "@/lib/utils";
 /** Màu chip theo token dự án — xem DESIGN.md §8.11. */
 const STATUS_STYLES: Record<string, string> = {
   new: "bg-warning/15 text-warning",
-  pending: "bg-surface-warm text-ink",
+  pending: "bg-white/35 text-ink",
   confirmed: "bg-success/15 text-success",
   completed: "bg-ink/10 text-ink",
   cancelled: "bg-danger/15 text-danger",
   expired: "bg-sage/15 text-sage",
 };
 
-const FALLBACK_STYLE = "bg-surface-warm text-ink";
+const FALLBACK_STYLE = "bg-white/35 text-ink";
 
 type StatusBadgeProps = {
   status: string;

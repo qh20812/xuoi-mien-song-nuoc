@@ -72,8 +72,8 @@ export default async function DestinationDetailPage({
         <span className="truncate font-medium text-ink">{destination.name}</span>
       </nav>
 
-      <article className="mt-6 overflow-hidden rounded-[24px] border border-line bg-surface">
-        <div className="relative aspect-[16/9] bg-surface-warm md:aspect-[21/9]">
+      <article className="glass-regular mt-6 overflow-hidden rounded-[28px]">
+        <div className="relative aspect-[16/9] bg-surface-warm/40 md:aspect-[21/9]">
           {destination.image ? (
             <Image
               src={destination.image.src}
@@ -96,10 +96,10 @@ export default async function DestinationDetailPage({
 
         <div className="p-6 md:p-10">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-surface-warm px-3 py-1 text-xs font-medium text-ink">
+            <span className="rounded-full border border-white/50 bg-white/40 px-3 py-1 text-xs font-medium text-ink">
               {destination.province}
             </span>
-            <span className="rounded-full bg-clay-soft/45 px-3 py-1 text-xs font-medium text-ink">
+            <span className="rounded-full border border-white/30 bg-clay-soft/60 px-3 py-1 text-xs font-medium text-ink">
               {destination.categoryGroupLabel}
             </span>
           </div>
@@ -155,7 +155,7 @@ export default async function DestinationDetailPage({
       </article>
 
       {destination.tourRefs.length > 0 ? (
-        <section className="mt-10 border-t border-line pt-8">
+        <section className="glass-static mt-10 rounded-[28px] p-6 md:p-8">
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
               <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
@@ -175,7 +175,7 @@ export default async function DestinationDetailPage({
               <Link
                 key={tour.code}
                 href={`/tour/${tour.slug}`}
-                className="group flex items-start justify-between gap-4 rounded-[16px] border border-line bg-surface p-4 transition-colors hover:border-clay/50"
+                className="group flex items-start justify-between gap-4 rounded-[18px] border border-white/40 bg-white/30 p-4 transition-colors hover:border-white/70"
               >
                 <div>
                   <span className="font-mono text-[12px] text-clay">{tour.code}</span>

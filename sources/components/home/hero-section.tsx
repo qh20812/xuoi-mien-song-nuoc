@@ -14,17 +14,17 @@ type HeroSectionProps = {
 
 export function HeroSection({ media }: HeroSectionProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-canvas">
+    <section className="relative isolate -mt-[84px] overflow-hidden bg-canvas lg:-mt-[96px]">
       <HeroVideo videoSrc={media.videoSrc} poster={media.poster} />
 
-      <Container className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center py-20 lg:min-h-[calc(100svh-4.5rem)] lg:py-24">
+      <Container className="relative flex min-h-[100svh] flex-col justify-center py-20 lg:py-24">
         <div className="max-w-3xl">
           <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             <span aria-hidden="true" className="h-px w-6 bg-white/40" />
             <span className="text-xs font-semibold tracking-[0.14em] text-surface uppercase">
               Sài Gòn · U Minh Hạ · Đất Mũi Cà Mau
             </span>
-            <span className="rounded-full bg-aqua px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink uppercase">
+            <span className="glass-dark rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-surface uppercase">
               {seasonFiveProgram.seasonLabel} · {seasonFiveProgram.durationLabel}
             </span>
           </div>
@@ -71,7 +71,7 @@ export function HeroSection({ media }: HeroSectionProps) {
             />
           </Link>
 
-          <div className="mt-10 grid grid-cols-1 gap-3 border-t border-white/20 pt-5 text-sm text-surface sm:grid-cols-2">
+          <div className="glass-dark mt-10 grid grid-cols-1 gap-3 rounded-[16px] p-4 text-sm text-surface sm:grid-cols-2">
             <span className="flex items-center gap-2">
               <MapPin aria-hidden="true" className="size-4 shrink-0 text-aqua" />
               Đón tại Quận 1 & Bến xe Miền Tây

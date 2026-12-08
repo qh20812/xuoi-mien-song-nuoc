@@ -212,7 +212,7 @@ Thêm vào `app/globals.css` (giữ nguyên token cũ):
 
 | Material | Blur | Nền | Viền | Dùng cho |
 |---|---:|---|---|---|
-| `glass-ultra` | 28px | surface 40% | trắng 58% | Header trên hero, badge nổi trên ảnh, floating nav |
+| `glass-ultra` | 28px | surface 40% | trắng 58% | Badge/header chữ sáng trên ảnh, floating nav |
 | `glass-thin` | 20px | surface 56% | trắng 56% | Filter bar, chip, toast, segmented control |
 | `glass-regular` | 20px | surface 74% | trắng 52% | Card featured, panel, booking summary |
 | `glass-thick` | 14px | surface 93% | line 18% | Form, dialog, article body; bảng dùng `glass-static` |
@@ -270,6 +270,16 @@ Thêm vào `app/globals.css` (giữ nguyên token cũ):
     backdrop-filter: blur(var(--glass-blur-md)) saturate(160%);
   }
 
+  .glass-dark-static {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--glass-bg-dark);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.08), transparent 38%);
+    border: 1px solid var(--glass-border-dark);
+    box-shadow: var(--glass-inner), var(--glass-shadow);
+    background-clip: padding-box;
+  }
+
   .glass-static {
     background-color: var(--glass-bg-static);
     background-image: linear-gradient(180deg, rgb(255 255 255 / 0.42), transparent 38%);
@@ -280,15 +290,17 @@ Thêm vào `app/globals.css` (giữ nguyên token cũ):
 
   .glass-primary {
     background-color: var(--glass-bg-primary);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent 42%);
     border: 1px solid rgb(255 255 255 / 0.22);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.18),
       0 10px 28px -18px rgb(10 61 69 / 0.60);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    backdrop-filter: blur(16px) saturate(160%);
   }
 }
 ```
+
+`glass-primary` là kính tint dày, **không blur**, để có thể đặt bên trong header/card kính mà
+không tạo lớp blur thứ hai.
 
 ### 5.3 Highlight & chiều sâu
 
@@ -494,7 +506,8 @@ Có thể dùng `corner-shape: superellipse(1.6)` như progressive enhancement; 
 ### 8.1 Header (storefront)
 
 - Floating bar: `fixed`, cách mép `12px` desktop / `8px` mobile, cao `64px` mobile → `72px` desktop.
-- Material: `glass-ultra` khi đang trên hero/ảnh; chuyển `glass-regular` khi scroll qua khỏi hero.
+- Material: `glass-regular` khi header dùng chữ ink (mặc định) để giữ tương phản trên video sáng;
+  chỉ dùng `glass-ultra` nếu header chuyển sang chữ sáng và có scrim. Không transition `backdrop-filter`.
 - Radius: `22px`; max-width `1320px`; padding ngang `16–24px`.
 - Trái: logo 36/40/48px + wordmark; không khung, không shadow quanh logo.
 - Giữa: nav 5 mục; active dùng gạch chân 2px hoặc tint `glass-thin`; `aria-current="page"`.
@@ -518,7 +531,7 @@ Có thể dùng `corner-shape: superellipse(1.6)` như progressive enhancement; 
 | Loại | Material | Quy tắc |
 |---|---|---|
 | Primary | `glass-primary` | Nền clay 90%, chữ `--site-contrast`, cao 48px, radius 14px |
-| Secondary | `glass-thin` | Viền trắng, chữ ink; trên ảnh dùng viền trắng + chữ trắng |
+| Secondary | Tint trắng + viền ink/20 | Chữ ink; không blur khi nằm trong card/header kính |
 | Ghost | Không nền | Chỉ dùng trong form/dialog; hover tint nhẹ |
 | Danger | Tint danger | Nền `danger/90`, chữ trắng; không dùng cho CTA chính |
 | Disabled | Giữ material | Giảm opacity 45%, `cursor: not-allowed`; không đổi blur |
@@ -617,7 +630,7 @@ Có thể dùng `corner-shape: superellipse(1.6)` như progressive enhancement; 
 ### 9.1 Trang chủ `/`
 
 1. Ambient field + hero video/ảnh full-bleed.
-2. Header `glass-ultra`, chuyển `glass-regular` sau hero.
+2. Header `glass-regular` (chữ ink) để giữ tương phản trên video; chỉ dùng `glass-ultra` nếu chuyển header sang chữ sáng + scrim.
 3. Hero chữ sáng trên scrim `ink/60–70`; CTA primary `glass-primary`.
 4. Promise strip: một dải `glass-thin` hoặc divider mảnh, không 3 card bằng nhau.
 5. Tour nổi bật: 1 card lớn `glass-regular` + 2 card phụ `glass-static`, bố cục lệch.
@@ -714,12 +727,13 @@ Admin là **công cụ làm việc**, không phải trang marketing.
 └──────────┴──────────────┘  └──────────────────────┘
 ```
 
-- Sidebar 248px `glass-dark` dạng static (không blur) để nhẹ máy; viền phải sáng mảnh.
+- Sidebar 248px `glass-dark-static` (không blur) để nhẹ máy; viền phải sáng mảnh.
 - Nav 3 nhóm: Vận hành / Nội dung / Hệ thống; nhãn 10px uppercase trắng 60%.
-- Nav item `min-h-11` (44px), radius 10px; active tint trắng 10% + thanh clay 3px;
-  `aria-current="page"`.
+- Nav item `min-h-11` (44px), radius 10px; active tint trắng 10% + thanh `bg-aqua` 3px
+  (aqua đủ tương phản trên nền tối); `aria-current="page"`.
 - Vùng nav `min-h-0 flex-1 overflow-y-auto`; footer admin cố định ngoài vùng cuộn.
-- Mobile: top bar `glass-dark` 56px + drawer 300px `glass-dark`; Escape, nút X, tự đóng khi đổi route.
+- Mobile: top bar `glass-regular` (chữ ink) + drawer 300px `glass-dark-static`; Escape, nút X,
+  tự đóng khi đổi route.
 - Content: `max-w-[1200px]`, padding `px-4 py-6 sm:px-6 lg:px-8 lg:py-8`.
 - Chỉ một vùng cuộn: document. Không đặt `overflow-y-auto` + `h-dvh` cho content.
 

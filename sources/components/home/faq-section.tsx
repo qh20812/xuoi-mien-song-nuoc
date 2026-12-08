@@ -13,7 +13,7 @@ export function FaqSection({ faqs, settings }: FaqSectionProps) {
   if (faqs.length === 0) return null;
 
   return (
-    <section id="faq" className="scroll-mt-24 bg-canvas py-16 md:py-24">
+    <section id="faq" className="scroll-mt-24 py-16 md:py-24">
       <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">
           <SectionHeading
@@ -24,7 +24,7 @@ export function FaqSection({ faqs, settings }: FaqSectionProps) {
             revealOrder={0}
           />
 
-          <div className="mt-6 rounded-[12px] border border-line bg-surface p-5">
+          <div className="glass-thin mt-6 rounded-[20px] p-5">
             <span className="block text-sm font-semibold text-ink">
               Cần hỗ trợ riêng?
             </span>
@@ -54,7 +54,7 @@ export function FaqSection({ faqs, settings }: FaqSectionProps) {
           </div>
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="glass-static rounded-[28px] p-6 md:p-8 lg:col-span-8">
           {faqs.map((faq, index) => (
             <details
               key={faq.question}

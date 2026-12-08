@@ -16,11 +16,11 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ navigation, settings }: SiteHeaderProps) {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-canvas">
+    <header className="glass-regular fixed inset-x-2 top-2 z-40 mx-auto max-w-[1320px] rounded-[22px] lg:inset-x-3 lg:top-3">
       <Container className="flex h-16 items-center justify-between gap-4 lg:h-[72px]">
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-3 rounded-sm py-1.5 text-left focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas focus-visible:outline-none"
+          className="group flex shrink-0 items-center gap-3 rounded-[14px] py-1.5 text-left focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-4 focus-visible:ring-offset-surface focus-visible:outline-none"
           aria-label={`${settings.name} – Trang chủ`}
         >
           <Image

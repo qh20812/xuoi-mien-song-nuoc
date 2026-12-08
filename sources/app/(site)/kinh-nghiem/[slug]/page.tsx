@@ -87,9 +87,9 @@ export default async function ExperienceDetailPage({
         <span className="truncate font-medium text-ink">{post.title}</span>
       </nav>
 
-      <header className="mt-6 border-b border-line pb-8">
+      <header className="glass-regular mt-6 rounded-[28px] p-6 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <span className="rounded-full bg-surface-warm px-3 py-1 text-xs font-semibold tracking-[0.1em] text-ink uppercase">
+          <span className="rounded-full border border-white/40 bg-white/35 px-3 py-1 text-xs font-semibold tracking-[0.1em] text-ink uppercase">
             {post.topicLabel}
           </span>
           <ShareButton title={post.title} />
@@ -111,8 +111,8 @@ export default async function ExperienceDetailPage({
         </div>
       </header>
 
-      <figure className="mt-7">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] bg-surface-warm md:aspect-[21/9]">
+      <figure className="glass-regular mt-7 rounded-[24px] p-2">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-[18px] bg-surface-warm/40 md:aspect-[21/9]">
           <Image
             src={post.coverImage.src}
             alt={post.coverImage.alt}
@@ -122,7 +122,7 @@ export default async function ExperienceDetailPage({
             className="object-cover"
           />
         </div>
-        <figcaption className="mt-3 text-xs leading-5 text-sage">
+        <figcaption className="mt-3 px-2 pb-1 text-xs leading-5 text-sage">
           {post.coverImage.alt} (Ảnh: Xuôi Miền Sông Nước)
         </figcaption>
       </figure>
@@ -133,7 +133,7 @@ export default async function ExperienceDetailPage({
             <ArticleToc sections={article.sections} compact />
           </div>
 
-          <div className="mt-6 lg:mt-0">
+          <div className="glass-thick mt-6 rounded-[28px] p-6 md:p-8 lg:mt-0">
             <ArticleBody article={article} />
           </div>
 
@@ -197,7 +197,7 @@ export default async function ExperienceDetailPage({
             <PackingChecklist items={post.checklist} />
           ) : null}
 
-          <div className="rounded-[16px] border border-line bg-surface-warm/45 p-5">
+          <div className="glass-regular rounded-[24px] p-5">
             <span className="text-[0.68rem] font-semibold tracking-[0.1em] text-sage uppercase">
               Tư vấn trực tiếp
             </span>

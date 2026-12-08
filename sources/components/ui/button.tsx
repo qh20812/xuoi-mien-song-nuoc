@@ -17,9 +17,9 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
-        site: "bg-clay text-contrast-on-accent hover:bg-clay-hover focus-visible:border-clay focus-visible:ring-clay/30",
+        site: "glass-primary border border-white/20 text-contrast-on-accent hover:bg-clay-hover focus-visible:border-clay focus-visible:ring-clay/30",
         "site-outline":
-          "border-ink bg-transparent text-ink hover:bg-ink/5 focus-visible:border-ink focus-visible:ring-ink/20",
+          "border border-ink/20 bg-white/35 text-ink hover:bg-white/55 focus-visible:border-ink focus-visible:ring-ink/20",
       },
       size: {
         default:
@@ -33,8 +33,8 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
-        site: "h-12 gap-2 rounded-[10px] px-6 text-sm font-semibold",
-        "site-sm": "h-10 gap-1.5 rounded-[10px] px-4 text-sm font-semibold",
+        site: "h-12 gap-2 rounded-[14px] px-6 text-sm font-semibold",
+        "site-sm": "h-10 gap-1.5 rounded-[14px] px-4 text-sm font-semibold",
       },
     },
     defaultVariants: {

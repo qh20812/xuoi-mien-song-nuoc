@@ -34,14 +34,14 @@ export function LookupResult({ order, onRequestCancel }: LookupResultProps) {
     ["new", "pending", "confirmed"].includes(order.status);
 
   return (
-    <article className="overflow-hidden rounded-[20px] border border-line bg-surface">
-      <div className="flex flex-col justify-between gap-4 border-b border-line p-5 md:flex-row md:items-center md:p-7">
+    <article className="glass-regular overflow-hidden rounded-[28px]">
+      <div className="flex flex-col justify-between gap-4 border-b border-white/30 p-5 md:flex-row md:items-center md:p-7">
         <div>
           <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-sage uppercase">
             Mã đơn
           </span>
           <div className="mt-1 flex flex-wrap items-center gap-3">
-            <span className="rounded border border-line bg-surface-warm px-2.5 py-1 font-mono text-sm font-semibold text-ink">
+            <span className="rounded-[8px] border border-white/50 bg-white/40 px-2.5 py-1 font-mono text-sm font-semibold text-ink">
               {order.code}
             </span>
             <span className="text-xs text-sage">
@@ -52,7 +52,7 @@ export function LookupResult({ order, onRequestCancel }: LookupResultProps) {
         <OrderStatusBadge status={order.status} label={order.statusLabel} />
       </div>
 
-      <div className="grid grid-cols-1 gap-8 border-b border-line p-5 md:p-7 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-8 border-b border-white/30 p-5 md:p-7 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-clay uppercase">
             {order.tour.code}
@@ -68,7 +68,7 @@ export function LookupResult({ order, onRequestCancel }: LookupResultProps) {
             {order.tour.durationDays} ngày {order.tour.durationNights} đêm
           </p>
 
-          <div className="mt-5 grid grid-cols-1 gap-4 border-t border-line pt-5 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/30 pt-5 sm:grid-cols-2">
             <div className="flex items-start gap-2.5">
               <CalendarDays
                 aria-hidden="true"
@@ -139,14 +139,14 @@ export function LookupResult({ order, onRequestCancel }: LookupResultProps) {
           </div>
 
           {order.customerNote ? (
-            <p className="mt-5 rounded-[10px] bg-canvas p-3 text-sm leading-6 text-sage">
+            <p className="mt-5 rounded-[12px] border border-white/40 bg-white/30 p-3 text-sm leading-6 text-sage">
               <span className="font-semibold text-ink">Ghi chú:</span>{" "}
               {order.customerNote}
             </p>
           ) : null}
         </div>
 
-        <div className="flex flex-col justify-between rounded-[14px] border border-line bg-canvas p-4 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-[18px] border border-white/40 bg-white/30 p-4 lg:col-span-5">
           <div>
             <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-sage uppercase">
               Chi tiết suất đặt
@@ -176,7 +176,7 @@ export function LookupResult({ order, onRequestCancel }: LookupResultProps) {
               </div>
             </div>
 
-            <div className="mt-4 border-t border-line pt-4">
+            <div className="mt-4 border-t border-white/30 pt-4">
               <span className="block text-[0.7rem] text-sage">
                 Tổng tạm tính
               </span>
@@ -187,7 +187,7 @@ export function LookupResult({ order, onRequestCancel }: LookupResultProps) {
           </div>
 
           {hasActiveHold && order.holdExpiresAt ? (
-            <div className="mt-4 rounded-[10px] border border-clay/20 bg-surface p-3">
+            <div className="mt-4 rounded-[12px] border border-white/40 bg-white/35 p-3">
               <span className="flex items-center gap-1.5 text-xs font-semibold text-ink">
                 <Clock3 aria-hidden="true" className="size-4 text-clay" />
                 Thời hạn giữ chỗ

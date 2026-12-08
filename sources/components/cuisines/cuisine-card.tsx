@@ -22,7 +22,7 @@ function RelatedTours({ cuisine }: { cuisine: CuisineListingData }) {
           key={tour.code}
           href={`/tour/${tour.slug}`}
           title={tour.name}
-          className="rounded border border-line bg-surface-warm px-2 py-0.5 font-mono text-[0.65rem] text-clay transition-colors hover:border-clay/40 hover:bg-clay-soft/40"
+          className="rounded-[8px] border border-white/40 bg-white/30 px-2 py-0.5 font-mono text-[0.65rem] text-clay transition-colors hover:border-clay/40 hover:bg-clay-soft/40"
         >
           {tour.code}
         </Link>
@@ -64,15 +64,15 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
 
   if (variant === "lead") {
     return (
-      <article className="rounded-[22px] border border-line bg-surface-warm/45 p-6 md:p-9 lg:p-11">
+      <article className="glass-regular rounded-[28px] p-6 md:p-9 lg:p-11">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col justify-between border-b border-line pb-6 lg:col-span-4 lg:border-r lg:border-b-0 lg:pb-0 lg:pr-8">
+          <div className="flex flex-col justify-between border-b border-white/30 pb-6 lg:col-span-4 lg:border-r lg:border-b-0 lg:pb-0 lg:pr-8">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-2xl font-medium tracking-tight text-clay">
                   {serial}
                 </span>
-                <span className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-ink">
+                <span className="rounded-full border border-white/50 bg-white/40 px-3 py-1 text-xs font-medium text-ink">
                   {cuisine.province}
                 </span>
               </div>
@@ -85,7 +85,7 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
                 </Link>
               </h2>
             </div>
-            <div className="mt-6 border-t border-line pt-4">
+            <div className="mt-6 border-t border-white/30 pt-4">
               <WhereToEat cuisine={cuisine} />
             </div>
           </div>
@@ -94,7 +94,7 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
             <p className="max-w-[68ch] text-base leading-7 text-ink md:text-lg">
               {cuisine.description}
             </p>
-            <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-4">
+            <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-white/30 pt-4">
               <RelatedTours cuisine={cuisine} />
               <DetailLink cuisine={cuisine} />
             </div>
@@ -105,10 +105,10 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
   }
 
   return (
-    <article className="flex h-full flex-col rounded-[20px] border border-line bg-surface p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35 md:p-7">
+    <article className="glass-static flex h-full flex-col rounded-[24px] p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80 md:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-xl font-medium text-clay">{serial}</span>
-        <span className="rounded-full bg-surface-warm px-2.5 py-1 text-[0.68rem] font-medium text-ink">
+        <span className="rounded-full border border-white/40 bg-white/35 px-2.5 py-1 text-[0.68rem] font-medium text-ink">
           {cuisine.province}
         </span>
       </div>
@@ -131,11 +131,11 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
         {cuisine.description}
       </p>
 
-      <div className="mt-5 border-t border-line pt-4">
+      <div className="mt-5 border-t border-white/30 pt-4">
         <WhereToEat cuisine={cuisine} />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-line pt-4">
+      <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-white/30 pt-4">
         <RelatedTours cuisine={cuisine} />
         <DetailLink cuisine={cuisine} />
       </div>

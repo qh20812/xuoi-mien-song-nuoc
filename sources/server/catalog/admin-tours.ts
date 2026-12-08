@@ -76,7 +76,7 @@ export type TourContentInput = {
   durationDays: number;
   durationNights: number;
   basePriceAdult: number;
-  basePriceChild: number;
+  basePriceChild?: number | null;
   childAgeNote: string | null;
   cancellationPolicy: string | null;
   packingNotes: string | null;
@@ -196,7 +196,7 @@ function normalize(input: TourContentInput) {
     durationDays: assertInt(input.durationDays, 1, 30, "Số ngày"),
     durationNights: assertInt(input.durationNights, 0, 29, "Số đêm"),
     basePriceAdult: assertInt(input.basePriceAdult, 0, 1_000_000_000, "Giá người lớn"),
-    basePriceChild: assertInt(input.basePriceChild, 0, 1_000_000_000, "Giá trẻ em"),
+    basePriceChild: assertInt(input.basePriceChild ?? 0, 0, 1_000_000_000, "Giá trẻ em"),
     childAgeNote: text(input.childAgeNote, 255),
     cancellationPolicy: text(input.cancellationPolicy, 5000),
     packingNotes: text(input.packingNotes, 5000),

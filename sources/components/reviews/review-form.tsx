@@ -80,7 +80,7 @@ export function ReviewForm({ orderCode, phone, defaultName }: ReviewFormProps) {
   return (
     <section
       aria-labelledby="review-heading"
-      className="rounded-[16px] border border-line bg-surface p-5 md:p-6"
+      className="glass-static rounded-[24px] p-5 md:p-6"
     >
       <h2
         id="review-heading"
@@ -135,7 +135,7 @@ export function ReviewForm({ orderCode, phone, defaultName }: ReviewFormProps) {
             onChange={(event) => setName(event.target.value)}
             maxLength={120}
             required
-            className="h-11 rounded-[10px] border border-line bg-surface px-3 text-sm text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+            className="h-11 rounded-[12px] border border-white/45 bg-white/35 px-3 text-sm text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
           />
         </div>
 
@@ -151,7 +151,7 @@ export function ReviewForm({ orderCode, phone, defaultName }: ReviewFormProps) {
             maxLength={1000}
             required
             placeholder="Hướng dẫn viên, món ăn, điểm dừng bạn thích nhất…"
-            className="w-full rounded-[10px] border border-line bg-surface px-3 py-2 text-sm leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+            className="w-full rounded-[12px] border border-white/45 bg-white/35 px-3 py-2 text-sm leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
           />
           <span className="text-[11px] text-sage">{comment.length}/1000</span>
         </div>
@@ -179,7 +179,7 @@ export function ReviewForm({ orderCode, phone, defaultName }: ReviewFormProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex min-h-11 items-center rounded-[10px] bg-clay px-5 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
+            className="glass-primary inline-flex min-h-11 items-center rounded-[14px] px-5 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
           >
             {submitting ? "Đang gửi…" : "Gửi đánh giá"}
           </button>

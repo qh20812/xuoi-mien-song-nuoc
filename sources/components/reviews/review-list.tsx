@@ -46,7 +46,7 @@ export function ReviewList({
         </div>
 
         {summary.count > 0 ? (
-          <div className="rounded-[12px] border border-line bg-surface px-4 py-3 text-right">
+          <div className="rounded-[14px] border border-white/50 bg-white/40 px-4 py-3 text-right">
             <p className="font-display text-2xl leading-none font-semibold text-ink tabular-nums">
               {summary.average.toFixed(1)}
               <span className="text-sm font-normal text-sage">/5</span>
@@ -62,7 +62,7 @@ export function ReviewList({
         {reviews.map((review) => (
           <li
             key={review.id}
-            className="flex flex-col rounded-[14px] border border-line bg-surface p-4"
+            className="flex flex-col rounded-[16px] border border-white/45 bg-white/35 p-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -92,7 +92,7 @@ export function ReviewList({
             </p>
 
             {review.adminReply ? (
-              <div className="mt-3 rounded-[10px] border border-line bg-surface-warm/60 p-3">
+              <div className="mt-3 rounded-[10px] border border-white/40 bg-white/35 p-3">
                 <p className="text-[11px] font-semibold tracking-[0.08em] text-sage uppercase">
                   Phản hồi từ Xuôi Miền Sông Nước
                 </p>

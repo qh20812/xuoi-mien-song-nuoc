@@ -28,9 +28,9 @@ export function RelatedTourCard({
   const price = departure?.priceAdult ?? tour.priceAdult;
 
   return (
-    <article className="flex h-full flex-col rounded-[18px] border border-line bg-surface p-5">
+    <article className="glass-static flex h-full flex-col rounded-[24px] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded border border-line bg-surface-warm px-2.5 py-1 font-mono text-[0.68rem] text-clay">
+        <span className="rounded-[8px] border border-white/50 bg-white/40 px-2.5 py-1 font-mono text-[0.68rem] text-clay">
           {tour.code}
         </span>
         <span
@@ -69,7 +69,7 @@ export function RelatedTourCard({
         </span>
       </div>
 
-      <div className="mt-4 rounded-[10px] bg-canvas p-3 text-xs leading-5 text-sage">
+      <div className="mt-4 rounded-[12px] border border-white/40 bg-white/30 p-3 text-xs leading-5 text-sage">
         <span className="flex items-start gap-2">
           <Utensils aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-clay" />
           <span>
@@ -80,7 +80,7 @@ export function RelatedTourCard({
         </span>
       </div>
 
-      <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-line pt-4">
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-white/30 pt-4">
         <div>
           <span className="block text-[0.68rem] text-sage">Giá từ</span>
           <span className="font-display text-lg font-semibold text-ink tabular-nums">

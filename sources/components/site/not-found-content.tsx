@@ -18,7 +18,7 @@ export function NotFoundContent() {
   return (
     <section className="flex min-h-[calc(100dvh-4rem)] items-start lg:min-h-[calc(100dvh-5rem)] lg:items-center">
       <Container className="w-full py-14 md:py-20 lg:py-24">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="glass-regular grid grid-cols-1 gap-12 rounded-[28px] p-6 md:p-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <p className="font-sans text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Lỗi 404 · Không tìm thấy trang
@@ -55,7 +55,7 @@ export function NotFoundContent() {
               </Link>
             </div>
 
-            <div className="mt-10 border-t border-line pt-6">
+            <div className="mt-10 border-t border-white/30 pt-6">
               <h2 className="text-xs font-semibold tracking-[0.14em] text-sage uppercase">
                 Hoặc tiếp tục từ
               </h2>
@@ -64,7 +64,7 @@ export function NotFoundContent() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-ink underline-offset-4 transition-colors hover:text-clay hover:underline focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
+                      className="inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-ink underline-offset-4 transition-colors hover:text-clay hover:underline focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
                     >
                       {item.label}
                     </Link>
@@ -77,7 +77,7 @@ export function NotFoundContent() {
                   href={siteSettings.zaloHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
+                  className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-clay focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
                 >
                   {siteSettings.zalo}
                 </a>

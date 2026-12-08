@@ -31,7 +31,7 @@ export function AuditMetaDetails({ entity, action, meta }: AuditMetaDetailsProps
         Xem
       </summary>
 
-      <div className="mt-2 max-w-[420px] rounded-[8px] border border-line bg-surface-warm p-2.5">
+      <div className="mt-2 max-w-[420px] rounded-[12px] border border-white/40 bg-white/30 p-2.5">
         <dl className="flex flex-col gap-2">
           {entries.map((entry, index) => (
             <div key={`${entry.label}-${index}`} className="flex flex-col gap-0.5">
@@ -44,7 +44,7 @@ export function AuditMetaDetails({ entity, action, meta }: AuditMetaDetailsProps
         </dl>
 
         {raw ? (
-          <details className="mt-2 border-t border-line pt-2">
+          <details className="mt-2 border-t border-white/30 pt-2">
             <summary className="cursor-pointer text-[11px] font-medium text-sage hover:text-ink focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none">
               JSON gốc
             </summary>
@@ -73,7 +73,7 @@ function MetaValue({ entry }: { entry: AuditMetaEntry }) {
           alt=""
           width={96}
           height={96}
-          className="h-16 w-16 rounded-[6px] border border-line object-cover"
+          className="h-16 w-16 rounded-[8px] border border-white/40 object-cover"
         />
       </a>
     );

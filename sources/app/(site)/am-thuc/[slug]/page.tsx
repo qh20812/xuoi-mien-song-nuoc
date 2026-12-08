@@ -93,13 +93,13 @@ export default async function CuisineDetailPage({
         <span className="font-medium text-ink">{cuisine.name}</span>
       </nav>
 
-      <section className="mt-6 rounded-[24px] border border-line bg-surface p-6 md:p-10 lg:p-14">
+      <section className="glass-regular mt-6 rounded-[28px] p-6 md:p-10 lg:p-14">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="rounded-full bg-clay-soft/50 px-3 py-1 text-xs font-semibold tracking-[0.1em] text-ink uppercase">
+          <span className="rounded-full border border-white/30 bg-clay-soft/60 px-3 py-1 text-xs font-semibold tracking-[0.1em] text-ink uppercase">
             Món {String(cuisine.sortOrder).padStart(2, "0")} /{" "}
             {String(total).padStart(2, "0")}
           </span>
-          <span className="rounded-full bg-surface-warm px-3 py-1 text-xs font-medium text-ink">
+          <span className="rounded-full border border-white/50 bg-white/40 px-3 py-1 text-xs font-medium text-ink">
             {cuisine.province}
           </span>
         </div>
@@ -126,7 +126,7 @@ export default async function CuisineDetailPage({
       </section>
 
       <section className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-        <div className="flex flex-col gap-7 lg:col-span-7">
+        <div className="glass-thick flex flex-col gap-7 rounded-[28px] p-6 md:p-8 lg:col-span-7">
           <div>
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Trong hành trình
@@ -166,7 +166,7 @@ export default async function CuisineDetailPage({
             )}
           </div>
 
-          <div className="rounded-[14px] border border-line bg-surface-warm/45 p-5">
+          <div className="rounded-[16px] border border-white/40 bg-white/30 p-5">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
               <Info aria-hidden="true" className="size-4 text-clay" />
               Lưu ý khi thưởng thức
@@ -179,7 +179,7 @@ export default async function CuisineDetailPage({
           </div>
         </div>
 
-        <aside className="rounded-[20px] border border-line bg-surface p-5 shadow-river-card md:p-6 lg:col-span-5">
+        <aside className="glass-regular rounded-[24px] p-5 md:p-6 lg:col-span-5">
           <span className="text-xs font-semibold tracking-[0.14em] text-sage uppercase">
             Hồ sơ món ăn
           </span>
@@ -216,7 +216,7 @@ export default async function CuisineDetailPage({
                     <Link
                       key={tour.code}
                       href={`/tour/${tour.slug}`}
-                      className="rounded border border-line bg-surface-warm px-2 py-1 font-mono text-[0.68rem] text-clay transition-colors hover:border-clay/40"
+                      className="rounded-[8px] border border-white/40 bg-white/30 px-2 py-1 font-mono text-[0.68rem] text-clay transition-colors hover:border-clay/40"
                     >
                       {tour.code}
                     </Link>
@@ -312,7 +312,7 @@ export default async function CuisineDetailPage({
         </div>
       </section>
 
-      <section className="mt-16 rounded-[22px] border border-line bg-surface-warm/55 p-6 md:p-9">
+      <section className="glass-regular mt-16 rounded-[28px] p-6 md:p-9">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div>
             <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.1em] text-clay uppercase">

@@ -25,7 +25,7 @@ export default async function ExperienceListingPage() {
 
   return (
     <>
-      <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
+      <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
         <nav
           aria-label="Đường dẫn trang"
           className="flex flex-wrap items-center gap-1.5 text-xs text-sage"
@@ -37,7 +37,7 @@ export default async function ExperienceListingPage() {
           <span className="font-medium text-ink">Cẩm nang & kinh nghiệm</span>
         </nav>
 
-        <section className="mt-6 grid grid-cols-1 items-end gap-8 border-b border-line pb-8 lg:grid-cols-12">
+        <section className="glass-regular mt-6 grid grid-cols-1 items-end gap-8 rounded-[28px] p-6 md:p-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
               Sổ tay du khảo phương Nam
@@ -60,7 +60,7 @@ export default async function ExperienceListingPage() {
 
         <div className="mt-8">
           {posts.length === 0 ? (
-          <div className="mx-auto flex max-w-xl flex-col items-center rounded-[20px] border border-dashed border-line bg-surface-warm/35 p-10 text-center">
+          <div className="glass-static mx-auto flex max-w-xl flex-col items-center rounded-[24px] border-dashed p-10 text-center">
             <h2 className="font-display text-xl font-semibold text-ink">
               Chưa có bài viết nào
             </h2>
@@ -74,8 +74,9 @@ export default async function ExperienceListingPage() {
         </div>
       </Container>
 
-      <section className="border-t border-line bg-surface py-16 lg:py-24">
+      <section className="pb-16 lg:pb-24">
         <Container>
+          <div className="glass-regular rounded-[28px] p-6 md:p-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
@@ -95,13 +96,13 @@ export default async function ExperienceListingPage() {
             <RelatedToursCta tours={tours} />
           </div>
 
-          <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-[18px] border border-line bg-surface-warm/50 p-5 md:flex-row md:items-center md:p-6">
+          <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-[18px] border border-white/40 bg-white/30 p-5 md:flex-row md:items-center md:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <span className="flex items-start gap-2 text-sm text-ink">
                 <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
                 Giữ chỗ {siteSettings.booking.holdHours} giờ, chưa thu tiền online
               </span>
-              <span className="hidden h-6 w-px bg-line sm:block" />
+              <span className="hidden h-6 w-px bg-white/50 sm:block" />
               <span className="text-sm text-ink">
                 Hủy trước {siteSettings.booking.cancelCutoffDays} ngày, hoàn cọc
                 theo chính sách
@@ -116,6 +117,7 @@ export default async function ExperienceListingPage() {
             >
               Xem {tours.length} hành trình
             </Link>
+          </div>
           </div>
         </Container>
       </section>

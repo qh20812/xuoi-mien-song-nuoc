@@ -7,7 +7,7 @@ import { loginAction, type LoginState } from "./actions";
 const initialState: LoginState = {};
 
 const fieldClass =
-  "h-11 w-full rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink placeholder:text-sage focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-11 w-full rounded-[12px] border border-white/45 bg-white/35 px-3 text-[14px] text-ink placeholder:text-sage focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 export function LoginForm({ next }: { next: string }) {
   const [state, formAction, pending] = useActionState(loginAction, initialState);
@@ -79,7 +79,7 @@ export function LoginForm({ next }: { next: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex h-11 items-center justify-center rounded-[10px] bg-clay px-4 text-[14px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none disabled:opacity-60"
+        className="glass-primary inline-flex h-11 items-center justify-center rounded-[14px] px-4 text-[14px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none disabled:opacity-60"
       >
         {pending ? "Đang đăng nhập…" : "Đăng nhập"}
       </button>

@@ -35,13 +35,13 @@ const STATUS_BADGE: Record<string, string> = {
   pending: "bg-warning/10 text-warning",
   approved: "bg-success/10 text-success",
   rejected: "bg-danger/10 text-danger",
-  hidden: "bg-surface-warm text-sage",
+  hidden: "border border-white/40 bg-white/35 text-sage",
 };
 
 const textareaClass =
-  "w-full rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "w-full rounded-[12px] border border-white/45 bg-white/35 px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 const ghostButtonClass =
-  "h-9 rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-9 rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 export default async function AdminReviewsPage({
   searchParams,
@@ -104,7 +104,7 @@ export default async function AdminReviewsPage({
       </div>
 
       {result.reviews.length === 0 ? (
-        <div className="rounded-xl border border-line bg-surface py-12 text-center">
+        <div className="glass-static rounded-[20px] py-12 text-center">
           <p className="text-[13px] text-sage">
             {status ? "Không có đánh giá ở trạng thái này." : "Chưa có đánh giá nào."}
           </p>
@@ -112,7 +112,7 @@ export default async function AdminReviewsPage({
       ) : (
         <ul className="flex flex-col gap-3">
           {result.reviews.map((review) => (
-            <li key={review.id} className="rounded-xl border border-line bg-surface p-4">
+            <li key={review.id} className="glass-static rounded-[20px] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="flex items-center gap-2 text-[14px] font-semibold text-ink">
@@ -123,7 +123,7 @@ export default async function AdminReviewsPage({
                       </span>
                     ) : null}
                     {review.isFeatured ? (
-                      <span className="rounded bg-clay/15 px-1.5 py-0.5 text-[11px] font-medium text-clay">
+                      <span className="rounded border border-white/30 bg-clay-soft/60 px-1.5 py-0.5 text-[11px] font-medium text-clay">
                         nổi bật
                       </span>
                     ) : null}
@@ -157,7 +157,7 @@ export default async function AdminReviewsPage({
               )}
 
               {review.adminReply ? (
-                <div className="mt-3 rounded-[10px] border border-line bg-surface-warm/60 p-3">
+                <div className="mt-3 rounded-[12px] border border-white/40 bg-white/25 p-3">
                   <p className="text-[11px] font-semibold tracking-[0.1em] text-sage uppercase">
                     Phản hồi của bạn
                   </p>
@@ -167,7 +167,7 @@ export default async function AdminReviewsPage({
                 </div>
               ) : null}
 
-              <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
+              <div className="mt-3 flex flex-wrap gap-2 border-t border-white/30 pt-3">
                 {review.status !== "approved" ? (
                   <form action={setReviewStatusAction}>
                     <input type="hidden" name="reviewId" value={review.id} />
@@ -206,7 +206,7 @@ export default async function AdminReviewsPage({
                   </button>
                 </form>
 
-                <details className="w-full rounded-[10px] border border-line bg-surface-warm/60">
+                <details className="w-full rounded-[12px] border border-white/40 bg-white/25">
                   <summary className="cursor-pointer px-3 py-2 text-[12px] font-semibold text-ink">
                     {review.adminReply ? "Sửa phản hồi" : "Trả lời"}
                   </summary>
@@ -236,7 +236,7 @@ export default async function AdminReviewsPage({
                   <input type="hidden" name="reviewId" value={review.id} />
                   <button
                     type="submit"
-                    className="h-9 rounded-[10px] border border-danger/30 px-3 text-[12px] font-semibold text-danger transition-colors hover:bg-danger/10 focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:outline-none"
+                    className="h-9 rounded-[12px] border border-danger/30 px-3 text-[12px] font-semibold text-danger transition-colors hover:bg-danger/10 focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:outline-none"
                   >
                     Xoá
                   </button>
@@ -300,12 +300,12 @@ function Chip({
       className={cn(
         "inline-flex min-h-9 items-center gap-2 rounded-full border px-3 text-[12px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none",
         active
-          ? "border-clay bg-clay/10 text-clay"
-          : "border-line bg-surface text-sage hover:border-clay hover:text-ink",
+          ? "border-clay bg-clay-soft/60 text-clay"
+          : "border-white/45 bg-white/30 text-sage hover:border-white/80 hover:text-ink",
       )}
     >
       {label}
-      <span className="rounded-full bg-surface-warm px-1.5 text-[11px] text-sage">{count}</span>
+      <span className="rounded-full border border-white/40 bg-white/35 px-1.5 text-[11px] text-sage">{count}</span>
     </Link>
   );
 }

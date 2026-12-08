@@ -38,7 +38,7 @@ export default async function AdminToursPage({
             <span className="text-[13px] text-sage">{tours.length} tour</span>
             <Link
               href="/admin/tours/new"
-              className="inline-flex h-10 items-center rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
+              className="glass-primary inline-flex h-10 items-center rounded-[12px] px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
             >
               Tạo tour
             </Link>
@@ -56,14 +56,14 @@ export default async function AdminToursPage({
       ) : null}
 
       {tours.length === 0 ? (
-        <div className="rounded-xl border border-line bg-surface py-12 text-center">
+        <div className="glass-static rounded-[20px] py-12 text-center">
           <p className="text-[13px] text-sage">Chưa có tour nào trong database.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+        <div className="glass-static overflow-x-auto rounded-[20px]">
           <table className="w-full text-left text-[13px]">
             <thead>
-              <tr className="border-b border-line bg-surface-warm">
+              <tr className="border-b border-white/30 bg-white/25">
                 <th scope="col" className="px-4 py-3 text-[12px] font-semibold text-sage">
                   Mã
                 </th>
@@ -90,7 +90,7 @@ export default async function AdminToursPage({
             </thead>
             <tbody>
               {tours.map((tour) => (
-                <tr key={tour.id} className="border-b border-line last:border-b-0">
+                <tr key={tour.id} className="border-b border-white/30 last:border-b-0">
                   <td className="px-4 py-3 font-mono text-[12px] text-sage">{tour.code}</td>
                   <td className="px-4 py-3">
                     <span className="block font-medium text-ink">{tour.name}</span>
@@ -103,7 +103,7 @@ export default async function AdminToursPage({
                       className={
                         tour.status === "published"
                           ? "inline-flex rounded-full bg-success/10 px-2.5 py-1 text-[12px] font-medium text-success"
-                          : "inline-flex rounded-full bg-surface-warm px-2.5 py-1 text-[12px] font-medium text-sage"
+                          : "inline-flex rounded-full border border-white/40 bg-white/35 px-2.5 py-1 text-[12px] font-medium text-sage"
                       }
                     >
                       {TOUR_STATUS_LABEL[tour.status] ?? tour.status}

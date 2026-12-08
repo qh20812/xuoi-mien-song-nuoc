@@ -29,7 +29,7 @@ export default async function AdminAccountPage() {
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <section className="rounded-xl border border-line bg-surface p-4 md:p-5">
+        <section className="glass-static rounded-[20px] p-4 md:p-5">
           <h2 className="text-[15px] font-semibold text-ink">Thông tin tài khoản</h2>
 
           <dl className="mt-4 flex flex-col gap-3 text-[13px]">
@@ -50,7 +50,7 @@ export default async function AdminAccountPage() {
           </dl>
         </section>
 
-        <section className="rounded-xl border border-line bg-surface p-4 md:p-5 lg:col-span-2">
+        <section className="glass-static rounded-[20px] p-4 md:p-5 lg:col-span-2">
           <h2 className="text-[15px] font-semibold text-ink">Đổi mật khẩu</h2>
           <p className="mt-1 max-w-[60ch] text-[13px] leading-relaxed text-sage">
             Nhập mật khẩu hiện tại để xác nhận. Đổi xong bạn sẽ được đưa về trang đăng

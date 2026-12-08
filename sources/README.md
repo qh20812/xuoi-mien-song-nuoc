@@ -53,6 +53,8 @@ khu quản trị tối giản để xử lý đơn.
 - Tạo tour tại `/admin/tours/new`, xoá ở trang sửa tour. Chỉ xoá được tour chưa có chuyến,
   đơn hoặc đánh giá; tour đã bán nên chuyển sang **Lưu trữ**. Huỷ chuyến sẽ huỷ các đơn đang
   hoạt động, nhả chỗ và ghi audit.
+- **Giá trẻ em là optional** khi tạo/sửa tour: để trống = `0` (miễn phí). Trẻ em vẫn chiếm
+  1 chỗ; có thể override giá trẻ em riêng theo từng chuyến.
 - Đánh giá đã duyệt hiện ở trang chủ và trang chi tiết tour; điểm trung bình được cập nhật
   khi duyệt/ẩn/xoá đánh giá.
 - Thư viện ảnh `/admin/media`: tải ảnh thật lên Cloudinary (tự resize ≤1920 + WebP),

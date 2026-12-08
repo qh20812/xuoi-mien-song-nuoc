@@ -126,6 +126,19 @@ test("tạo tour: lưu DB, audit, list admin và ẩn khỏi public khi draft", 
   assert.equal(publicTour.ogImage?.src, "/images/23-xuong-may-tren-kenh-phu-sa.webp");
 });
 
+test("tạo tour: bỏ trống giá trẻ em thì lưu 0 (miễn phí)", async () => {
+  const input = tourInput();
+  delete input.basePriceChild;
+  const created = await createTour(input, adminId);
+  liveTourIds.push(created.id);
+
+  assert.equal(created.basePriceChild, 0);
+
+  await setTourStatus(input.slug, "published", adminId);
+  const publicTour = await getPublicTourBySlug(input.slug);
+  assert.equal(publicTour?.priceChild, 0);
+});
+
 test("tạo tour: trùng mã/slug, mã sai, slug sai và giá âm bị chặn", async () => {
   const first = await createTour(tourInput(), adminId);
   liveTourIds.push(first.id);

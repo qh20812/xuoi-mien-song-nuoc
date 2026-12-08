@@ -20,7 +20,7 @@ const OK_MESSAGE: Record<string, string> = {
 };
 
 const ghostButtonClass =
-  "h-9 rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+  "h-9 rounded-[12px] border border-white/50 bg-white/30 px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
 
 export default async function AdminFaqEditPage({
   params,
@@ -81,7 +81,7 @@ export default async function AdminFaqEditPage({
         </p>
       ) : null}
 
-      <section className="rounded-xl border border-line bg-surface p-4 md:p-5">
+      <section className="glass-thick rounded-[24px] p-4 md:p-5">
         <FaqForm
           action={updateFaqAction}
           faq={faq}
@@ -89,7 +89,7 @@ export default async function AdminFaqEditPage({
         />
       </section>
 
-      <details className="rounded-xl border border-danger/30 bg-danger/5 p-4">
+      <details className="rounded-[20px] border border-danger/30 bg-danger/5 p-4">
         <summary className="cursor-pointer text-[13px] font-semibold text-danger">
           Xoá câu hỏi
         </summary>
@@ -100,7 +100,7 @@ export default async function AdminFaqEditPage({
           <input type="hidden" name="id" value={faq.id} />
           <button
             type="submit"
-            className="h-9 rounded-[10px] bg-danger px-3 text-[12px] font-semibold text-white transition-colors hover:bg-danger/90 focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:outline-none"
+            className="h-9 rounded-[12px] bg-danger px-3 text-[12px] font-semibold text-white transition-colors hover:bg-danger/90 focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:outline-none"
           >
             Xoá câu hỏi
           </button>

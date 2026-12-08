@@ -8,7 +8,7 @@ type ContactFaqProps = {
 
 export function ContactFaq({ faqs }: ContactFaqProps) {
   return (
-    <section aria-labelledby="contact-faq" className="border-t border-line pt-10">
+    <section aria-labelledby="contact-faq" className="glass-static rounded-[28px] p-6 md:p-8">
       <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
         <div>
           <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
@@ -31,7 +31,7 @@ export function ContactFaq({ faqs }: ContactFaqProps) {
 
       <div className="mt-6 grid grid-cols-1 gap-x-8 md:grid-cols-2">
         {faqs.length === 0 ? (
-          <p className="border-t border-line pt-5 text-sm leading-6 text-sage md:col-span-2">
+          <p className="border-t border-white/30 pt-5 text-sm leading-6 text-sage md:col-span-2">
             Câu hỏi thường gặp đang được cập nhật. Bạn có thể gửi lời nhắn ở trên
             để được hỗ trợ trực tiếp.
           </p>
@@ -40,7 +40,7 @@ export function ContactFaq({ faqs }: ContactFaqProps) {
             <details
               key={faq.question}
               open={index === 0}
-              className="group border-t border-line py-1"
+              className="group border-t border-white/30 py-1"
             >
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 [&::-webkit-details-marker]:hidden">
                 <span className="font-display text-lg leading-snug font-semibold text-ink md:text-xl">

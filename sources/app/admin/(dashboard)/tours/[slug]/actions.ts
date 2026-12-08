@@ -20,6 +20,12 @@ const money = (label: string) =>
     .min(0, `${label} không được âm`)
     .max(1_000_000_000, `${label} quá lớn`);
 
+const optionalMoney = (label: string) =>
+  z.preprocess(
+    (value) => (value === "" || value === null || value === undefined ? 0 : value),
+    money(label),
+  );
+
 const tourSchema = z.object({
   name: z.string().trim().min(2, "Tên tour phải ít nhất 2 ký tự").max(200, "Tên tour quá dài"),
   tagline: z.string().trim().max(255, "Tagline quá dài").optional(),
@@ -28,7 +34,7 @@ const tourSchema = z.object({
   durationDays: z.coerce.number().int().min(1, "Số ngày tối thiểu 1").max(30, "Số ngày tối đa 30"),
   durationNights: z.coerce.number().int().min(0).max(29, "Số đêm tối đa 29"),
   basePriceAdult: money("Giá người lớn"),
-  basePriceChild: money("Giá trẻ em"),
+  basePriceChild: optionalMoney("Giá trẻ em"),
   childAgeNote: z.string().trim().max(255).optional(),
   cancellationPolicy: z.string().trim().max(5000).optional(),
   packingNotes: z.string().trim().max(5000).optional(),

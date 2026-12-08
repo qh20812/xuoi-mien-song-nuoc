@@ -15,7 +15,7 @@ export function DeparturePicker({
 }: DeparturePickerProps) {
   if (departures.length === 0) {
     return (
-      <p className="rounded-[10px] border border-line bg-surface-warm/60 p-4 text-sm text-sage">
+      <p className="rounded-[12px] border border-white/40 bg-white/30 p-4 text-sm text-sage">
         Tour này đang cập nhật lịch khởi hành. Vui lòng liên hệ Zalo để được hỗ trợ.
       </p>
     );
@@ -31,13 +31,13 @@ export function DeparturePicker({
           <label
             key={departure.id}
             className={cn(
-              "flex min-h-14 items-center justify-between gap-3 rounded-[10px] border p-3 transition-colors",
+              "flex min-h-14 items-center justify-between gap-3 rounded-[12px] border p-3 transition-colors",
               soldOut
-                ? "cursor-not-allowed border-line bg-canvas/60 opacity-60"
-                : "cursor-pointer border-line bg-surface hover:bg-canvas",
+                ? "cursor-not-allowed border-white/30 bg-white/20 opacity-60"
+                : "cursor-pointer border-white/40 bg-white/30 hover:bg-white/50",
               selected &&
                 !soldOut &&
-                "border-2 border-clay bg-aqua-soft/60 hover:bg-aqua-soft/60",
+                "border-2 border-clay bg-clay-soft/55 hover:bg-clay-soft/55",
               "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-clay/50",
             )}
           >
@@ -57,7 +57,7 @@ export function DeparturePicker({
                   "size-4 shrink-0 rounded-full border-2",
                   selected && !soldOut
                     ? "border-clay bg-aqua ring-2 ring-clay/20 ring-inset"
-                    : "border-sage/50 bg-surface",
+                    : "border-sage/50 bg-white/60",
                 )}
               />
               <span className="min-w-0">

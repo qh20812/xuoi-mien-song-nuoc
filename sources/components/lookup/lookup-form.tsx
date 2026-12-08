@@ -23,7 +23,7 @@ export function LookupForm({
   onSubmit,
 }: LookupFormProps) {
   return (
-    <div className="rounded-[20px] border border-line bg-surface p-5 md:p-7">
+    <div className="glass-regular rounded-[24px] p-5 md:p-7">
       <form
         noValidate
         onSubmit={onSubmit}
@@ -51,7 +51,7 @@ export function LookupForm({
               aria-describedby={errors.code ? "order-code-error" : undefined}
               placeholder="XMSN-2026-0001"
               className={cn(
-                "h-12 w-full rounded-[10px] border border-line bg-surface px-4 pr-10 font-mono text-sm text-ink uppercase outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20",
+                "h-12 w-full rounded-[12px] border border-white/45 bg-white/35 px-4 pr-10 font-mono text-sm text-ink uppercase outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20",
                 errors.code && "border-danger",
               )}
             />
@@ -88,7 +88,7 @@ export function LookupForm({
               aria-describedby={errors.phone ? "order-phone-error" : undefined}
               placeholder="0901 234 567"
               className={cn(
-                "h-12 w-full rounded-[10px] border border-line bg-surface px-4 font-mono text-sm text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20",
+                "h-12 w-full rounded-[12px] border border-white/45 bg-white/35 px-4 font-mono text-sm text-ink outline-none transition-colors placeholder:text-sage/60 focus:border-clay focus:ring-2 focus:ring-clay/20",
                 errors.phone && "border-danger",
               )}
             />
@@ -128,7 +128,7 @@ export function LookupForm({
         </div>
       </form>
 
-      <div className="mt-5 flex items-start gap-2.5 border-t border-line pt-4 text-xs leading-5 text-sage">
+      <div className="mt-5 flex items-start gap-2.5 border-t border-white/30 pt-4 text-xs leading-5 text-sage">
         <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
         <p>
           Cần nhập đúng cả mã đơn và số điện thoại đã dùng khi đặt chỗ. Nếu quên mã,

@@ -45,7 +45,7 @@ export function PostCatalog({ posts }: PostCatalogProps) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] border border-line bg-surface p-4">
+      <div className="glass-thin flex flex-wrap items-center justify-between gap-4 rounded-[22px] p-4">
         <div
           role="group"
           aria-label="Lọc bài viết theo chủ đề"
@@ -62,8 +62,8 @@ export function PostCatalog({ posts }: PostCatalogProps) {
                 className={cn(
                   "inline-flex min-h-10 items-center gap-2 rounded-[8px] px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none",
                   active
-                    ? "bg-ink text-contrast-on-accent"
-                    : "bg-canvas text-ink hover:bg-surface-warm",
+                    ? "glass-primary text-contrast-on-accent"
+                    : "bg-white/35 text-ink hover:bg-white/55",
                 )}
               >
                 {filter.label}
@@ -89,8 +89,8 @@ export function PostCatalog({ posts }: PostCatalogProps) {
       </p>
 
       {visiblePosts.length === 0 ? (
-        <section className="mx-auto flex max-w-xl flex-col items-center rounded-[20px] border border-dashed border-line bg-surface-warm/35 p-10 text-center">
-          <span className="flex size-12 items-center justify-center rounded-full bg-surface text-sage">
+        <section className="glass-static mx-auto flex max-w-xl flex-col items-center rounded-[24px] border-dashed p-10 text-center">
+          <span className="flex size-12 items-center justify-center rounded-full bg-white/40 text-sage">
             <SearchX aria-hidden="true" className="size-5" />
           </span>
           <h2 className="mt-4 font-display text-xl font-semibold text-ink">
@@ -102,7 +102,7 @@ export function PostCatalog({ posts }: PostCatalogProps) {
           <button
             type="button"
             onClick={() => setActiveTopic("all")}
-            className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] bg-clay px-5 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
+            className="glass-primary mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-[14px] px-5 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
           >
             <RotateCcw aria-hidden="true" className="size-4" />
             Xem tất cả {posts.length} bài

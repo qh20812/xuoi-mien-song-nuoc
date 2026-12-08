@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function OrderLookupPage() {
   return (
-    <Container className="py-8 md:py-12">
+    <Container className="py-6 md:py-10">
       <OrderLookup settings={siteSettings} />
     </Container>
   );

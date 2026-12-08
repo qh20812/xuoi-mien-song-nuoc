@@ -93,7 +93,7 @@ export function BookingSuccess({
         <span className="font-medium text-ink">Ghi nhận giữ chỗ</span>
       </nav>
 
-      <section className="flex flex-col justify-between gap-8 border-b border-line pb-8 lg:flex-row lg:items-end">
+      <section className="glass-regular flex flex-col justify-between gap-8 rounded-[28px] p-6 md:p-8 lg:flex-row lg:items-end">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-success/10 px-3 py-1 text-xs font-semibold tracking-[0.12em] text-success uppercase">
             <CircleCheck aria-hidden="true" className="size-4" />
@@ -109,7 +109,7 @@ export function BookingSuccess({
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-col items-start gap-1 rounded-[16px] border border-line bg-surface-warm/60 px-5 py-4">
+        <div className="flex shrink-0 flex-col items-start gap-1 rounded-[18px] border border-white/40 bg-white/30 px-5 py-4">
           <span className="flex items-center gap-2 text-sm font-semibold text-ink">
             <Clock3 aria-hidden="true" className="size-4 text-clay" />
             Giữ chỗ {settings.booking.holdHours} giờ
@@ -120,8 +120,8 @@ export function BookingSuccess({
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="flex min-w-0 flex-col gap-8 lg:col-span-7">
-          <section className="rounded-[20px] border border-line bg-surface p-5 shadow-river-panel md:p-7">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
+          <section className="glass-regular rounded-[24px] p-5 md:p-7">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/30 pb-5">
               <div>
                 <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-sage uppercase">
                   Mã đơn giữ chỗ
@@ -133,7 +133,7 @@ export function BookingSuccess({
                   <button
                     type="button"
                     onClick={copyCode}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-[8px] border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:bg-surface-warm focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-[12px] border border-white/50 bg-white/35 px-3 text-xs font-semibold text-ink transition-colors hover:bg-white/55 focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none"
                   >
                     {copied ? (
                       <Check aria-hidden="true" className="size-3.5 text-success" />
@@ -148,14 +148,14 @@ export function BookingSuccess({
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-2 rounded-full bg-clay-soft px-3 py-1.5 text-xs font-semibold text-ink">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-clay-soft/60 px-3 py-1.5 text-xs font-semibold text-ink">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-clay" />
                 {success.statusLabel}
               </span>
             </div>
 
             {success.holdExpiresAt ? (
-              <div className="mt-5 flex items-start gap-3 rounded-[12px] border border-line bg-canvas p-4">
+              <div className="mt-5 flex items-start gap-3 rounded-[16px] border border-white/40 bg-white/30 p-4">
                 <Clock3 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning" />
                 <div>
                   <span className="block text-sm font-semibold text-ink">
@@ -172,7 +172,7 @@ export function BookingSuccess({
             ) : null}
           </section>
 
-          <section className="rounded-[20px] border border-line bg-surface p-5 md:p-7">
+          <section className="glass-static rounded-[24px] p-5 md:p-7">
             <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-sage uppercase">
               Quy trình tiếp theo
             </span>
@@ -180,7 +180,7 @@ export function BookingSuccess({
               Ba bước để hoàn tất giữ chỗ
             </h2>
 
-            <ol className="mt-6 border-l border-line pl-6">
+            <ol className="mt-6 border-l border-white/30 pl-6">
               {NEXT_STEPS.map((item, index) => (
                 <li
                   key={item.title}
@@ -188,7 +188,7 @@ export function BookingSuccess({
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute top-1 -left-[31px] flex size-4 items-center justify-center rounded-full border-2 border-clay bg-canvas"
+                    className="absolute top-1 -left-[31px] flex size-4 items-center justify-center rounded-full border-2 border-clay bg-surface"
                   >
                     <span className="size-1.5 rounded-full bg-clay" />
                   </span>
@@ -237,9 +237,9 @@ export function BookingSuccess({
         </div>
 
         <aside className="flex flex-col gap-6 lg:col-span-5">
-          <section className="overflow-hidden rounded-[20px] border border-line bg-surface">
+          <section className="glass-static overflow-hidden rounded-[24px]">
             {success.coverImage ? (
-              <div className="relative aspect-[16/9] overflow-hidden bg-surface-warm">
+              <div className="relative aspect-[16/9] overflow-hidden bg-surface-warm/40">
                 <Image
                   src={success.coverImage.src}
                   alt={success.coverImage.alt}
@@ -252,7 +252,7 @@ export function BookingSuccess({
 
             <div className="p-5 md:p-6">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded border border-line bg-surface-warm px-2.5 py-1 font-mono text-[0.7rem] text-clay">
+                <span className="rounded-[8px] border border-white/50 bg-white/40 px-2.5 py-1 font-mono text-[0.7rem] text-clay">
                   {success.tourCode}
                 </span>
                 <span className="text-xs text-sage">
@@ -268,7 +268,7 @@ export function BookingSuccess({
                 </Link>
               </h2>
 
-              <div className="mt-5 flex flex-col gap-4 border-t border-line pt-4">
+              <div className="mt-5 flex flex-col gap-4 border-t border-white/30 pt-4">
                 <div className="flex items-start gap-2.5">
                   <CalendarDays
                     aria-hidden="true"
@@ -326,7 +326,7 @@ export function BookingSuccess({
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-line pt-4">
+              <div className="mt-5 border-t border-white/30 pt-4">
                 <div className="flex items-baseline justify-between gap-4">
                   <div>
                     <span className="block text-[0.7rem] text-sage">
@@ -342,7 +342,7 @@ export function BookingSuccess({
                 </div>
               </div>
 
-              <p className="mt-4 border-t border-line pt-4 text-xs leading-5 text-sage">
+              <p className="mt-4 border-t border-white/30 pt-4 text-xs leading-5 text-sage">
                 {success.canCancel
                   ? `Có thể tự hủy trước ngày ${formatLongDateVN(success.cancellationDeadline)}.`
                   : "Đã quá hạn tự hủy, vui lòng liên hệ Zalo để được hỗ trợ."}
@@ -350,7 +350,7 @@ export function BookingSuccess({
             </div>
           </section>
 
-          <section className="rounded-[20px] border border-ink bg-ink p-5 text-contrast-on-accent md:p-6">
+          <section className="glass-dark rounded-[24px] p-5 text-contrast-on-accent md:p-6">
             <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-aqua uppercase">
               Hỗ trợ trực tiếp
             </span>
@@ -366,7 +366,7 @@ export function BookingSuccess({
                 href={settings.zaloHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] bg-clay px-3 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
+                className="glass-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-[14px] px-3 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
               >
                 <MessageCircle aria-hidden="true" className="size-4" />
                 Zalo: {settings.zalo}

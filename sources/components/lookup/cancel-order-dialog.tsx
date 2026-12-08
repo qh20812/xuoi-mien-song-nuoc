@@ -92,7 +92,7 @@ export function CancelOrderDialog({
         aria-modal="true"
         aria-labelledby="cancel-dialog-title"
         aria-describedby="cancel-dialog-description"
-        className="relative flex w-full max-w-xl flex-col rounded-[20px] border border-line bg-surface p-5 shadow-river-dialog md:p-7"
+        className="glass-thick relative flex w-full max-w-xl flex-col rounded-[28px] p-5 md:p-7"
       >
         <button
           type="button"
@@ -100,7 +100,7 @@ export function CancelOrderDialog({
           disabled={submitting}
           data-autofocus
           aria-label="Đóng hộp thoại"
-          className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full text-sage transition-colors hover:bg-canvas hover:text-ink disabled:opacity-50"
+          className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full text-sage transition-colors hover:bg-white/30 hover:text-ink disabled:opacity-50"
         >
           <X aria-hidden="true" className="size-5" />
         </button>
@@ -130,7 +130,7 @@ export function CancelOrderDialog({
             {order.guests.seats} chỗ sẽ được mở lại. Nếu bạn đã đặt cọc, nhân viên
             sẽ liên hệ để xử lý theo chính sách hoàn cọc.
           </p>
-          <p className="mt-3 flex items-baseline justify-between gap-4 rounded-[10px] bg-canvas p-3 text-xs">
+          <p className="mt-3 flex items-baseline justify-between gap-4 rounded-[12px] border border-white/40 bg-white/30 p-3 text-xs">
             <span>Tổng tạm tính</span>
             <span className="font-mono font-semibold text-ink">
               {formatVndDisplay(order.pricing.totalAmount)}
@@ -151,7 +151,7 @@ export function CancelOrderDialog({
             value={reason}
             onChange={(event) => setReason(event.target.value)}
             disabled={submitting}
-            className="h-12 w-full rounded-[10px] border border-line bg-surface px-4 text-base text-ink outline-none transition-colors focus:border-clay focus:ring-2 focus:ring-clay/20"
+            className="h-12 w-full rounded-[12px] border border-white/45 bg-white/35 px-4 text-base text-ink outline-none transition-colors focus:border-clay focus:ring-2 focus:ring-clay/20"
           >
             {REASONS.map((reasonOption) => (
               <option key={reasonOption} value={reasonOption}>
@@ -167,12 +167,12 @@ export function CancelOrderDialog({
           </p>
         ) : null}
 
-        <div className="mt-6 flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:justify-end">
+        <div className="mt-6 flex flex-col-reverse gap-3 border-t border-white/30 pt-5 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-line px-5 text-sm font-semibold text-ink transition-colors hover:bg-canvas disabled:opacity-50"
+            className="inline-flex min-h-12 items-center justify-center rounded-[14px] border border-white/50 px-5 text-sm font-semibold text-ink transition-colors hover:bg-white/30 disabled:opacity-50"
           >
             Giữ lại đơn
           </button>
@@ -180,7 +180,7 @@ export function CancelOrderDialog({
             type="button"
             onClick={() => onConfirm(reason)}
             disabled={submitting}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-danger px-5 text-sm font-semibold text-white transition-colors hover:bg-danger/90 disabled:opacity-60"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-danger px-5 text-sm font-semibold text-white transition-colors hover:bg-danger/90 disabled:opacity-60"
           >
             {submitting ? (
               <>

@@ -24,8 +24,9 @@ export default async function AdminDashboardLayout({
     : 0;
 
   return (
-    <div className="min-h-[100dvh] bg-canvas text-ink">
-      <div className="lg:flex">
+    <div className="relative min-h-[100dvh] bg-canvas text-ink">
+      <div className="site-ambient" aria-hidden="true" />
+      <div className="relative z-10 lg:flex">
         <AdminSidebar
           admin={admin}
           capabilities={capabilities}

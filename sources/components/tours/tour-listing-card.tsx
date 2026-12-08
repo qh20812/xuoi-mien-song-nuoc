@@ -28,7 +28,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
   const isWide = variant === "wide";
 
   const visual = (
-    <div className={cn("relative overflow-hidden rounded-[14px] bg-surface-warm", isLead ? "aspect-[16/10]" : isWide ? "aspect-[16/9]" : "aspect-[4/3]")}>
+    <div className={cn("relative overflow-hidden rounded-[18px] border border-white/40 bg-surface-warm/40", isLead ? "aspect-[16/10]" : isWide ? "aspect-[16/9]" : "aspect-[4/3]")}>
       <Image
         src={tour.image.src}
         alt={tour.image.alt}
@@ -46,7 +46,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
   const meta = (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded border border-line bg-surface-warm px-2.5 py-1 font-mono text-[0.7rem] text-clay">
+        <span className="rounded-[8px] border border-white/50 bg-white/40 px-2.5 py-1 font-mono text-[0.7rem] text-clay">
           {tour.code}
         </span>
         <span className="inline-flex items-center gap-1.5 text-xs text-sage">
@@ -68,7 +68,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
   const footer = (
     <div
       className={cn(
-        "mt-5 flex flex-col justify-between gap-4 border-t border-line bg-surface-warm/50 px-4 py-4 sm:flex-row sm:items-end",
+        "mt-5 flex flex-col justify-between gap-4 border-t border-white/30 bg-white/15 px-4 py-4 sm:flex-row sm:items-end",
         isLead ? "rounded-[12px] px-5" : "rounded-[12px]",
       )}
     >
@@ -102,7 +102,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
 
   if (isLead) {
     return (
-      <article className="group rounded-[22px] border border-line bg-surface p-5 shadow-river-card transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35 md:p-8">
+      <article className="glass-regular group rounded-[24px] p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80 md:p-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             {meta}
@@ -125,7 +125,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
               {tour.summary}
             </p>
 
-            <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-line pt-4 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-white/30 pt-4 sm:grid-cols-2">
               {tour.highlights.map((highlight) => (
                 <span key={highlight} className="flex items-start gap-2 text-sm text-ink">
                   <Check aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-clay" />
@@ -152,7 +152,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
   }
 
   return (
-    <article className="group flex h-full flex-col rounded-[20px] border border-line bg-surface p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/35 md:p-6">
+    <article className="glass-static group flex h-full flex-col rounded-[24px] p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80 md:p-6">
       {meta}
       <div className="mt-4">{visual}</div>
 

@@ -14,7 +14,7 @@ export function FeaturedToursSection({ tours }: FeaturedToursSectionProps) {
   const [lead, ...secondary] = tours;
 
   return (
-    <section id="tours-noi-bat" className="scroll-mt-24 bg-canvas py-16 md:py-24">
+    <section id="tours-noi-bat" className="scroll-mt-24 py-16 md:py-24">
       <Container>
         <div className="flex flex-col justify-between gap-6 border-b border-line pb-6 md:flex-row md:items-end">
           <SectionHeading

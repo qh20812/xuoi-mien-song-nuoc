@@ -12,7 +12,7 @@ const STATUS_STYLES: Record<OrderStatus, string> = {
   confirmed: "bg-success/10 text-success",
   completed: "bg-success/10 text-success",
   cancelled: "bg-danger/10 text-danger",
-  expired: "bg-surface-warm text-sage",
+  expired: "bg-white/35 text-sage",
 };
 
 const STATUS_DOTS: Record<OrderStatus, string> = {

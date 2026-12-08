@@ -7,6 +7,7 @@ import {
   formatDateVN,
   formatDateTimeLongVN,
   formatDateTimeVN,
+  formatGuestPrice,
   formatLongDateVN,
   formatVndDisplay,
   maskPhone,
@@ -25,6 +26,11 @@ test("maskPhone: giữ 4 ký tự đầu và 3 ký tự cuối", () => {
 test("formatVndDisplay: dấu ₫ và phân cách nghìn", () => {
   assert.equal(formatVndDisplay(4_190_000), "4.190.000 ₫");
   assert.equal(formatVndDisplay(0), "0 ₫");
+});
+
+test("formatGuestPrice: 0đ hiển thị Miễn phí, giá dương hiển thị tiền", () => {
+  assert.equal(formatGuestPrice(0), "Miễn phí");
+  assert.equal(formatGuestPrice(2_930_000), "2.930.000 ₫");
 });
 
 test("formatDateVN: YYYY-MM-DD -> DD/MM/YYYY, fallback khi rỗng", () => {
