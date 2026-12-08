@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# database backups (chứa dữ liệu thật, không commit)
+/backups
+
 # next.js
 /.next/
 /out/

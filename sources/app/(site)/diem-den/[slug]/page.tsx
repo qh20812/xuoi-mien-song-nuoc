@@ -10,22 +10,14 @@ import {
   Sun,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import {
-  getPublicDestinationBySlug,
-  listPublicDestinations,
-} from "@/server/content/public-destinations";
+import { getPublicDestinationBySlug } from "@/server/content/public-destinations";
 
 type DestinationDetailPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-// Trang chi tiết đọc slug và được prerender cho toàn bộ danh sách hiện có.
+// Trang chi tiết đọc slug; render động để DB trống vẫn build được.
 export const instant = false;
-
-export async function generateStaticParams() {
-  const destinations = await listPublicDestinations();
-  return destinations.map((destination) => ({ slug: destination.slug }));
-}
 
 export async function generateMetadata({
   params,

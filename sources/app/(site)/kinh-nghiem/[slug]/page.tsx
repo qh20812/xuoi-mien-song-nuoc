@@ -20,22 +20,16 @@ import { formatDateVN } from "@/lib/format";
 import { getPostArticle } from "@/lib/posts/detail";
 import {
   getPublicPostBySlug,
-  listPublicPosts,
   listRelatedPosts,
   listToursForPost,
 } from "@/server/content/public-posts";
 
-// Trang chi tiết đọc slug và dữ liệu DB; render theo từng bài viết.
+// Trang chi tiết đọc slug và dữ liệu DB; render động để DB trống vẫn build được.
 export const instant = false;
 
 type ExperienceDetailPageProps = {
   params: Promise<{ slug: string }>;
 };
-
-export async function generateStaticParams() {
-  const posts = await listPublicPosts();
-  return posts.map((post) => ({ slug: post.slug }));
-}
 
 export async function generateMetadata({
   params,

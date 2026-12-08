@@ -25,17 +25,12 @@ import {
   listPublicCuisines,
 } from "@/server/content/public-cuisines";
 
-// Trang chi tiết đọc slug và được prerender cho toàn bộ danh sách hiện có.
+// Trang chi tiết đọc slug; render động để DB trống vẫn build được.
 export const instant = false;
 
 type CuisineDetailPageProps = {
   params: Promise<{ slug: string }>;
 };
-
-export async function generateStaticParams() {
-  const cuisines = await listPublicCuisines();
-  return cuisines.map((cuisine) => ({ slug: cuisine.slug }));
-}
 
 export async function generateMetadata({
   params,

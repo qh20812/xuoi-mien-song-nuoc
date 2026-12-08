@@ -12,10 +12,7 @@ import { TourHeading } from "@/components/tour-detail/tour-heading";
 import { TourOverview } from "@/components/tour-detail/tour-overview";
 import { ReviewList } from "@/components/reviews/review-list";
 import { Container } from "@/components/ui/container";
-import {
-  getPublicTourBySlug,
-  listPublicTourSlugs,
-} from "@/server/catalog/public-tours";
+import { getPublicTourBySlug } from "@/server/catalog/public-tours";
 import { listCuisinesForTour } from "@/server/content/public-cuisines";
 import { listDestinationsForTour } from "@/server/content/public-destinations";
 import { getSiteSettings } from "@/server/settings/get-site-settings";
@@ -28,13 +25,8 @@ type TourDetailPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-// Trang chi tiết phụ thuộc trực tiếp vào slug và hiện được prerender đầy đủ.
+// Trang chi tiết phụ thuộc trực tiếp vào slug; render động để DB trống vẫn build được.
 export const instant = false;
-
-export async function generateStaticParams() {
-  const slugs = await listPublicTourSlugs();
-  return slugs.map((slug) => ({ slug }));
-}
 
 export async function generateMetadata({
   params,
