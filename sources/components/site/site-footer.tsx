@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import type { SiteSettings } from "@/lib/contracts/site";
 
 const exploreLinks = [
+  { label: "Giới thiệu chương trình Mùa 5", href: "/gioi-thieu-chuong-trinh" },
   { label: "Tất cả tour sông nước", href: "/tour" },
   { label: "Hành trình đò dọc", href: "/#hanh-trinh" },
   { label: "Điểm đến tiêu biểu", href: "/diem-den" },

@@ -61,7 +61,7 @@ export function HeroSection({ media }: HeroSectionProps) {
           </div>
 
           <Link
-            href="#gioi-thieu-chuong-trinh"
+            href="/gioi-thieu-chuong-trinh"
             className="group mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-surface transition-colors hover:text-aqua"
           >
             Đọc về chương trình {seasonFiveProgram.seasonLabel}

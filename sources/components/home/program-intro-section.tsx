@@ -39,6 +39,16 @@ export function ProgramIntroSection() {
               className="size-4 transition-transform group-hover:translate-x-0.5"
             />
           </Link>
+          <Link
+            href="/gioi-thieu-chuong-trinh"
+            className="group mt-3 inline-flex items-center gap-2 text-sm font-semibold text-sage transition-colors hover:text-clay"
+          >
+            Đọc toàn bộ câu chuyện
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+            />
+          </Link>
         </div>
 
         <div className="glass-regular rounded-[24px] p-6 md:p-8 lg:col-span-6 lg:col-start-7">
