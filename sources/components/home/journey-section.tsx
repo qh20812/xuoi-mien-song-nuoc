@@ -29,8 +29,8 @@ export function JourneySection({ legs }: JourneySectionProps) {
             {...revealAttrs(1)}
             className="max-w-md text-sm leading-6 text-sage md:text-right"
           >
-            Sáu chặng nối Sài Gòn với cực Nam Tổ quốc, đi qua miệt vườn, chợ nổi,
-            rừng tràm và vùng cửa sông Cà Mau.
+            Hành trình từ vùng đệm rừng tràm U Minh Hạ vào rừng nguyên sinh, rồi
+            xuôi về Đất Mũi Cà Mau.
           </p>
         </div>
 

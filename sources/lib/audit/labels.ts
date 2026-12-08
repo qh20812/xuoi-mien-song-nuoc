@@ -14,6 +14,7 @@ export const AUDIT_ENTITY_LABELS = {
   cuisine: "Món ăn",
   post: "Bài viết",
   faq: "FAQ",
+  journey_leg: "Chặng hành trình",
   review: "Đánh giá",
   media: "Thư viện ảnh",
   admin_user: "Người dùng",
@@ -69,6 +70,11 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
   "faq.create": "Thêm FAQ",
   "faq.update": "Sửa FAQ",
   "faq.delete": "Xoá FAQ",
+
+  "journey.create": "Thêm chặng hành trình",
+  "journey.update": "Sửa chặng hành trình",
+  "journey.delete": "Xoá chặng hành trình",
+  "journey.restore": "Nạp bộ chặng mẫu",
 
   "review.status": "Đổi trạng thái đánh giá",
   "review.featured": "Bật/tắt nổi bật",

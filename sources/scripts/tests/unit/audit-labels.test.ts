@@ -9,12 +9,13 @@ import {
   isAuditEntity,
 } from "@/lib/audit/labels";
 
-test("auditEntityLabel map đủ 12 entity thật trong hệ thống", () => {
-  assert.equal(Object.keys(AUDIT_ENTITY_LABELS).length, 12);
+test("auditEntityLabel map đủ 13 entity thật trong hệ thống", () => {
+  assert.equal(Object.keys(AUDIT_ENTITY_LABELS).length, 13);
   assert.equal(auditEntityLabel("order"), "Đơn hàng");
   assert.equal(auditEntityLabel("tour_departure"), "Chuyến khởi hành");
   assert.equal(auditEntityLabel("setting"), "Cấu hình");
   assert.equal(auditEntityLabel("admin_user"), "Người dùng");
+  assert.equal(auditEntityLabel("journey_leg"), "Chặng hành trình");
 });
 
 test("auditEntityLabel giữ nguyên văn giá trị lạ để không che dữ liệu cũ", () => {
@@ -32,8 +33,8 @@ test("AUDIT_ENTITY_OPTIONS khớp keys và giữ nhãn", () => {
   }
 });
 
-test("auditActionLabel map đủ 40 action và không có nhãn rỗng", () => {
-  assert.equal(Object.keys(AUDIT_ACTION_LABELS).length, 40);
+test("auditActionLabel map đủ 44 action và không có nhãn rỗng", () => {
+  assert.equal(Object.keys(AUDIT_ACTION_LABELS).length, 44);
   for (const [action, label] of Object.entries(AUDIT_ACTION_LABELS)) {
     assert.ok(action.includes("."), `${action} phải có dạng entity.action`);
     assert.ok(label.trim().length > 0, `${action} thiếu nhãn`);

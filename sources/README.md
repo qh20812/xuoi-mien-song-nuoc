@@ -48,8 +48,10 @@ khu quản trị tối giản để xử lý đơn.
   `complete`; huỷ đơn (admin được phép huỷ cả khi quá hạn).
 - Mọi thao tác ghi `order_status_history` + `admin_audit_logs`.
 - CRUD nội dung: tour + chuyến (`/admin/tours`), điểm đến (`/admin/destinations`), bài viết
-  (`/admin/posts`), món ăn (`/admin/cuisines`), FAQ (`/admin/faqs`); lưu xong gọi `updateTag`
-  để public thấy ngay. Draft/tắt `isActive` biến khỏi public.
+  (`/admin/posts`), món ăn (`/admin/cuisines`), FAQ (`/admin/faqs`), hành trình
+  (`/admin/journey`); lưu xong gọi `updateTag` để public thấy ngay. Draft/tắt `isActive`
+  biến khỏi public. Khi bảng `journey_legs` trống, `/admin/journey` có nút nạp lại bộ
+  chặng mẫu (4 chặng Cà Mau) của sơ đồ trang chủ.
 - Tạo tour tại `/admin/tours/new`, xoá ở trang sửa tour. Chỉ xoá được tour chưa có chuyến,
   đơn hoặc đánh giá; tour đã bán nên chuyển sang **Lưu trữ**. Huỷ chuyến sẽ huỷ các đơn đang
   hoạt động, nhả chỗ và ghi audit.
@@ -200,6 +202,7 @@ npm run db:verify:test
 | `npm run db:migrate` | `prisma migrate dev` (chỉ dev) |
 | `npm run db:deploy` | `prisma migrate deploy` |
 | `npm run db:seed` | Seed (idempotent) |
+| `npm run db:seed:journey` | Nạp 4 chặng hành trình mẫu khi bảng trống (dùng `DATABASE_URL`; thêm `node scripts/with-db.mjs dev\|test …` cho DB khác) |
 | `npm run db:studio` | Prisma Studio |
 | `npm run jobs:expire` | Huỷ đơn giữ chỗ quá hạn và nhả chỗ (chạy thật; thêm `-- --dry-run` để xem trước) |
 | `npm run jobs:reconcile` | Đối soát chỗ (chỉ báo cáo; thêm `-- --fix` để sửa) |
@@ -445,7 +448,7 @@ Lưu ý production:
 - Trang admin đọc `cookies()` / `searchParams`; đặt `export const instant = false`
   ở `app/admin/layout.tsx` để cho phép blocking khi điều hướng.
 - Trang public đọc nội dung qua loader `"use cache"` + `cacheLife("max")` + `cacheTag`
-  (`content:destinations|posts|cuisines|faqs`). Server action admin gọi `updateTag` sau khi
+  (`content:destinations|posts|cuisines|faqs|journey`). Server action admin gọi `updateTag` sau khi
   lưu để public thấy ngay.
 - Sửa DB tay **không** tự invalidate cache: dùng admin UI, restart dev server, hoặc gọi
   revalidate. Nếu không, trang public có thể trả bản cũ tới khi cache hết hạn.
