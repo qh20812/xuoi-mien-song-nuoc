@@ -1,459 +1,865 @@
-# Design System: Xuôi Miền Sông Nước
+# Design System: Xuôi Miền Sông Nước — Liquid Glass
 
-> Tài liệu nguồn cho Google Stitch khi thiết kế giao diện khách hàng.
-> Phạm vi: storefront public. Không bao gồm `/admin`.
-> Khi bắt đầu một phiên Stitch, dùng câu lệnh:
-> “Use this `DESIGN.md` as the visual source of truth. Follow its colors, typography, layout rules, business constraints, and anti-patterns exactly.”
+> Nguồn sự thật duy nhất cho **storefront và admin**.
+> Tài liệu này thay thế `DESIGN.md` cũ và `DESIGN-ADMIN.md` (đã gộp).
+> Phạm vi: toàn bộ `sources/app/**` và `sources/components/**`.
+>
+> Khi bắt đầu một phiên thiết kế hoặc code UI, dùng câu lệnh:
+> “Use this `DESIGN.md` as the single visual source of truth. Follow its materials, colors,
+> typography, layout rules, business constraints, accessibility rules and anti-patterns exactly.”
 
 ---
 
-## 0. Cấu hình Stitch
+## 0. Cấu hình & phạm vi
 
-| Dial | Mức | Định hướng |
+| Hạng mục | Giá trị |
+|---|---|
+| Định hướng | Liquid Glass trên nền nước Nam Bộ |
+| Creativity | 7 — có cá tính, không theo template du lịch |
+| Density | 4 — thoáng, ưu tiên ảnh và khoảng thở |
+| Variance | 7 — bất đối xứng có kiểm soát |
+| Motion | 5 — chuyển động ngắn, có mục đích |
+| Viewport chính | 1440px desktop, 390px mobile, kiểm tra thêm 375px |
+| Ngôn ngữ | Tiếng Việt có dấu, không lorem ipsum |
+| Font | Be Vietnam Pro (giữ nguyên) |
+| Palette | Aqua Splash + Nước sâu + Mực nước (giữ nguyên) |
+| Dark mode | Có token, **chưa** yêu cầu theme toggle |
+
+**Điều tài liệu này thay đổi**
+
+- Cho phép `backdrop-filter` và material trong suốt trên toàn hệ thống.
+- Cho phép gradient **chỉ** ở lớp ambient và highlight của kính.
+- Cho phép chữ trên ảnh **chỉ** khi có scrim đủ tối và đạt tương phản.
+- Gộp quy tắc admin vào §10. Không còn `DESIGN-ADMIN.md`.
+
+**Điều tài liệu này không thay đổi**
+
+- Nghiệp vụ đặt giữ chỗ, giá do server tính, trạng thái đơn, bảo mật dữ liệu.
+- Chất editorial, ảnh thật, tiếng Việt tự nhiên, không dữ liệu bịa.
+- Các token cũ `clay`, `sage`, `aqua` vẫn giữ tên để không phá code.
+
+---
+
+## 1. Định vị thị giác
+
+**“Nước trong — Liquid Glass trên sông.”**
+
+Giao diện như một lớp nước mỏng phủ lên ảnh, bãi bồi và rừng tràm: trong, có cạnh sáng,
+có chiều sâu, nhưng không biến mọi thứ thành một khối sương mờ. Kính là **vật liệu của
+lớp điều hướng và bề mặt**, không phải hiệu ứng trang trí dán lên card.
+
+Ảnh thật vẫn là nhân vật chính. Chữ Việt có nhịp editorial, rõ và tiết chế. Aqua chỉ xuất hiện
+ở điểm nhấn, tint kính và trạng thái chọn — không phủ kín màn hình.
+
+### Full Liquid Glass nghĩa là gì
+
+Mọi surface đều thuộc hệ material, nhưng **không cùng một độ dày**:
+
+- Chrome, nav, badge trên ảnh: kính mỏng, trong, blur mạnh.
+- Card, panel, booking summary: kính vừa, tint trắng aqua.
+- Form, bảng, dialog, nội dung đọc: kính dày, gần đặc, ưu tiên chữ.
+- Danh sách dài và bảng nhiều hàng: **static glass** — không `backdrop-filter`, chỉ tint + viền + highlight.
+
+> Kính dày vẫn là kính. “Full” không có nghĩa là mọi thứ cùng độ mờ.
+
+---
+
+## 2. Năm nguyên tắc bất biến
+
+1. **Glass là chrome, không phải content.** Kính dùng cho lớp nổi và bề mặt; chữ, giá, bảng
+   và dữ liệu phải nằm trên material đủ dày để đọc.
+2. **Một lớp blur tại một thời điểm.** Không glass lồng glass. Card kính không chứa footer
+   kính có `backdrop-filter`; dùng tint/divider bên trong.
+3. **Không có kính nếu không có nền biến thiên.** Trên nền phẳng, kính phải được hỗ trợ bởi
+   ambient field hoặc ảnh. Không dán blur lên nền trắng trơn rồi gọi là Liquid Glass.
+4. **Tương phản trước, hiệu ứng sau.** Chữ trên kính mỏng là lỗi. Chữ trên ảnh phải có scrim.
+   Mọi text quan trọng đạt tối thiểu WCAG AA.
+5. **Luôn có đường lui.** Không hỗ trợ `backdrop-filter`, giảm trong suốt, tăng tương phản,
+   forced-colors, giảm chuyển động — tất cả phải có trạng thái thay thế.
+
+---
+
+## 3. Mô hình lớp & z-index
+
+| Lớp | z-index | Thành phần |
 |---|---:|---|
-| Creativity | 7 | Editorial, có cá tính, không chạy theo template du lịch phổ thông |
-| Density | 4 | Thoáng, đủ nội dung, ưu tiên ảnh và khoảng thở |
-| Variance | 7 | Bố cục bất đối xứng có kiểm soát, không lặp grid đều nhau |
-| Motion intent | 5 | Chuyển động nhẹ, chậm, không gây mất tập trung |
-| Primary viewport | 1440px | Desktop |
-| Mobile viewport | 390px | Kiểm tra thêm 375px |
-| Ngôn ngữ | Tiếng Việt | Luôn có dấu, không dùng lorem ipsum |
+| Ambient | 0 | `.site-ambient` cố định phía sau |
+| Content | 10 | Toàn bộ nội dung trang |
+| Sticky header | 40 | Header kính, admin top bar |
+| Scrim | 50 | Nền mờ của sheet/dialog, **không blur** |
+| Sheet / dialog | 60 | Mobile nav, modal, command panel |
+| Toast | 70 | Thông báo ngắn |
+| Debug overlay | — | Không đưa vào production |
+
+Quy tắc:
+
+- Ambient là phần tử `fixed` ở `z-0`; nội dung nằm trong wrapper `relative z-10`.
+  Không dùng `z-index: -1` nếu `body` có nền đục.
+- Chỉ header sticky, scrim, sheet/dialog, toast được dùng z-index cao.
+- Không tạo thêm `position: fixed` cho card hoặc badge.
 
 ---
 
-## 1. Visual Theme & Atmosphere
+## 4. Ambient canvas & palette
 
-**“Aqua Splash – nước Đất Mũi.”**
-
-Giao diện mang cảm giác tươi, tĩnh và đáng tin cậy: mặt nước xanh ngọc buổi sớm, bãi bồi còn sương, rừng đước Năm Căn. Nền trắng ngả aqua rất nhạt giữ cho ảnh tour nổi bật; sắc aqua đậm dùng cho chữ và hành động để bảo đảm tương phản.
-
-Ảnh thật đóng vai trò chính. Chữ có chất editorial, rõ ràng và tiết chế. Aqua Splash chỉ xuất hiện ở điểm nhấn — chip, dot hành trình, trạng thái chọn, nhãn trên nền tối — không phủ kín màn hình. Đường nét mảnh, nhịp dọc của hành trình và các khoảng trắng lớn tạo cảm giác bình tĩnh nhưng vẫn thôi thúc đặt tour.
-
-**Tính cách cần đạt:**
-
-- Tự nhiên, mộc mạc có chọn lọc — không thô, không “quê” theo kiểu hàng lưu niệm.
-- Đáng tin cậy, cụ thể, minh bạch về giá và chính sách.
-- Sang nhưng gần gũi; không xa xỉ, không phô trương.
-- Mobile-first vì phần lớn khách truy cập bằng điện thoại.
-
-**Không khí cần tránh:**
-
-- Resort nhiệt đới bóng bẩy, cọ dừa, hoa lá trang trí rải rác.
-- Giao diện AI tím, glassmorphism, gradient màn hình.
-- Bố cục đối xứng cứng nhắc hoặc mọi section đều là một hàng card giống nhau.
-- Nội dung giật tít kiểu “thiên đường”, “trải nghiệm tuyệt vời”, “nâng tầm hành trình”.
-
----
-
-## 2. Color Palette & Roles
+### 4.1 Palette thương hiệu (giữ nguyên)
 
 | Tên | Token | HEX | Vai trò |
 |---|---|---|---|
-| Aqua Splash (primary) | `--aqua` | `#85CED1` | Điểm nhấn: chip, dot, trạng thái chọn, nhãn trên nền tối |
-| Nước sâu (secondary) | `--accent` | `#0B4F57` | CTA, link đang hoạt động, focus ring |
-| Nước sâu đậm | `--accent-hover` | `#083E45` | Hover/pressed của CTA |
-| Aqua nhạt | `--accent-soft` | `#C9E9EA` | Nền chọn nhẹ, highlight không tương tác |
-| Mực nước | `--ink` | `#0A3D45` | Chữ chính, heading, nền footer |
-| Rêu nước | `--muted` | `#476468` | Mô tả, metadata, chữ phụ |
-| Sương aqua | `--canvas` | `#E7F3F2` | Nền chính toàn site |
-| Bãi bồi | `--surface` | `#FBFEFD` | Nền card, form, modal |
-| Nước nông | `--surface-warm` | `#CEE9EA` | Dải thông tin hoặc section xen kẽ |
-| Đường nước | `--border` | `rgba(10, 61, 69, 0.17)` | Đường phân cách 1px |
-| Trắng aqua | `--contrast-on-accent` | `#F6FCFC` | Chữ trên nền đậm |
-| Success | `--success` | `#1F6B4F` | Trạng thái thành công, còn chỗ |
-| Warning | `--warning` | `#925500` | Sắp hết chỗ, lưu ý |
-| Danger | `--danger` | `#B03A48` | Lỗi, hủy đơn, quá hạn |
+| Aqua Splash | `--site-aqua` | `#85CED1` | Điểm nhấn, tint kính, dot, trạng thái chọn |
+| Nước sâu | `--site-clay` | `#0B4F57` | CTA, link active, focus ring, tint kính tối |
+| Nước sâu đậm | `--site-clay-hover` | `#083E45` | Hover/pressed của CTA |
+| Aqua nhạt | `--site-clay-soft` | `#C9E9EA` | Nền chọn nhẹ, tint |
+| Mực nước | `--site-ink` | `#0A3D45` | Chữ chính, nền tối, dark glass |
+| Rêu nước | `--site-sage` | `#476468` | Mô tả, metadata, chữ phụ |
+| Sương aqua | `--site-canvas` | `#E7F3F2` | Nền gốc |
+| Bãi bồi | `--site-surface` | `#FBFEFD` | Nền kính, form, dialog |
+| Nước nông | `--site-surface-warm` | `#CEE9EA` | Tint, header bảng, hover |
+| Đường nước | `--site-line` | `rgba(10,61,69,.17)` | Divider trong content |
+| Trắng aqua | `--site-contrast` | `#F6FCFC` | Chữ trên nền tối |
+| Success | `--site-success` | `#1F6B4F` | Đã xác nhận |
+| Warning | `--site-warning` | `#925500` | Sắp hết chỗ |
+| Danger | `--site-danger` | `#B03A48` | Lỗi, hủy, quá hạn |
 
-### Quy tắc màu
+Không thêm hue lạ. Không dùng tím, xanh neon, hồng AI. Không dùng `#000000`; chữ đậm nhất là
+`--site-ink`. Màu semantic chỉ dùng cho trạng thái.
 
-- **Hai màu thương hiệu cùng họ**: Aqua Splash (primary) và Nước sâu (secondary). Không thêm hue khác.
-- `--aqua` chỉ dùng làm nền nhấn hoặc điểm nhấn với chữ `--ink`; **tuyệt đối không đặt chữ sáng trên aqua** (tương phản chỉ 1.72).
-- `--accent` (secondary) dùng cho CTA chính, link active, focus ring và điểm nhấn có chủ đích.
-- Màu semantic chỉ dùng cho trạng thái, không dùng trang trí.
-- Không dùng `#000000`; chữ đậm nhất là Mực nước (`--ink`).
-- Không dùng xám lạnh. Neutral phải cùng họ aqua như Sương aqua hoặc Nước nông.
-- Không dùng gradient làm nền hoặc chữ. Chuyển sắc chỉ có thể đến từ ảnh thật.
-- Chữ trên nền accent dùng `#F6FCFC`; kiểm tra tương phản tối thiểu WCAG AA.
-- Tên class/token trong code vẫn là `clay`, `sage` (giữ tương thích); ý nghĩa màu theo bảng trên.
+### 4.2 Ambient field
+
+Kính cần nền có sắc độ thay đổi. Thêm một lớp ambient cố định, rất nhạt, không gây nhiễu:
+
+```css
+.site-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 44% at 12% 6%, rgb(133 206 209 / 0.50), transparent 72%),
+    radial-gradient(46% 40% at 92% 16%, rgb(217 240 241 / 0.72), transparent 74%),
+    radial-gradient(70% 52% at 50% 104%, rgb(11 79 87 / 0.12), transparent 72%),
+    var(--site-canvas);
+}
+```
+
+- Ambient chỉ dùng radial mềm, không dùng mesh gradient nhiều màu.
+- Không animate ambient. Nếu muốn “thở”, chỉ đổi rất chậm 60–90s và tắt khi reduced motion.
+- Trang có hero ảnh/video có thể bỏ ambient ở section đầu; các section sau vẫn dùng ambient.
+- Không đặt gradient trên chữ, nút, badge hoặc border.
+
+### 4.3 Dark token (định nghĩa trước, chưa bật toggle)
+
+```css
+.dark {
+  --glass-bg-ultra: rgb(8 42 49 / 0.46);
+  --glass-bg-thin: rgb(8 42 49 / 0.62);
+  --glass-bg-regular: rgb(8 42 49 / 0.78);
+  --glass-bg-thick: rgb(8 42 49 / 0.94);
+  --glass-bg-static: rgb(8 42 49 / 0.92);
+  --glass-border: rgb(255 255 255 / 0.14);
+  --glass-highlight: rgb(255 255 255 / 0.22);
+  --glass-shadow: 0 18px 56px -28px rgb(0 0 0 / 0.55);
+}
+```
+
+Không đổi `--site-ink`/`--site-surface` trong `.dark` ở giai đoạn này: `--site-ink` đang gánh cả
+chữ chính và nền tối (footer/sidebar). Muốn bật dark thật phải tách token `text`/`surface` trước;
+nếu không, footer và sidebar sẽ bị đảo màu. Không thêm nút chuyển theme khi chưa có persistence
+và SSR chống flash. Khi bật, phải lưu lựa chọn và đặt class trên `<html>` trước khi paint.
 
 ---
 
-## 3. Typography Rules
+## 5. Material system
 
-### Cặp font
+### 5.1 Token
 
-| Vai trò | Font | Nguồn |
-|---|---|---|
-| Toàn bộ UI (display, heading, body, mã đơn, số) | **Be Vietnam Pro** | Google Fonts, có Vietnamese subset |
+Thêm vào `app/globals.css` (giữ nguyên token cũ):
 
-Một font duy nhất, bốn weight `400/500/600/700`. Không dùng serif, không dùng mono; phân cấp bằng size, weight và tracking. `font-display` và `font-mono` trong code chỉ là alias tương thích, cùng trỏ về Be Vietnam Pro.
+```css
+:root {
+  --glass-blur-sm: 14px;
+  --glass-blur-md: 20px;
+  --glass-blur-lg: 28px;
+  --glass-saturate: 170%;
 
-### Scale
+  --glass-bg-ultra: rgb(251 254 253 / 0.40);
+  --glass-bg-thin: rgb(251 254 253 / 0.56);
+  --glass-bg-regular: rgb(251 254 253 / 0.74);
+  --glass-bg-thick: rgb(251 254 253 / 0.93);
+  --glass-bg-static: rgb(251 254 253 / 0.90);
+  --glass-bg-dark: rgb(10 61 69 / 0.78);
+  --glass-bg-primary: rgb(11 79 87 / 0.90);
+  --glass-bg-primary-hover: rgb(8 62 69 / 0.94);
+
+  --glass-border: rgb(255 255 255 / 0.58);
+  --glass-border-dark: rgb(255 255 255 / 0.16);
+  --glass-highlight: rgb(255 255 255 / 0.72);
+
+  --glass-shadow: 0 16px 48px -24px rgb(10 61 69 / 0.40);
+  --glass-shadow-deep: 0 28px 90px -32px rgb(10 61 69 / 0.55);
+  --glass-inner:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgb(10 61 69 / 0.08);
+
+  --glass-radius-bar: 22px;
+  --glass-radius-card: 24px;
+  --glass-radius-control: 14px;
+  --glass-radius-sheet: 28px;
+}
+```
+
+### 5.2 Năm material
+
+| Material | Blur | Nền | Viền | Dùng cho |
+|---|---:|---|---|---|
+| `glass-ultra` | 28px | surface 40% | trắng 58% | Header trên hero, badge nổi trên ảnh, floating nav |
+| `glass-thin` | 20px | surface 56% | trắng 56% | Filter bar, chip, toast, segmented control |
+| `glass-regular` | 20px | surface 74% | trắng 52% | Card featured, panel, booking summary |
+| `glass-thick` | 14px | surface 93% | line 18% | Form, dialog, article body; bảng dùng `glass-static` |
+| `glass-dark` | 20px | ink 78% | trắng 16% | Footer, overlay trên hero; sidebar admin dùng bản static |
+
+`glass-static` là biến thể không blur của `regular`/`thick`, dùng cho danh sách dài và bảng:
+
+```css
+@layer components {
+  .glass-ultra,
+  .glass-thin,
+  .glass-regular,
+  .glass-thick,
+  .glass-dark {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--glass-border);
+    background-clip: padding-box;
+    box-shadow: var(--glass-inner), var(--glass-shadow);
+  }
+
+  .glass-ultra {
+    background-color: var(--glass-bg-ultra);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.28), transparent 42%);
+    -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-saturate));
+  }
+
+  .glass-thin {
+    background-color: var(--glass-bg-thin);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22), transparent 40%);
+    -webkit-backdrop-filter: blur(var(--glass-blur-md)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur-md)) saturate(var(--glass-saturate));
+  }
+
+  .glass-regular {
+    background-color: var(--glass-bg-regular);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 38%);
+    -webkit-backdrop-filter: blur(var(--glass-blur-md)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur-md)) saturate(var(--glass-saturate));
+  }
+
+  .glass-thick {
+    background-color: var(--glass-bg-thick);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent 34%);
+    -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur-sm)) saturate(140%);
+  }
+
+  .glass-dark {
+    background-color: var(--glass-bg-dark);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.08), transparent 38%);
+    border-color: var(--glass-border-dark);
+    -webkit-backdrop-filter: blur(var(--glass-blur-md)) saturate(160%);
+    backdrop-filter: blur(var(--glass-blur-md)) saturate(160%);
+  }
+
+  .glass-static {
+    background-color: var(--glass-bg-static);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.42), transparent 38%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inner), 0 10px 30px -24px rgb(10 61 69 / 0.38);
+    background-clip: padding-box;
+  }
+
+  .glass-primary {
+    background-color: var(--glass-bg-primary);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 10px 28px -18px rgb(10 61 69 / 0.60);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+}
+```
+
+### 5.3 Highlight & chiều sâu
+
+- Cạnh trên: inset highlight trắng 1px.
+- Cạnh dưới: inset tối rất nhẹ để tạo cảm giác dày.
+- Viền ngoài: 1px trắng mờ, không dùng viền 2–3px.
+- Shadow: mềm, rộng, không đen kịt, không glow màu.
+- Không giả lập khúc xạ bằng `filter: blur` trên ảnh nền hoặc biến dạng phần tử.
+- Không dùng bong bóng, giọt nước, tia sáng chéo hoặc noise mạnh.
+
+### 5.4 Fallback bắt buộc
+
+```css
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-ultra,
+  .glass-thin,
+  .glass-regular,
+  .glass-thick {
+    background-image: none;
+    background-color: rgb(251 254 253 / 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-dark {
+    background-image: none;
+    background-color: var(--site-ink);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-ultra,
+  .glass-thin,
+  .glass-regular,
+  .glass-thick {
+    background-image: none;
+    background-color: var(--site-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-dark {
+    background-image: none;
+    background-color: var(--site-ink);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass-ultra,
+  .glass-thin,
+  .glass-regular {
+    background-image: none;
+    background-color: var(--site-surface);
+  }
+
+  .glass-ultra,
+  .glass-thin,
+  .glass-regular,
+  .glass-thick,
+  .glass-dark {
+    border-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  .glass-ultra,
+  .glass-thin,
+  .glass-regular,
+  .glass-thick,
+  .glass-dark,
+  .glass-static {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+```
+
+### 5.5 Static glass
+
+Dùng `glass-static` khi:
+
+- Danh sách có hơn 6 card.
+- Bảng có hơn 5 hàng.
+- Hàng trong bảng, mobile order card.
+- Bất kỳ phần tử nào nằm trong vùng cuộn dài.
+
+Không dùng `backdrop-filter` cho từng hàng bảng. Chỉ container được là kính; các hàng dùng
+nền trong suốt + divider.
+
+---
+
+## 6. Typography
+
+### 6.1 Font
+
+| Vai trò | Font |
+|---|---|
+| Toàn bộ UI | **Be Vietnam Pro** (Google Fonts, subset Vietnamese) |
+| Display / heading | Be Vietnam Pro 600 |
+| Body | Be Vietnam Pro 400 |
+| UI control | Be Vietnam Pro 500–600 |
+| Mã đơn / số | Be Vietnam Pro 600, `tabular-nums` |
+
+Không dùng SF Pro, Inter, serif hoặc mono thật. `font-display` và `font-mono` trong code chỉ là
+alias tương thích, cùng trỏ về Be Vietnam Pro. Không đổi font để “giống iOS” — cái cần giống là
+nhịp điệu, material và chuyển động.
+
+### 6.2 Scale
 
 | Vai trò | Size | Weight | Line-height | Tracking |
 |---|---|---|---|---|
 | Hero H1 | `clamp(2.75rem, 6.2vw, 5.75rem)` | 600 | 1.06 | -0.02em |
-| H1 trang con | `clamp(2.5rem, 4.8vw, 4.25rem)` | 600 | 1.06 | -0.02em |
-| H2 section | `clamp(2rem, 3.2vw, 3rem)` | 600 | 1.1 | -0.015em |
+| H1 trang con | `clamp(2.25rem, 4.4vw, 3.75rem)` | 600 | 1.08 | -0.02em |
+| H2 section | `clamp(1.75rem, 3vw, 2.75rem)` | 600 | 1.12 | -0.015em |
 | H3 card | `1.375rem` | 600 | 1.25 | -0.01em |
-| Body lớn / intro | `1.125rem` | 400 | 1.65 | 0 |
+| Body lớn | `1.125rem` | 400 | 1.65 | 0 |
 | Body | `1rem` | 400 | 1.65 | 0 |
-| UI label | `0.875rem` | 600 | 1.35 | 0 |
+| Article body | `1.0625rem` | 400 | 1.7 | 0 |
+| UI control | `0.9375rem` | 600 | 1.3 | 0 |
+| Label | `0.8125rem` | 600 | 1.35 | 0 |
 | Metadata | `0.8125rem` | 500 | 1.45 | 0.01em |
 | Eyebrow | `0.75rem` | 600 | 1.3 | 0.14em, uppercase |
 
-### Quy tắc chữ
+Quy tắc:
 
-- Body tối đa `65ch`; không kéo dòng quá rộng.
-- Không dùng body nhỏ hơn `14px`; input mobile tối thiểu `16px`.
-- Heading tiếng Việt cần line-height đủ thoáng để dấu không chạm dòng trên/dưới.
-- Chỉ dùng uppercase cho eyebrow ngắn, không dùng cho đoạn văn hoặc heading dài.
-- Giá hiển thị dạng `4.190.000 ₫`, dùng `font-variant-numeric: tabular-nums`.
-- Ngày hiển thị dạng `Thứ Bảy, 24/10/2026`.
-- Mã đơn dùng Be Vietnam Pro, weight 600, tracking `0.02em`, ví dụ `XMSN-2026-0012`.
+- Body tối đa `65ch`; article tối đa `68ch`.
+- Không dùng body dưới `14px`; input mobile tối thiểu `16px`.
+- Heading tiếng Việt cần line-height đủ thoáng để dấu không chạm dòng.
+- Uppercase chỉ cho eyebrow ngắn.
+- Giá dùng `tabular-nums`: `4.190.000 ₫`.
+- Ngày dùng `Thứ Bảy, 24/10/2026`.
+- Mã đơn dùng weight 600, tracking `0.02em`.
 - Không dùng chữ nghiêng để nhấn mạnh; dùng weight hoặc màu.
+
+### 6.3 Chữ trên kính
+
+- `glass-ultra` / `glass-thin`: chỉ dùng cho nav, label ngắn, badge, nút; **không** đặt body text dài.
+- `glass-regular`: body và metadata được phép, nhưng chữ chính phải là `--site-ink`.
+- `glass-thick`: nơi đọc chính; body, form, bảng, article.
+- `glass-dark`: chữ `--site-contrast`; phụ dùng trắng 60–70%, không dùng `sage`.
+- Không dùng chữ trắng trên kính sáng. Không dùng `sage` trên kính mỏng ngoài trời.
 
 ---
 
-## 4. Shape, Spacing & Grid
+## 7. Shape, spacing & grid
 
-### Spacing
+### 7.1 Spacing
 
-Base unit: `4px`.
+Base unit `4px`:
 
-`4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128`
+`4 · 8 · 12 · 16 · 20 · 24 · 32 · 48 · 64 · 80 · 96 · 128`
 
 - Padding ngang: `20px` mobile, `32px` tablet, `64px` desktop.
 - Khoảng cách section: `clamp(72px, 9vw, 144px)`.
-- Khoảng cách trong card: `20px` mobile, `24–32px` desktop.
-- Khoảng giữa label và input: `8px`; giữa input và error: `6px`.
+- Padding trong glass card: `20px` mobile, `24–32px` desktop.
+- Kính không cần padding lớn hơn content thường; khoảng thở đến từ layout, không từ blur.
 
-### Layout
+### 7.2 Layout
 
 - Max content width: `1320px`.
-- Grid desktop: 12 cột, gutter `24px`.
-- Tablet: 8 cột; mobile: 4 cột.
-- Dùng CSS Grid cho cấu trúc; không dùng phép tính phần trăm flexbox.
-- Section có thể full-bleed ảnh nhưng nội dung vẫn nằm trong container.
-- Không đặt chữ đè lên ảnh. Mọi thành phần có vùng không gian riêng.
-- Section toàn màn hình dùng `min-height: 100dvh`, không dùng `100vh`.
+- Desktop: 12 cột, gutter `24px`. Tablet: 8 cột. Mobile: 4 cột.
+- Hero và ảnh có thể full-bleed; nội dung vẫn trong container.
+- Không dùng `100vh`; dùng `min-height: 100dvh`.
+- Header kính floating: content phải có offset tương ứng (`pt` lớn hơn chiều cao header + margin).
 
-### Radius
+### 7.3 Radius
 
-- Button, input: `10px`.
-- Media, gallery item: `16px`.
-- Card, panel: `20–24px`.
-- Badge/status: pill.
-- Không bo tròn mọi thứ. Chỉ card và control mới dùng radius.
+| Thành phần | Radius |
+|---|---:|
+| Button, input | `14px` |
+| Chip, badge | pill |
+| Media, gallery item | `18px` |
+| Card, panel | `24px` |
+| Header bar, segmented control | `22px` |
+| Sheet / dialog | `28px` |
 
-### Border & Shadow
+Có thể dùng `corner-shape: superellipse(1.6)` như progressive enhancement; không bắt buộc, không
+được làm vỡ layout nếu trình duyệt không hỗ trợ.
 
-- Border mặc định `1px solid rgba(10, 61, 69, 0.17)`.
-- Shadow chỉ dùng cho lớp nổi: dropdown, modal, sticky bar.
-- Shadow: `0 18px 48px -24px rgb(var(--site-shadow-rgb) / 0.22)`.
-- Không dùng shadow phát sáng hoặc shadow đen đậm.
+### 7.4 Border & shadow
+
+- Viền kính: `1px solid var(--glass-border)`.
+- Divider nội dung: `1px solid var(--site-line)`, không dùng viền kính cho divider.
+- Shadow kính: `var(--glass-shadow)`; panel nổi: `var(--glass-shadow-deep)`.
+- Không dùng shadow đen đậm, shadow màu, glow, hoặc viền phát sáng.
+- Không dùng shadow cho từng hàng bảng.
 
 ---
 
-## 5. Component Stylings
+## 8. Component recipes
 
-### Wordmark & logo
+> Class trong mục này là **hợp đồng thiết kế**. Khi implement, thêm utility vào
+> `app/globals.css` trước, sau đó mới áp dụng. Không copy class vào JSX khi utility chưa tồn tại.
 
-- Logo chính thức: `sources/public/logo-xuoi-mien-song-nuoc.png` (451×451), dùng qua `next/image`.
-- Không dùng `logo-xuoi-mien-song-nuoc.svg`: đây là bản autotrace 3.566 path, 1,6 MB, Next không tối ưu SVG nên mỗi trang sẽ tải cả file cho một badge 40px.
-- Header: badge logo đặt cạnh wordmark chữ “Xuôi Miền Sông Nước”. Ảnh dùng `object-contain`, không khung, không border, không shadow, không bo tròn — logo đã có nền trong suốt, mask tròn sẽ cắt mất mép lá và con thuyền.
-- Kích thước badge: `36px` mobile → `40px` từ `lg` → `48px` từ `xl`.
-- Ảnh logo là trang trí (`alt=""`); tên thương hiệu do wordmark và `aria-label` của link đảm nhiệm.
-- Favicon: `app/favicon.ico` (16/32/48) và `app/apple-icon.png` (180×180, nền `#F6F1E6`). Không dùng file `.ico` 9 kích thước 432 KB.
-- Không tự vẽ logo khác, không dùng icon lá, thuyền, nón lá thay logo.
-- Trên mobile giữ wordmark đầy đủ, không rút gọn thành “XMSN”.
+### 8.1 Header (storefront)
 
-### Header
+- Floating bar: `fixed`, cách mép `12px` desktop / `8px` mobile, cao `64px` mobile → `72px` desktop.
+- Material: `glass-ultra` khi đang trên hero/ảnh; chuyển `glass-regular` khi scroll qua khỏi hero.
+- Radius: `22px`; max-width `1320px`; padding ngang `16–24px`.
+- Trái: logo 36/40/48px + wordmark; không khung, không shadow quanh logo.
+- Giữa: nav 5 mục; active dùng gạch chân 2px hoặc tint `glass-thin`; `aria-current="page"`.
+- Phải: Zalo text link từ `2xl`, CTA “Đặt tour” dạng `glass-primary`.
+- Chuyển material bằng class; **không transition `backdrop-filter`**. Chỉ transition
+  `background-color`, `box-shadow`, `transform` trong 160–200ms.
+- Trên hero tối, dùng tint tối hơn và chữ sáng; không dùng kính trắng đục trên video.
 
-- Cao `72px` desktop, `64px` mobile.
-- Nền Sương aqua hoặc trong suốt trên hero nếu độ tương phản đủ; khi sticky chuyển sang `--surface`.
-- Trái: badge logo + wordmark (tagline chỉ hiện từ `xl`). Giữa: Tour, Điểm đến, Ẩm thực, Kinh nghiệm, Tra cứu đơn. Phải: Zalo dạng text link nhỏ (từ `2xl`) và CTA “Đặt tour”.
-- Item đang active: chữ Mực nước + gạch chân `2px` màu Nước sâu, `aria-current="page"`; hover cũng chạy gạch chân từ giữa ra, 300ms.
-- Mobile: wordmark, nút gọi/Zalo dạng icon có label ẩn, menu mở toàn màn hình; item active có chấm aqua.
-- Không dùng hamburger quá nhỏ; touch target tối thiểu `44 × 44px`.
-- Không có dropdown phức tạp ở phiên bản đầu.
+### 8.2 Mobile navigation
 
-### Button
+- Mở dạng **bottom sheet**, không phải full-screen trắng đục.
+- Scrim: `bg-ink/45`, **không blur**.
+- Sheet: `glass-thick`, radius trên `28px`, kéo lên từ đáy, có drag handle 36×4px.
+- Item cao `52px`, chữ 17px; active có tint aqua và dot.
+- Nút đóng 44×44px; đóng bằng Escape, click scrim, và khi chọn route.
+- Padding đáy có `env(safe-area-inset-bottom)`.
+- Khoá scroll body khi mở; trả lại overflow khi đóng.
 
-- Primary: nền Nước sâu (secondary), chữ `#F6FCFC`, cao `48px`, padding ngang `24px`, radius `10px`, weight 600.
-- Hover: `--accent-hover`; active: dịch xuống `1px`; focus ring accent 2px, offset 2px.
-- Secondary: nền trong suốt, border Mực nước, chữ Mực nước.
-- Ghost: chỉ dùng cho hành động phụ trong form hoặc modal.
-- Disabled: giảm opacity, giữ nguyên contrast chữ, `cursor: not-allowed`.
-- Mobile: CTA trong form full-width. Không dùng pill cho CTA chính.
-- Mỗi khu vực chỉ có một CTA primary. Hero có thể có thêm một text link “Xem hành trình”, không phải button thứ hai ngang hàng.
+### 8.3 Button
 
-### Link
-
-- Màu Nước sâu, gạch chân khi hover/focus.
-- Link trong nội dung có underline mặc định để dễ nhận biết.
-- Không dùng accent cho toàn bộ đoạn văn.
-
-### Tour Card
-
-- Ảnh tỉ lệ `4:3`, radius `16px`, không chứa chữ trong ảnh.
-- Bên dưới: thời lượng, tên tour, tagline ngắn, giá từ, lịch khởi hành gần nhất, số chỗ còn lại.
-- Toàn card là một link có focus state rõ ràng; không đặt nhiều nút cạnh tranh bên trong.
-- Nền Bãi bồi, border 1px, không shadow mặc định; hover nâng nhẹ bằng transform và border đậm hơn.
-- Không dùng badge “HOT”, “BEST SELLER” nếu dữ liệu không xác nhận.
-- Trạng thái hết chỗ dùng text rõ ràng và ảnh giảm nhẹ độ tương phản, không chỉ đổi màu.
-
-### Departure Selector
-
-- Mỗi ngày khởi hành là một hàng chọn được, cao tối thiểu `56px`.
-- Trái: ngày, thứ; giữa: số chỗ còn lại; phải: giá nếu khác giá cơ bản.
-- Selected: border accent 2px, nền `--accent-soft`, checkmark rõ ràng.
-- Disabled/hết chỗ: nền warm, chữ muted, ghi “Hết chỗ”.
-- Không dùng dropdown ẩn nếu có ít hơn 8 lựa chọn; hiển thị trực tiếp dễ so sánh hơn.
-
-### Form và Input
-
-- Label luôn nằm trên input; placeholder chỉ là ví dụ, không thay label.
-- Input, select cao `48px`, radius `10px`, nền surface, border 1px.
-- Focus: border accent, ring 2px accent với offset 2px.
-- Error: border danger, thông báo ngay dưới, có icon chữ không dùng emoji.
-- Helper text màu muted, tối đa 2 dòng.
-- Không dùng floating label.
-- Các trường bắt buộc đánh dấu bằng chữ “Bắt buộc” hoặc dấu `*` kèm ghi chú; không chỉ dùng màu đỏ.
-- Không hiển thị mật khẩu, token hoặc mã kỹ thuật trong UI.
-
-### Quantity Stepper
-
-- Dùng cho người lớn, trẻ em, em bé.
-- Nút `−` và `+` tối thiểu `44 × 44px`, số ở giữa rõ ràng.
-- Luôn hiển thị đơn giá và tổng số chỗ ngay cạnh nhóm.
-- Em bé ghi rõ “Miễn phí · vẫn tính 1 chỗ”.
-- Không cho giảm dưới 0 hoặc vượt giới hạn; disable nút và giải thích ngắn.
-
-### Timeline Hành Trình
-
-- Dùng một đường dọc mảnh như dòng kênh, các chặng là điểm dừng.
-- Mỗi chặng gồm: ngày/chặng, tên địa điểm, mô tả ngắn, khoảng cách/thời gian nếu có.
-- Desktop có thể so le nội dung hai bên đường; mobile chuyển thành một cột, không chồng chữ lên ảnh.
-- Không dùng zig-zag trang trí quá dày hoặc icon phương tiện nhiều màu.
-
-### Status Badge
-
-Luôn có text, không truyền đạt chỉ bằng màu.
-
-| Trạng thái | Nhãn UI | Màu |
+| Loại | Material | Quy tắc |
 |---|---|---|
-| `new` | Chờ xác nhận | Aqua nhạt / Mực nước |
-| `pending` | Đang liên hệ | Warning nhạt |
-| `confirmed` | Đã xác nhận | Success nhạt |
-| `completed` | Hoàn thành | Success nhạt, đậm hơn |
-| `cancelled` | Đã hủy | Danger nhạt |
-| `expired` | Hết hạn | Neutral |
+| Primary | `glass-primary` | Nền clay 90%, chữ `--site-contrast`, cao 48px, radius 14px |
+| Secondary | `glass-thin` | Viền trắng, chữ ink; trên ảnh dùng viền trắng + chữ trắng |
+| Ghost | Không nền | Chỉ dùng trong form/dialog; hover tint nhẹ |
+| Danger | Tint danger | Nền `danger/90`, chữ trắng; không dùng cho CTA chính |
+| Disabled | Giữ material | Giảm opacity 45%, `cursor: not-allowed`; không đổi blur |
 
-### Gallery
+- Hover: sáng viền + `translateY(-1px)`; active: `scale(0.98)` hoặc dịch xuống 1px.
+- Focus ring: 2px clay, offset 2px; trên kính tối dùng thêm vòng ngoài trắng.
+- Không dùng pill cho CTA chính. Không dùng gradient trên nút.
+- Mỗi khu vực chỉ một CTA primary.
 
-- Desktop: ảnh chính lớn + 2–4 ảnh phụ, bố cục không đều.
-- Mobile: ảnh chính + dải thumbnail cuộn ngang có snap.
-- Không tự động phát carousel.
-- Ảnh phải có alt text mô tả địa điểm thật.
-- Không dùng ảnh stock không đúng địa danh.
+### 8.4 Input / select / textarea
 
-### Accordion / FAQ
+- Material: `glass-thick` hoặc nền `rgb(251 254 253 / .92)` + inset shadow, **không blur**.
+- Cao `48px` (desktop) / `52px` (mobile); textarea tối thiểu `96px`.
+- Label trên input, 13px/600, `--site-sage`.
+- Placeholder 55% ink; không thay label.
+- Focus: border clay + ring 2px clay/30 bên ngoài; không dùng glow.
+- Error: border danger + text danger + `aria-invalid`; không chỉ dùng màu.
+- Helper tối đa 2 dòng; không floating label.
+- Input mobile dùng `font-size: 16px` để tránh zoom iOS.
 
-- Header cao tối thiểu `52px`, chữ trái, dấu `+ / −` đơn giản bên phải.
-- Mở một mục không làm layout nhảy mạnh.
-- Dùng button ngữ nghĩa, hỗ trợ bàn phím và `aria-expanded`.
-- Không dùng accordion cho nội dung bắt buộc phải đọc trước khi đặt tour.
+### 8.5 Card & tour card
 
-### Modal / Dialog
+- Featured card: `glass-regular`; card trong danh sách dài: `glass-static`.
+- Radius 24px; ảnh radius 18px; ảnh nằm trong card, không tràn viền.
+- Chỉ một lớp kính. Footer giá dùng tint `white/10` + divider, **không** thêm `backdrop-filter`.
+- Hover: `translateY(-2px)`, viền sáng hơn, shadow sâu hơn; không đổi blur.
+- Trạng thái hết chỗ: text rõ + giảm nhẹ độ tương phản ảnh; không chỉ đổi màu.
+- Không dùng badge “HOT/BEST SELLER” nếu dữ liệu không xác nhận.
 
-- Chỉ dùng cho xác nhận hủy đơn hoặc thông tin phụ.
-- Nền overlay `rgba(10, 61, 69, 0.48)`, panel surface radius `20px`.
-- Mobile: panel gần full-width, nút xếp dọc.
-- Không dùng modal cho form đặt tour chính.
+### 8.6 Booking summary & sticky CTA
 
-### Loading, Empty & Error
+- Desktop: panel phải `glass-regular`, sticky `top` dưới header, radius 24px.
+- Mobile: summary thu gọn trong disclosure `glass-thin`; CTA sticky đáy `glass-thin`.
+- Sticky CTA: cao 64px + safe-area; shadow `shadow-glass-bar`; không che nội dung cuối trang.
+- Tổng tiền read-only, `tabular-nums`, không cho sửa.
+- Không đặt summary kính bên trong card kính khác.
 
-- Loading: skeleton đúng kích thước ảnh/card/field, shimmer nhẹ; không dùng spinner tròn.
-- Empty: minh họa bằng nét mảnh hoặc bố cục ảnh, kèm hành động tiếp theo.
-- Error toàn trang: tiêu đề rõ, mô tả ngắn, nút thử lại hoặc về trang tour.
-- Lỗi form: inline tại trường; lỗi gửi form hiển thị summary phía trên nút submit.
-- Thành công đặt chỗ: mã đơn nổi bật, nút sao chép, thông báo chờ xác nhận, link tra cứu.
+### 8.7 Stepper / segmented control
 
-### Footer
+- Container `glass-thin`, radius 22px, padding 4px.
+- Segment active `glass-regular` hoặc tint clay; chữ ink; không dùng pill cho từng bước nếu
+  làm mất khả năng đọc.
+- Bước hoàn thành có check + nhãn chữ; không chỉ dùng màu.
+- Mobile: cho phép cuộn ngang hoặc rút gọn còn “Bước 2/3 · Thông tin liên hệ”.
 
-- Nền Mực nước, chữ trắng aqua.
-- Cột: thương hiệu + mô tả ngắn; liên kết khám phá; thông tin liên hệ; chính sách.
+### 8.8 Dialog / modal / sheet
+
+- Scrim `bg-ink/45`, không blur.
+- Panel `glass-thick`, radius 28px, max-width 480–560px, padding 24–32px.
+- Mobile: bottom sheet `glass-thick`, radius trên 28px, kéo được; nút xếp dọc.
+- Focus trap, Escape để đóng, trả focus về trigger.
+- Không dùng dialog cho form đặt tour chính.
+
+### 8.9 Toast
+
+- `glass-thin`, radius 16px, padding 12–16px, max-width 360px.
+- Desktop: góc phải dưới; mobile: trên sticky CTA, có safe-area.
+- Tự ẩn sau 4–6s; không shimmer, không rung.
+- Lỗi quan trọng vẫn phải hiển thị inline trong form.
+
+### 8.10 Table (admin)
+
+- Container `glass-static` (không blur), radius 20px, `overflow-x-auto`.
+- Header `bg-surface-warm/60`, chữ 12px/600 sage, cao 44px; sticky header không blur.
+- Hàng cao 52px, divider `--site-line`, hover `white/40`.
+- Số/tiền căn phải, `tabular-nums`; trạng thái căn trái.
+- Chỉ mã đơn là link; cả hàng không click.
+- `<th scope="col">`; bảng từ 7 cột phải cuộn ngang.
+- Mobile: chuyển thành card `glass-static`, không render bảng.
+
+### 8.11 Badge / chip trạng thái
+
+- Nền tint semantic `15–20%`, viền `currentColor/20`, chữ semantic đậm.
+- Luôn có text; không truyền đạt chỉ bằng màu.
+- Không dùng blur cho chip.
+- Nhãn trạng thái lấy từ `lib/booking/status-labels.ts`; không tự viết lại.
+
+### 8.12 Media overlay
+
+- Nút gallery, nút share, badge trên ảnh: `glass-ultra` hoặc `glass-dark`, chữ trắng.
+- Luôn có scrim cục bộ phía sau chữ nếu ảnh sáng.
+- Không đặt đoạn văn dài trên ảnh; chỉ label ngắn.
+- Không dùng overlay kính cho toàn bộ ảnh.
+
+### 8.13 Footer
+
+- `glass-dark` hoặc static dark, border-top highlight.
+- Chữ chính `--site-contrast`; phụ trắng 65%.
+- Không CTA accent lớn; footer là kết thúc, không cạnh tranh booking.
 - Zalo rõ nhưng không tạo cảm giác khẩn cấp.
-- Không đặt CTA accent lớn trong footer; footer là nơi kết thúc, không cạnh tranh với booking.
 
 ---
 
-## 6. Hero & Visual Signatures
+## 9. Page blueprints
 
-### Hero trang chủ
+### 9.1 Trang chủ `/`
 
-- Hero full-bleed: video nền phủ toàn section, nội dung text nằm trên, không chia 2 cột ảnh.
-- Nền: video `muted loop playsInline` + poster; video làm mờ `2px`, scale `1.02`, phủ `bg-ink/65`; hero dùng chữ sáng (`surface`), CTA teal thêm viền sáng để tách nền. Không dùng overlay sáng toàn màn hình.
-- Eyebrow: `SÀI GÒN · U MINH HẠ · ĐẤT MŨI CÀ MAU`.
-- H1: “Xuôi **miền sông nước**”.
-- Text nổi một lần khi vào trang: H1 `translateY(18px) → 0` trong 900ms (không đổi opacity vì đang typing); mô tả fade + `translateY(16px) → 0` sau khi H1 gõ xong.
-- Một CTA primary “Đặt giữ chỗ”; text link “Xem hành trình”.
-- Dưới hero là dải thông tin theo đường kẻ mảnh, không phải 3 card nổi: “Khởi hành từ TP.HCM”, “Giữ chỗ tối đa 24 giờ”, “Tư vấn qua Zalo”.
-- Không dùng chữ căn giữa toàn bộ hero, không có “scroll to explore”.
-- `prefers-reduced-motion`: chỉ hiện poster, không mount video, không chạy hiệu ứng nổi/typing.
-- Video nền phải là bản web-optimized (H.264 MP4, 960×540 hoặc thấp hơn, ≤ 5 MB cho loop 15s).
+1. Ambient field + hero video/ảnh full-bleed.
+2. Header `glass-ultra`, chuyển `glass-regular` sau hero.
+3. Hero chữ sáng trên scrim `ink/60–70`; CTA primary `glass-primary`.
+4. Promise strip: một dải `glass-thin` hoặc divider mảnh, không 3 card bằng nhau.
+5. Tour nổi bật: 1 card lớn `glass-regular` + 2 card phụ `glass-static`, bố cục lệch.
+6. Hành trình: timeline trên nền content; mỗi chặng có thể là một `glass-thin` nhỏ, không bọc
+   toàn bộ timeline trong một khối kính lớn.
+7. Điểm đến: collage ảnh bất đối xứng; caption trên `glass-dark` nhỏ.
+8. Ẩm thực: danh sách editorial 2 cột; ảnh xen kẽ; không grid 3 card.
+9. Đánh giá: chỉ hiện khi có dữ liệu đã duyệt thật.
+10. FAQ ngắn 4 câu, accordion `glass-thin`.
+11. CTA cuối: dải ảnh lớn + panel `glass-dark` hoặc `glass-regular`; một CTA.
+12. Footer.
 
-### Signature xuyên suốt
-
-- Đường nét mảnh uốn như kênh rạch dùng làm timeline hoặc divider có chủ đích.
-- Ảnh thật của địa danh, không dùng ảnh resort nhiệt đới chung chung.
-- Các con số quan trọng (giá, số chỗ, thời lượng) được đặt như thông tin thực dụng, không trang trí.
-- Nhịp bất đối xứng giữa ảnh lớn và khối chữ nhỏ; tránh lặp lại cùng một tỉ lệ ở mọi section.
-
----
-
-## 7. Page Blueprints
-
-### 7.1 Trang chủ `/`
-
-1. Header.
-2. Hero bất đối xứng.
-3. Promise strip bằng border, không card.
-4. Tour nổi bật: một tour chính lớn + hai tour phụ xếp lệch; không dùng 3 card bằng nhau.
-5. Hành trình lớn: timeline theo tuyến Sài Gòn → Mỹ Tho → Cần Thơ → Sóc Trăng → Bạc Liêu → U Minh Hạ → Đất Mũi.
-6. Điểm đến: collage ảnh bất đối xứng, mỗi ảnh có caption ngắn.
-7. Ẩm thực: danh sách editorial 2 cột, ảnh xen kẽ; không dùng grid 3 card.
-8. Đánh giá: chỉ hiển thị khi có dữ liệu đã duyệt thật; nếu chưa có thì bỏ section.
-9. FAQ ngắn 4 câu.
-10. CTA cuối: một dải ảnh lớn tách biệt với khối chữ, CTA “Đặt tour ngay”.
-11. Footer.
-
-### 7.2 Danh sách tour `/tour`
+### 9.2 Danh sách tour `/tour`
 
 - Tiêu đề ngắn + mô tả 1–2 câu.
-- Filter dạng hàng ngang trên desktop; drawer hoặc disclosure trên mobile.
-- Kết quả dạng 2 cột so le, card ngang/dọc xen kẽ; không grid 3 cột đều.
-- Mỗi card có giá từ, thời lượng, ngày gần nhất, số chỗ.
-- Empty state khi filter không có kết quả, có nút xóa filter.
+- Filter bar `glass-thin` trên desktop; drawer/sheet `glass-thick` trên mobile.
+- Kết quả 2 cột so le; card ngang/dọc xen kẽ; không grid 3 cột đều.
+- Card dùng `glass-static` nếu danh sách dài; chỉ card hover mới có thể nhận `glass-regular`.
+- Empty state: panel `glass-thin`, nút xóa filter.
 - Pagination rõ ràng; không infinite scroll im lặng.
 
-### 7.3 Chi tiết tour `/tour/[slug]`
+### 9.3 Chi tiết tour `/tour/[slug]`
 
-1. Breadcrumb.
-2. Tên tour, thời lượng, tagline, gallery.
-3. Cột trái: tổng quan, điểm nhấn, lịch trình từng ngày, bao gồm/không bao gồm, chính sách, chuẩn bị.
-4. Cột phải sticky trên desktop: giá, chọn ngày khởi hành, số chỗ, CTA “Đặt giữ chỗ”.
-5. Mobile: CTA sticky đáy màn hình, không che footer hoặc nội dung; có safe-area padding.
-6. Không hiển thị thanh toán, mã giảm giá hoặc giỏ hàng.
+1. Breadcrumb trên nền trong.
+2. Tiêu đề, thời lượng, tagline; gallery với overlay `glass-ultra`.
+3. Cột trái: tổng quan, điểm nhấn, lịch trình, bao gồm/không bao gồm, chính sách, chuẩn bị.
+   Mỗi nhóm là một `glass-thick` hoặc dùng divider; không bọc từng đoạn văn trong card.
+4. Cột phải sticky: `glass-regular`, giá, chọn ngày, số chỗ, CTA.
+5. Mobile: CTA sticky `glass-thin` + safe-area; không che footer.
+6. Không thanh toán, không mã giảm giá, không giỏ hàng.
 
-### 7.4 Đặt giữ chỗ `/dat-tour`
+### 9.4 Đặt giữ chỗ `/dat-tour`
 
-Luồng 3 bước, hiển thị stepper nhưng không biến thành dashboard:
+1. **Chọn chuyến:** tour, ngày, số người lớn/trẻ em/em bé, tóm tắt chỗ.
+2. **Thông tin liên hệ:** họ tên, SĐT bắt buộc; email, điểm đón, ghi chú tùy chọn.
+3. **Xem lại:** khách, chuyến, bảng giá read-only, tổng tiền, chính sách, nút xác nhận.
 
-1. **Chọn chuyến**: tour, ngày khởi hành, số người lớn/trẻ em/em bé, tóm tắt chỗ.
-2. **Thông tin liên hệ**: họ tên, số điện thoại bắt buộc; email, điểm đón, ghi chú tùy chọn; thông tin hành khách tùy chọn.
-3. **Xem lại**: thông tin khách, chuyến đi, bảng giá read-only, tổng tiền, chính sách giữ chỗ, nút “Xác nhận giữ chỗ”.
+- Wizard container `glass-regular`; stepper `glass-thin`; field `glass-thick`.
+- Summary là panel riêng, không lồng trong wizard glass.
+- Không yêu cầu tài khoản; không hiển thị `clientRequestId`.
+- Disable nút khi gửi; giữ dữ liệu nếu lỗi.
+- Em bé: “Miễn phí · vẫn tính chỗ”.
+- Tổng tiền read-only; giá đổi phải báo rõ và yêu cầu xem lại.
+- Thành công: mã đơn, nút copy, hạn giữ chỗ, hướng dẫn chờ xác nhận, link tra cứu.
 
-Quy tắc UI:
+### 9.5 Tra cứu / hủy đơn `/tra-cuu-don`
 
-- Không yêu cầu tạo tài khoản.
-- Không hiển thị `clientRequestId`; giá trị này do hệ thống xử lý.
-- Chống submit lặp: disable nút khi đang gửi, giữ nguyên dữ liệu nếu lỗi.
-- Em bé hiển thị “Miễn phí · vẫn tính chỗ”.
-- Tổng tiền chỉ đọc; nếu giá thay đổi, hiển thị thông báo rõ và yêu cầu xem lại, không tự sửa im lặng.
-- Thành công: mã đơn, nút sao chép, thời hạn giữ chỗ, hướng dẫn chờ xác nhận qua điện thoại/Zalo, link tra cứu.
-- Không dùng chữ “Thanh toán thành công” hoặc biểu tượng thẻ tín dụng.
+- Form `glass-thick`: mã đơn + số điện thoại, cả hai bắt buộc.
+- Kết quả: card `glass-regular`; trạng thái chip; tổng tiền; hạn giữ chỗ.
+- “Hủy đơn” chỉ hiện khi đủ điều kiện; nếu không, giải thích ngắn.
+- Dialog xác nhận `glass-thick`; lý do tùy chọn; trạng thái đang xử lý.
+- Lỗi tra cứu dùng thông báo chung, không tiết lộ mã/SĐT có tồn tại.
+- Không dùng success color cho đơn chưa xác nhận.
 
-### 7.5 Tra cứu / hủy đơn `/tra-cuu-don`
+### 9.6 Trang nội dung
 
-- Form gồm **mã đơn và số điện thoại**, cả hai đều bắt buộc.
-- Kết quả: tour, ngày khởi hành, người liên hệ, số khách, tổng tiền, trạng thái, hạn giữ chỗ.
-- Nút “Hủy đơn” chỉ hiện khi đủ điều kiện; nếu không đủ, giải thích ngắn thay vì ẩn hoàn toàn.
-- Hủy đơn mở dialog xác nhận, có lý do tùy chọn và trạng thái đang xử lý.
-- Lỗi tra cứu dùng thông báo chung, không tiết lộ mã đơn hoặc số điện thoại có tồn tại hay không.
-- Không dùng màu xanh success cho đơn mới nếu chưa được xác nhận.
+Áp dụng cho `/diem-den`, `/am-thuc`, `/kinh-nghiem`, `/lien-he`:
 
-### 7.6 Trang nội dung
+- Article body trên `glass-thick`, tối đa `68ch`; ảnh có thể full-bleed ra ngoài panel.
+- Giữ nhịp editorial; không bọc mọi đoạn trong card.
+- CTA đặt tour sau nội dung, không chen vào mọi đoạn.
+- Bài viết có ngày cập nhật; tác giả/nhà điều hành nếu có dữ liệu thật.
+- Form liên hệ `glass-thick`; Zalo/địa chỉ thật khi có.
 
-Áp dụng cho `/hanh-trinh`, `/diem-den`, `/am-thuc`, `/kinh-nghiem`, `/lien-he`:
+### 9.7 404 / lỗi toàn trang
 
-- Giữ nhịp editorial, tối đa `65ch` cho nội dung đọc.
-- Ảnh lớn có caption thật, không dùng ảnh trang trí vô nghĩa.
-- CTA đặt tour xuất hiện sau nội dung, không chen vào mọi đoạn.
-- Bài viết có ngày cập nhật, tác giả/nhà điều hành nếu có dữ liệu thật.
-- Trang liên hệ có form ngắn, Zalo và địa chỉ thật khi được cung cấp.
-
----
-
-## 8. Responsive & Accessibility
-
-### Breakpoints
-
-- `< 768px`: mobile, một cột.
-- `768–1023px`: tablet, 8 cột, giảm kích thước heading.
-- `>= 1024px`: desktop, 12 cột.
-- `>= 1440px`: giữ max-width, tăng khoảng thở.
-
-### Bắt buộc
-
-- Kiểm tra tại `375px`, `390px`, `768px`, `1024px`, `1440px`.
-- Không có horizontal scroll ở bất kỳ màn hình nào.
-- Tất cả multi-column collapse thành một cột dưới `768px`.
-- Touch target tối thiểu `44 × 44px`.
-- Input mobile dùng font tối thiểu `16px` để tránh iOS zoom.
-- Heading dùng `clamp()`; body không nhỏ hơn `14px`.
-- Ảnh giữ tỉ lệ, dùng `object-fit: cover`, có alt text mô tả đúng địa danh.
-- Sticky CTA mobile có padding safe-area, không che nội dung cuối trang.
-- Focus ring luôn hiển thị, không phụ thuộc hover.
-- Form có label liên kết đúng, error có `aria-live`, dialog trap focus và đóng bằng Escape.
-- Tôn trọng `prefers-reduced-motion`.
-- Không dùng màu làm tín hiệu duy nhất.
+- Panel `glass-regular` giữa ambient; tiêu đề rõ, mô tả ngắn, CTA về tour.
+- Không minh hoạ phức tạp; không dùng emoji.
 
 ---
 
-## 9. Motion & Interaction
+## 10. Admin
 
-> Stitch tạo màn hình tĩnh. Phần này quy định hành vi cho giai đoạn code.
+### 10.1 Nguyên tắc
 
-- Spring mặc định: `stiffness: 100`, `damping: 20`; không dùng linear cho interaction.
-- Hover ảnh: scale `1.02` trong `400ms`, chỉ transform.
-- Card hover: dịch lên `2px`, border đậm hơn, không glow.
-- Button active: dịch xuống `1px` hoặc scale `0.99`.
-- Section reveal: opacity + translateY `16px`, stagger `60ms`, không mount toàn bộ cùng lúc.
-- Typing H1 hero: gõ một lần từng ký tự, `45ms/ký tự`, caret nhấp 3 nhịp rồi tắt; không lặp lại. Giảm chuyển động thì hiện đủ chữ, không caret.
-- Hero video: chỉ chạy khi không giảm chuyển động và không bật save-data; poster luôn hiện phía sau; không audio, không controls. Scrim `ink/65` phải giữ tương phản chữ sáng ≥ AA.
-- Hero text nổi một lần khi vào (H1 lift 900ms, mô tả fade+lift sau đó); không float lặp.
-- Nav active/hover: gạch chân `2px` chạy từ giữa ra trong `300ms`; active giữ nguyên, không đổi weight để tránh layout shift.
-- Không dùng animation vô hạn gây phân tâm trên hero, giá hoặc CTA.
-- Chỉ animate `transform` và `opacity`; không animate `top`, `left`, `width`, `height`.
-- Tôn trọng giảm chuyển động: tắt stagger, parallax và shimmer phức tạp.
+Admin là **công cụ làm việc**, không phải trang marketing.
+
+- Mật độ cao; bảng thay card trên desktop; số liệu căn phải.
+- Glass ở đây là vật liệu, không phải hiệu ứng: sidebar/top bar/dialog dùng kính; bảng và form
+  dùng `glass-static`/`glass-thick` để đọc nhanh.
+- Không ảnh, không minh hoạ, không gradient trang trí, không hero.
+- Mỗi màn đúng một hành động chính; hành động nguy hiểm tách riêng.
+- Trạng thái rỗng/lỗi/đang xử lý là một phần của thiết kế.
+
+### 10.2 Layout
+
+```
+≥1024px                      <1024px
+┌──────────┬──────────────┐  ┌──────────────────────┐
+│ sidebar  │ content      │  │ top bar 56px         │
+│ 248px    │ max 1200px   │  ├──────────────────────┤
+│ sticky   │ padding 32   │  │ content              │
+│ h-dvh    │              │  │ padding 16 → 24      │
+└──────────┴──────────────┘  └──────────────────────┘
+```
+
+- Sidebar 248px `glass-dark` dạng static (không blur) để nhẹ máy; viền phải sáng mảnh.
+- Nav 3 nhóm: Vận hành / Nội dung / Hệ thống; nhãn 10px uppercase trắng 60%.
+- Nav item `min-h-11` (44px), radius 10px; active tint trắng 10% + thanh clay 3px;
+  `aria-current="page"`.
+- Vùng nav `min-h-0 flex-1 overflow-y-auto`; footer admin cố định ngoài vùng cuộn.
+- Mobile: top bar `glass-dark` 56px + drawer 300px `glass-dark`; Escape, nút X, tự đóng khi đổi route.
+- Content: `max-w-[1200px]`, padding `px-4 py-6 sm:px-6 lg:px-8 lg:py-8`.
+- Chỉ một vùng cuộn: document. Không đặt `overflow-y-auto` + `h-dvh` cho content.
+
+### 10.3 Thành phần admin
+
+| Thành phần | Material / quy tắc |
+|---|---|
+| Login card | `glass-regular`, max 420px, giữa ambient; không sidebar |
+| Top bar mobile | `glass-dark` thin; nút 44px |
+| KPI card | `glass-static`, radius 20px, số 32px tabular-nums |
+| Bảng | Container `glass-static`; header `bg-surface-warm/60`; hàng không blur |
+| Form | Field `glass-thick` hoặc nền 93%; label 12–13px |
+| Dialog | `glass-thick`; scrim đặc; radius 28px |
+| Status chip | Tint semantic, text bắt buộc, lấy từ `lib/booking/status-labels.ts` |
+| Timeline trạng thái | Divider `--site-line`; chấm 7px; không glass từng item |
+
+### 10.4 Quy tắc dữ liệu & hành vi
+
+- Mọi số liệu đến từ query; không copy dữ liệu mẫu vào JSX.
+- Không hiển thị dữ liệu không có trong schema: tàu, khoang, giờ trễ, mã khách hàng,
+  trạng thái thanh toán, Zalo ZNS.
+- Không hardcode mã đơn, tên khách, số tiền.
+- Không tự viết lại câu lỗi của server.
+- Chỉ hiện hành động hợp lệ theo trạng thái đơn; hủy bắt buộc nhập lý do.
+- Audit log read-only; chỉ `owner` có `audit:read`; không form sửa/xoá.
+- Media: upload Cloudinary (JPEG/PNG/WebP/AVIF ≤ 4 MB sau nén, resize ≤ 1920, WebP q78);
+  không xoá ảnh đang dùng làm ảnh bìa; URL nội dung chỉ nhận `/images/…` hoặc Cloudinary.
+- Không thêm mục nav cho route/service chưa có thật.
+- Không thêm nút “demo”, “mô phỏng”, “xem trạng thái”.
+
+### 10.5 Format
+
+| Loại | Hàm | Kết quả |
+|---|---|---|
+| Tiền | `formatVndDisplay` | `8.380.000 ₫` |
+| Ngày | `formatDateVN` | `05/11/2026` |
+| Ngày + giờ | `formatDateTimeVN` | `05/11/2026 08:42` |
+| Mã đơn | nguyên văn | `XMSN-2026-0187` |
+| Số khách | số nguyên | `3` |
+
+- Tiền căn phải, `tabular-nums`.
+- Không tự nhân đơn giá × số khách nếu không giống `server/booking`; ưu tiên 4 số server đã lưu.
+- `null`/rỗng hiển thị `—` màu sage.
 
 ---
 
-## 10. Content & Business Accuracy
+## 11. Motion & interaction
 
-### Giọng điệu
+- Spring mặc định: `cubic-bezier(0.22, 1, 0.36, 1)`, 280–360ms.
+- Press: `scale(0.98)` hoặc dịch xuống 1px, 120ms.
+- Header compact: 240–320ms; chỉ đổi chiều cao/background, không đổi blur.
+- Bottom sheet: 380–440ms; scrim fade 200ms.
+- Card hover: `translateY(-2px)`, 240ms; border sáng lên; không đổi blur.
+- Ảnh hover: scale `1.02`, 500ms; chỉ transform.
+- Section reveal: opacity + `translateY(16px)`, stagger 60ms; không mount toàn bộ cùng lúc.
+- Typing H1 hero: giữ hành vi hiện tại; tắt hoàn toàn khi reduced motion.
+- Không animate `backdrop-filter`, `filter`, `width`, `height`, `top`, `left`.
+- Không shimmer vô hạn, không pulse, không parallax.
+- `prefers-reduced-motion: reduce`: tắt stagger, typing, sheet spring; dùng fade ngắn hoặc hiện ngay.
+
+---
+
+## 12. Accessibility & fallback
+
+### 12.1 Tương phản
+
+- Body trên `glass-thick`: mục tiêu ≥ 7:1, tối thiểu 4.5:1.
+- Metadata trên `glass-regular`: tối thiểu 4.5:1; không dùng `sage` quá nhạt.
+- Chữ trên `glass-ultra`/`glass-thin`: chỉ label ngắn, tối thiểu 4.5:1; nếu không đạt, tăng
+  opacity nền hoặc chuyển sang material dày hơn.
+- Chữ trên ảnh: scrim tối thiểu 60% ink; kiểm tra frame sáng nhất của video.
+- Không dùng màu làm tín hiệu duy nhất; chip luôn có text.
+
+### 12.2 Bắt buộc
+
+- Touch target tối thiểu 44×44px.
+- Input mobile `font-size: 16px`.
+- Focus ring hiển thị trên mọi nền: 2px clay + offset 2px; trên kính tối thêm vòng trắng.
+- Dialog trap focus, đóng bằng Escape, trả focus.
+- Form có label liên kết, `aria-invalid`, lỗi `aria-live`.
+- Ảnh có alt text đúng địa danh; logo `alt=""` vì đã có wordmark.
+- Không có horizontal scroll ở 375/390/768/1024/1280/1440.
+- Sticky CTA có safe-area, không che nội dung cuối.
+- Tôn trọng `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`,
+  `forced-colors`.
+
+### 12.3 Fallback
+
+- Không có `backdrop-filter`: nền gần đặc 97%, giữ border/highlight.
+- Giảm trong suốt: bỏ blur, dùng surface đặc.
+- Tăng tương phản: bỏ gradient highlight, viền đậm hơn.
+- Forced colors: dùng `Canvas`/`CanvasText`, bỏ shadow/blur.
+- `save-data` hoặc thiết bị yếu: có thể gắn class `glass-lite` để hạ blur và tắt live glass
+  ở list dài.
+
+---
+
+## 13. Performance budget
+
+- Tối đa **4 live-glass surface trong một viewport**; mục tiêu 2 (header + một panel).
+- Không dùng `backdrop-filter` cho từng card trong list, từng hàng bảng, hoặc từng item nav.
+- Danh sách > 6 item, bảng > 5 hàng: dùng `glass-static`.
+- Không lồng `backdrop-filter` trong phần tử đã có blur.
+- Không đặt blur trên phần tử đang `transform`/`opacity` animation.
+- Scrim của dialog/sheet dùng nền đặc, không blur.
+- Tránh ancestor `overflow: hidden` quanh header kính trên Safari; dùng `isolation: isolate`.
+- Luôn có `-webkit-backdrop-filter` cho Safari.
+- Blur mobile giảm còn `14–20px`; desktop tối đa `28px`.
+- Không dùng `will-change: backdrop-filter`; chỉ `will-change: transform` trong animation ngắn.
+- Kiểm tra FPS trên Android tầm trung và iOS Safari, không chỉ Chrome desktop.
+- Fallback không blur phải đẹp và đọc tốt, không phải “trạng thái lỗi”.
+
+---
+
+## 14. Content & business accuracy
+
+### 14.1 Giọng điệu
 
 - Cụ thể, bình tĩnh, giàu hình ảnh nhưng không phóng đại.
-- Dùng tiếng Việt tự nhiên; không dịch máy, không trộn tiếng Anh không cần thiết.
-- Ưu tiên động từ và địa danh thật: “Đi xuồng xuyên rừng tràm”, “Ăn sáng trên sông”, “Chạm mốc tọa độ Đất Mũi”.
-- Tránh: “trải nghiệm tuyệt vời”, “thiên đường”, “hành trình đáng nhớ”, “nâng tầm”, “seamless”, “elevate”.
+- Tiếng Việt tự nhiên, có dấu; không trộn tiếng Anh không cần thiết.
+- Ưu tiên động từ và địa danh thật: “Đi xuồng xuyên rừng tràm”, “Ăn sáng trên sông”,
+  “Chạm mốc tọa độ Đất Mũi”.
+- Tránh: “trải nghiệm tuyệt vời”, “thiên đường”, “hành trình đáng nhớ”, “nâng tầm”, “seamless”,
+  “elevate”.
 
-### Dữ liệu mẫu
+### 14.2 Dữ liệu mẫu
 
-Khi Stitch cần nội dung, dùng dữ liệu thật từ `prisma/seed.mjs`, không tự bịa:
+Dùng dữ liệu thật từ `prisma/seed.mjs`, không tự bịa:
 
-- `XMSN-4N3D` — Sài Gòn – Cần Thơ – U Minh Hạ – Đất Mũi (4N3Đ), giá từ `4.190.000 ₫`.
-- `XMSN-3N2D` — Sài Gòn – Cần Thơ – Đất Mũi (3N2Đ), giá từ `3.190.000 ₫`.
-- `XMSN-2N1D` — Trải nghiệm U Minh Hạ (2N1Đ), giá từ `1.890.000 ₫`.
-- Điểm đến tiêu biểu: Chợ nổi Cái Răng, Vườn quốc gia U Minh Hạ, Mũi Cà Mau, Nhà công tử Bạc Liêu, Chùa Dơi, Cánh đồng quạt gió Bạc Liêu.
-- Không tự tạo review, rating, số lượt khách, giải thưởng hoặc số Zalo nếu chưa có dữ liệu.
+- `XMSN-4N3D` — Sài Gòn – Cần Thơ – U Minh Hạ – Đất Mũi (4N3Đ), từ `4.190.000 ₫`.
+- `XMSN-3N2D` — Sài Gòn – Cần Thơ – Đất Mũi (3N2Đ), từ `3.190.000 ₫`.
+- `XMSN-2N1D` — Trải nghiệm U Minh Hạ (2N1Đ), từ `1.890.000 ₫`.
+- Điểm đến: Chợ nổi Cái Răng, Vườn quốc gia U Minh Hạ, Mũi Cà Mau, Nhà công tử Bạc Liêu,
+  Chùa Dơi, Cánh đồng quạt gió Bạc Liêu.
+- Không tự tạo review, rating, số lượt khách, giải thưởng hoặc số Zalo.
 
-### Nghiệp vụ không được thiết kế sai
+### 14.3 Nghiệp vụ không được thiết kế sai
 
 - Đây là **đặt giữ chỗ**, không phải mua vé online.
-- Người lớn, trẻ em và em bé đều chiếm chỗ; em bé miễn phí.
+- Người lớn, trẻ em, em bé đều chiếm chỗ; em bé miễn phí.
 - Giá và tổng tiền do server tính; UI không cho sửa.
 - Đơn `new` giữ chỗ tối đa 24 giờ theo cấu hình; khách chờ xác nhận qua điện thoại/Zalo.
 - Khách tự hủy khi còn ít nhất 3 ngày trước khởi hành.
@@ -463,32 +869,80 @@ Khi Stitch cần nội dung, dùng dữ liệu thật từ `prisma/seed.mjs`, kh
 
 ---
 
-## 11. Anti-Patterns (Banned)
+## 15. Anti-patterns (banned)
 
-- Không emoji trong UI, nội dung, alt text hoặc code.
-- Không font `Inter`; không `Times New Roman`, `Georgia`, `Garamond`, `Palatino`.
-- Không pure black `#000000`.
-- Không accent tím, xanh neon, glow hoặc gradient AI.
-- Không glassmorphism, backdrop blur trang trí.
-- Không chữ đè ảnh, chồng layer, parallax chữ.
-- Không hero căn giữa.
-- Không hàng 3 card bằng nhau cho feature hoặc tour.
-- Không card cho mọi đoạn nội dung; ưu tiên border, khoảng trắng và nhịp editorial.
-- Không pill cho mọi button/badge.
-- Không spinner tròn; dùng skeleton.
+- Không glassmorphism kiểu 2021: nền trắng đục, viền trắng dày, shadow tím, blur mọi card.
+- Không glass lồng glass; không `backdrop-filter` bên trong phần tử đã blur.
+- Không dùng blur cho toàn bộ trang, ảnh nền, hoặc từng hàng bảng.
+- Không dùng gradient trên chữ, nút, badge, border; gradient chỉ ở ambient và highlight kính.
+- Không dùng tím, xanh neon, hồng AI, glow màu.
+- Không dùng hiệu ứng giọt nước, bong bóng, tia sáng chéo, noise mạnh.
+- Không dùng chữ trắng trên kính sáng; không dùng body text trên `glass-ultra`.
+- Không dùng chữ đè ảnh nếu không có scrim ≥ 60%.
+- Không dùng 3 card bằng nhau cho feature/tour.
+- Không dùng card cho mọi đoạn nội dung; ưu tiên border, khoảng trắng, nhịp editorial.
+- Không dùng pill cho mọi button/badge.
+- Không dùng spinner tròn; dùng skeleton.
 - Không carousel tự động.
 - Không “Scroll to explore”, mũi tên nhún, “Khám phá ngay” lặp lại.
-- Không icon minh họa quá nhiều màu hoặc icon mang phong cách sticker.
-- Không dùng ảnh resort, biển, cọ dừa không đúng địa danh.
+- Không emoji trong UI, nội dung, alt text hoặc code.
+- Không font Inter, Times New Roman, Georgia, Garamond, Palatino, SF Pro.
+- Không pure black `#000000`.
+- Không `height: 100vh`; dùng `min-height: 100dvh`.
+- Không z-index tùy tiện; chỉ header, scrim, sheet/dialog, toast.
 - Không bịa review, số liệu, giải thưởng, khách hàng tiêu biểu.
 - Không dùng tên chung “Nguyễn Văn A”, “Công ty ABC” trong nội dung mẫu hiển thị.
-- Không dùng `height: 100vh`; dùng `min-height: 100dvh`.
-- Không dùng `z-index` tùy tiện; chỉ cho header sticky, overlay, modal.
-- Không hiển thị nút thanh toán, ví điện tử hoặc checkout.
+- Không hiển thị nút thanh toán, ví điện tử, checkout.
+- Không thêm theme toggle khi chưa có persistence/SSR chống flash.
 
 ---
 
-## 12. Stitch Prompt Starter
+## 16. Migration map
+
+Không thay máy móc `bg-surface` thành blur. Phân loại theo vai trò trước:
+
+| Hiện tại | Thay bằng | Ghi chú |
+|---|---|---|
+| `bg-canvas` toàn site | `.site-ambient` + content `relative z-10` | Nền gốc vẫn là canvas |
+| `bg-surface` trên card featured | `glass-regular` | Card lớn, ít item |
+| `bg-surface` trên list dài | `glass-static` | Không blur từng card |
+| `bg-surface` trên form/input | nền thick 92% + inset shadow | Không blur |
+| `bg-surface-warm` | tint `surface-warm/50` hoặc `glass-thin` | Header bảng, chip |
+| `border-line` | giữ cho divider; `glass-border` cho cạnh kính | Không thay toàn bộ |
+| `shadow-river-card` | `shadow-glass` | Mềm, rộng hơn |
+| `shadow-river-panel` | `shadow-glass-deep` | Panel nổi |
+| `shadow-river-dialog` | `shadow-glass-deep` | Dialog |
+| `bg-ink` sidebar/footer | `glass-dark` (static cho sidebar) | Chữ contrast |
+| `bg-clay` CTA | `glass-primary` | Nền clay 90% |
+| `bg-clay-soft` | tint aqua hoặc `glass-thin` | Chọn nhẹ |
+| Header fixed đục | floating `glass-ultra` → `glass-regular` | Offset lại layout |
+| Mobile nav full-screen | bottom sheet `glass-thick` | Scrim đục |
+| Bảng admin | container `glass-static` | Không blur hàng |
+| Dialog | `glass-thick` + scrim đục | Không blur scrim |
+
+### Thứ tự triển khai đề xuất
+
+1. Thêm token + utility + ambient vào `globals.css`; kiểm tra fallback.
+2. Header, mobile nav, footer.
+3. Button, input, card, tour card.
+4. Booking summary, stepper, sticky CTA, dialog, toast.
+5. Admin shell, login, KPI, bảng, form.
+6. Page-level ambient + QA hiệu năng/contrast.
+7. Xoá dần class phẳng cũ; không để hai hệ token song song quá lâu.
+
+### Definition of done cho một màn
+
+- Đúng material theo vai trò, không phải “blur mọi thứ”.
+- Không quá 4 live-glass surface/viewport.
+- Có fallback không blur và reduced transparency.
+- Không tràn ngang 375/390/768/1024/1280/1440.
+- Focus ring rõ trên kính.
+- Không có text nào dưới 4.5:1.
+- Không có glass lồng glass.
+
+---
+
+## 17. Stitch prompt starter
 
 Dùng cấu trúc sau cho từng màn hình:
 
@@ -499,19 +953,26 @@ Create the [TÊN MÀN HÌNH] at 1440px desktop and 390px mobile.
 The audience is Vietnamese travelers booking a Mekong Delta tour from Ho Chi Minh City.
 This is a reservation-hold flow, not an online payment flow.
 
-Requirements:
-- Vietnamese copy with full diacritics.
-- Use the exact colors, Be Vietnam Pro typography, spacing, radii, and components from DESIGN.md.
-- Editorial travel atmosphere, asymmetric layout, real destination imagery, restrained motion cues.
-- One primary CTA per section; no overlapping text and images.
-- Include loading, empty, validation, error, and success states where relevant.
-- Keep all prices and totals read-only.
-- Lookup requires both order code and phone number.
-- Adults, children, and infants all occupy seats; infants are free.
-- Do not invent reviews, ratings, phone numbers, or customer counts.
-- No payment UI, no checkout, no glassmorphism, no purple gradients, no emojis.
+Visual direction:
+- Liquid Glass over an aqua river atmosphere; keep the existing Aqua Splash palette.
+- Use Be Vietnam Pro only; Vietnamese copy with full diacritics.
+- Materials: ultra-thin for header/badges over media, thin for filter/chips/toast,
+  regular for featured cards and booking summary, thick for forms/tables/dialogs.
+- Static glass (no backdrop blur) for long lists and table rows.
+- Maximum 4 live-glass surfaces per viewport; no glass-on-glass.
+- Ambient aqua radial washes are allowed; no purple, neon, gradient text or gradient buttons.
+- Text over imagery only with an ink scrim of at least 60%.
+- Keep editorial asymmetry; no three equal cards; no card for every paragraph.
 
-Generate [số màn hình] screens only. Preserve the same design language across all screens.
+Business constraints:
+- Reservation hold, not payment; no checkout or payment UI.
+- Adults, children and infants all occupy seats; infants are free.
+- Prices and totals are read-only and come from the server.
+- Lookup requires both order code and phone number.
+- Do not invent reviews, ratings, customer counts, phone numbers or awards.
+- Include loading, empty, validation, error and success states where relevant.
+
+Generate [số màn hình] screens only. Preserve the same material language across all screens.
 ```
 
 Thứ tự tạo đề xuất:
@@ -522,26 +983,53 @@ Thứ tự tạo đề xuất:
 4. Tra cứu và hủy đơn.
 5. Danh sách tour.
 6. Các trang nội dung.
+7. Admin login → dashboard → orders → audit.
 
-Sau khi trang chủ được duyệt, dùng chính trang chủ làm visual reference cho các màn hình tiếp theo. Không tạo lại design system ở mỗi lần generate.
+Sau khi trang chủ được duyệt, dùng chính trang chủ làm visual reference. Không tạo lại design system
+ở mỗi lần generate.
 
 ---
 
-## 13. Pre-flight Checklist
+## 18. Pre-flight checklist
 
-- [ ] Đúng một accent thương hiệu, không có màu AI tím/neon.
-- [ ] Không có chữ đè ảnh hoặc layer chồng nhau.
-- [ ] Không có 3 card bằng nhau.
-- [ ] Mobile 375px/390px không tràn ngang.
-- [ ] Touch target tối thiểu 44px.
-- [ ] Form có label, helper, error và trạng thái disabled.
-- [ ] Có loading, empty, error, success.
-- [ ] Giá và tổng tiền read-only.
-- [ ] Không có UI thanh toán.
-- [ ] Tra cứu yêu cầu cả mã đơn và số điện thoại.
-- [ ] Em bé được ghi rõ miễn phí nhưng vẫn tính chỗ.
-- [ ] Không bịa review, rating, số Zalo hoặc số liệu.
-- [ ] Ảnh đúng địa danh, có alt text.
+### Material & hierarchy
+
+- [ ] Đúng material theo vai trò (ultra/thin/regular/thick/dark/static).
+- [ ] Không quá 4 live-glass surface/viewport.
+- [ ] Không glass lồng glass; không blur trong list/bảng dài.
+- [ ] Ambient có mặt để kính có nền; không dùng gradient trên component.
+- [ ] Highlight cạnh trên + shadow mềm; không glow, không viền dày.
+
+### Accessibility
+
+- [ ] Body text ≥ 4.5:1; mục tiêu 7:1 trên thick.
+- [ ] Không body text trên ultra-thin.
+- [ ] Chữ trên ảnh có scrim ≥ 60%; kiểm tra frame sáng nhất.
+- [ ] Focus ring rõ trên kính sáng và tối.
+- [ ] Touch target ≥ 44px; input mobile 16px.
+- [ ] Reduced motion, reduced transparency, contrast, forced-colors đã thử.
+- [ ] Không dùng màu làm tín hiệu duy nhất.
+
+### Layout
+
+- [ ] 375/390/768/1024/1280/1440 không tràn ngang.
+- [ ] Sticky header/CTA không che nội dung; có safe-area.
+- [ ] Mobile bottom sheet đóng bằng Escape/scrim; khoá scroll đúng.
+- [ ] Bảng chuyển card ở mobile; filter không làm layout nhảy.
+
+### Nội dung & nghiệp vụ
+
 - [ ] Tiếng Việt có dấu, không lorem ipsum.
-- [ ] Font hỗ trợ đầy đủ dấu tiếng Việt.
-- [ ] Focus ring hiển thị rõ và có thể dùng bàn phím.
+- [ ] Giá/tổng tiền read-only.
+- [ ] Tra cứu yêu cầu mã đơn + SĐT.
+- [ ] Em bé ghi rõ miễn phí nhưng vẫn tính chỗ.
+- [ ] Không có UI thanh toán/checkout.
+- [ ] Không bịa review, rating, số Zalo, số liệu.
+- [ ] Ảnh đúng địa danh, có alt text.
+
+### Code hygiene
+
+- [ ] Token/utility mới nằm trong `app/globals.css`, không hardcode màu rải rác.
+- [ ] Không còn câu “Không glassmorphism” trong tài liệu/comment cũ.
+- [ ] `npx tsc --noEmit && npm run lint && npm run build` pass.
+- [ ] Fallback không blur được kiểm tra bằng DevTools hoặc trình duyệt cũ.

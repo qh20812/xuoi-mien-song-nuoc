@@ -5,11 +5,11 @@ Website đặt tour **Sài Gòn – U Minh Hạ – Đất Mũi Cà Mau**: khác
 khu quản trị tối giản để xử lý đơn.
 
 > Trạng thái: storefront, form đặt giữ chỗ, tra cứu/huỷ đơn, form liên hệ, mini admin và
-> CRUD nội dung (điểm đến, bài viết, món ăn, FAQ) đều đã nối backend thật (MySQL). Không còn
-> adapter mock nào ở phía khách.
-> Nội dung public đọc từ MySQL qua `server/content/*` và cache theo tag; chỉ brand
-> (`site.ts`), tour trang chủ/hành trình (`home.ts`) và lịch trình tour (`tour-details.ts`)
-> còn là fixture.
+> CRUD nội dung (tour, chuyến, điểm đến, bài viết, món ăn, FAQ, media, đánh giá) đều đã nối
+> backend thật (MySQL). Không còn adapter mock nào ở phía khách.
+> Tour public (`/tour`, `/tour/[slug]`), điểm đến, bài viết, món ăn và FAQ đọc từ MySQL qua
+> `server/catalog/*` / `server/content/*` và cache theo tag; brand (`site.ts`) và media
+> trang chủ vẫn là fixture.
 
 ## Công nghệ
 
@@ -47,12 +47,17 @@ khu quản trị tối giản để xử lý đơn.
 - Thao tác: `pending` (đã liên hệ) → `confirm` (xác nhận, bỏ hạn giữ chỗ) →
   `complete`; huỷ đơn (admin được phép huỷ cả khi quá hạn).
 - Mọi thao tác ghi `order_status_history` + `admin_audit_logs`.
-- CRUD nội dung: điểm đến (`/admin/destinations`), bài viết (`/admin/posts`), món ăn
-  (`/admin/cuisines`), FAQ (`/admin/faqs`); lưu xong gọi `updateTag` để public thấy ngay.
-  Draft/tắt `isActive` biến khỏi public.
+- CRUD nội dung: tour + chuyến (`/admin/tours`), điểm đến (`/admin/destinations`), bài viết
+  (`/admin/posts`), món ăn (`/admin/cuisines`), FAQ (`/admin/faqs`); lưu xong gọi `updateTag`
+  để public thấy ngay. Draft/tắt `isActive` biến khỏi public.
+- Tạo tour tại `/admin/tours/new`, xoá ở trang sửa tour. Chỉ xoá được tour chưa có chuyến,
+  đơn hoặc đánh giá; tour đã bán nên chuyển sang **Lưu trữ**. Huỷ chuyến sẽ huỷ các đơn đang
+  hoạt động, nhả chỗ và ghi audit.
+- Đánh giá đã duyệt hiện ở trang chủ và trang chi tiết tour; điểm trung bình được cập nhật
+  khi duyệt/ẩn/xoá đánh giá.
 - Thư viện ảnh `/admin/media`: tải ảnh thật lên Cloudinary (tự resize ≤1920 + WebP),
   hoặc thêm URL `/images/…`/Cloudinary; xoá ảnh đang dùng làm ảnh bìa bị chặn.
-- Giao diện theo `DESIGN-ADMIN.md`: sidebar 248px + drawer mobile, chip trạng thái theo token
+- Giao diện theo `DESIGN.md` (chương Admin): sidebar 248px + drawer mobile, chip trạng thái theo token
   dự án; danh sách đơn có bảng ở `≥768` và card ở mobile; chi tiết đơn chỉ hiện hành động hợp
   lệ với trạng thái, huỷ bắt buộc nhập lý do.
 
@@ -79,7 +84,7 @@ lib/
   orders/client.ts       adapter tra cứu & huỷ đơn gọi API thật
   contact/client.ts      adapter gửi lời nhắn liên hệ
   reviews/client.ts      adapter gửi đánh giá
-  fixtures/              brand, tour trang chủ/hành trình, lịch trình tour (nội dung domain đã sang DB)
+  fixtures/              brand và media trang chủ (nội dung domain đã sang DB)
   validation/            schema zod đầu vào API (order, contact, review)
   settings.ts            type + mặc định + hàm chuẩn hoá (thuần, không Prisma)
   time.ts                ngày/giờ theo múi giờ VN
@@ -325,6 +330,12 @@ Với Docker: `docker compose exec -T app node --import tsx scripts/expire-holds
 Vercel build từ GitHub, **Root Directory = `sources`** (repo root không có
 `package.json`). Chọn Framework Next.js, Node **22.x**, region gần Aiven.
 
+> **Function region:** Aiven hiện ở Singapore. `vercel.json` đặt
+> `"regions": ["sin1"]` để Vercel Functions chạy cùng region với DB. Nếu để mặc
+> định `iad1` (Washington D.C.), mỗi query phải đi Singapore ↔ US East và web sẽ
+> rất chậm. Hobby chỉ được chọn **một** region; đổi ở `vercel.json` hoặc
+> Dashboard → Settings → Functions → Function Regions.
+
 | Biến | Build | Runtime | Ghi chú |
 |---|:--:|:--:|---|
 | `DATABASE_URL` | ✅ | ✅ | Build cần vì `generateStaticParams` đọc DB. Giữ `connection_limit=2&connect_timeout=20` |
@@ -451,6 +462,17 @@ npm test
   chuyển trạng thái, audit, rate limit.
 - `scripts/tests/content-{destinations,posts,cuisines,faqs}.test.mts` — loader public,
   admin CRUD, audit và validation cho 4 domain nội dung.
+- `scripts/tests/crud-matrix.test.mts` — ma trận CRUD toàn module: media (tags,
+  loại/URL, chặn xoá ảnh đang dùng), đánh giá, hộp thư, tài khoản, đơn và chuyến
+  (các nhánh 404, idempotent, trùng ngày/sức chứa).
+- `scripts/tests/public-tours.test.mts` — tour public đọc MySQL: list/detail/gallery/
+  lịch trình/SEO, chỉ trả tour published.
+- `scripts/tests/tour-crud.test.mts` — tạo/xoá tour admin, audit và chặn xoá khi còn
+  chuyến/đơn/đánh giá.
+- `scripts/tests/reviews-public.test.mts` — đánh giá approved hiện public và điểm
+  trung bình cập nhật khi duyệt/ẩn/xoá.
+- `scripts/tests/departure-cancel.test.mts` — huỷ chuyến huỷ đơn active, nhả chỗ,
+  idempotent.
 - `scripts/tests/jobs.test.mjs` — `expire-holds`, `reconcile-seats`.
 - `npm run test:unit` chạy suite thuần không cần DB; `npm run test:coverage` chạy toàn bộ
   và áp ngưỡng coverage.

@@ -4,7 +4,7 @@ import { PromiseStrip } from "@/components/home/promise-strip";
 import { TourCatalog } from "@/components/tours/tour-catalog";
 import { Container } from "@/components/ui/container";
 import { siteSettings } from "@/lib/fixtures/site";
-import { tourListingData } from "@/lib/tours/listing";
+import { listPublicTours } from "@/server/catalog/public-tours";
 
 export const metadata: Metadata = {
   title: "Tour miền Tây",
@@ -12,7 +12,9 @@ export const metadata: Metadata = {
     "Ba hành trình miền Tây từ Sài Gòn: Cần Thơ, U Minh Hạ và Đất Mũi Cà Mau. Xem lịch khởi hành, giá và giữ chỗ trực tuyến.",
 };
 
-export default function TourListingPage() {
+export default async function TourListingPage() {
+  const tours = await listPublicTours();
+
   return (
     <>
       <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
@@ -42,7 +44,7 @@ export default function TourListingPage() {
                   Hành trình
                 </span>
                 <span className="block text-sm font-semibold text-ink">
-                  {tourListingData.length} tour
+                  {tours.length} tour
                 </span>
               </div>
               <div aria-hidden="true" className="w-px bg-line" />
@@ -60,7 +62,7 @@ export default function TourListingPage() {
         </section>
 
         <div className="mt-8">
-          <TourCatalog tours={tourListingData} />
+          <TourCatalog tours={tours} />
         </div>
       </Container>
 

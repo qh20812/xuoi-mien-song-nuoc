@@ -1,8 +1,10 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireCapabilityAction } from "@/lib/auth/session";
+import { CONTENT_CACHE_TAGS } from "@/lib/content/cache-tags";
 import { isAppError } from "@/server/errors";
 import { updateBookingSettings } from "@/server/settings/update-booking-settings";
 
@@ -27,6 +29,8 @@ export async function saveBookingSettingsAction(formData: FormData) {
   try {
     const parsed = settingsSchema.parse(Object.fromEntries(formData));
     await updateBookingSettings(parsed, admin.id);
+    // `minDaysAhead` ảnh hưởng danh sách tour/chuyến public đang được cache.
+    updateTag(CONTENT_CACHE_TAGS.tours);
     target = "/admin/settings?ok=1";
   } catch (error) {
     const message = isAppError(error)

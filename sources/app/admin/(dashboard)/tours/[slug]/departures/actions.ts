@@ -1,8 +1,10 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireCapabilityAction } from "@/lib/auth/session";
+import { CONTENT_CACHE_TAGS } from "@/lib/content/cache-tags";
 import {
   createDeparture,
   deleteDeparture,
@@ -91,6 +93,7 @@ export async function createDepartureAction(formData: FormData) {
   try {
     const input = toInput(departureSchema.parse(Object.fromEntries(formData)));
     await createDeparture(slug.data, input, admin.id);
+    updateTag(CONTENT_CACHE_TAGS.tours);
     target = departuresPath(slug.data, { ok: "created" });
   } catch (error) {
     target = departuresPath(slug.data, { error: errorMessage(error) });
@@ -111,6 +114,7 @@ export async function updateDepartureAction(formData: FormData) {
   try {
     const input = toInput(departureSchema.parse(Object.fromEntries(formData)));
     await updateDeparture(id.data, input, admin.id);
+    updateTag(CONTENT_CACHE_TAGS.tours);
     target = departuresPath(slug.data, { ok: "updated" });
   } catch (error) {
     target = departuresPath(slug.data, { error: errorMessage(error) });
@@ -134,6 +138,7 @@ export async function setDepartureStatusAction(formData: FormData) {
   let target: string;
   try {
     await setDepartureStatus(id.data, status, admin.id);
+    updateTag(CONTENT_CACHE_TAGS.tours);
     target = departuresPath(slug.data, { ok: "status" });
   } catch (error) {
     target = departuresPath(slug.data, { error: errorMessage(error) });
@@ -153,6 +158,7 @@ export async function deleteDepartureAction(formData: FormData) {
   let target: string;
   try {
     await deleteDeparture(id.data, admin.id);
+    updateTag(CONTENT_CACHE_TAGS.tours);
     target = departuresPath(slug.data, { ok: "deleted" });
   } catch (error) {
     target = departuresPath(slug.data, { error: errorMessage(error) });

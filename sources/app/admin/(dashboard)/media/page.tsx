@@ -174,7 +174,10 @@ export default async function AdminMediaPage({
       ) : (
         <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {media.map((item) => {
-            const image = toImageAsset(item.url, item.alt ?? "");
+            const image = toImageAsset(
+              item.thumbnailUrl ?? item.url,
+              item.alt ?? "",
+            );
 
             return (
               <li key={item.id} className="rounded-xl border border-line bg-surface p-3">

@@ -43,6 +43,7 @@ function toTourRefs(row: CuisineQueryRow) {
 /** Query thô, không cache — dùng trong loader `"use cache"` và test DB. */
 export async function queryPublicCuisines(): Promise<CuisineListingData[]> {
   const rows = await prisma.cuisine.findMany({
+    where: { isActive: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     select: CUISINE_SELECT,
   });
@@ -54,8 +55,8 @@ export async function queryPublicCuisines(): Promise<CuisineListingData[]> {
 export async function queryPublicCuisineBySlug(
   slug: string,
 ): Promise<CuisineListingData | null> {
-  const row = await prisma.cuisine.findUnique({
-    where: { slug },
+  const row = await prisma.cuisine.findFirst({
+    where: { slug, isActive: true },
     select: CUISINE_SELECT,
   });
 
@@ -67,7 +68,10 @@ export async function queryCuisinesForTour(
   tourSlug: string,
 ): Promise<CuisineData[]> {
   const rows = await prisma.tourCuisine.findMany({
-    where: { tour: { slug: tourSlug, status: "published" } },
+    where: {
+      tour: { slug: tourSlug, status: "published" },
+      cuisine: { isActive: true },
+    },
     orderBy: { cuisineId: "asc" },
     select: {
       cuisine: { select: CUISINE_BASE_SELECT },
@@ -82,6 +86,7 @@ export async function queryHomeCuisines(limit = 6): Promise<CuisineData[]> {
   const take = Math.max(0, Math.trunc(limit));
 
   const rows = await prisma.cuisine.findMany({
+    where: { isActive: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     take,
     select: CUISINE_BASE_SELECT,

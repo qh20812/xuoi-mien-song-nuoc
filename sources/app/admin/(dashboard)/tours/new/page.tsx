@@ -1,0 +1,297 @@
+import Link from "next/link";
+import { AccessDenied } from "@/components/admin/access-denied";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { requireCapabilityPage } from "@/lib/auth/session";
+import { listMediaImageUrls } from "@/server/media/admin-media";
+import { createTourAction } from "../actions";
+
+export const instant = false;
+
+export const metadata = {
+  title: "Tạo tour | Quản trị Xuôi Miền Sông Nước",
+};
+
+const fieldClass =
+  "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-[13px] text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+const textareaClass =
+  "w-full rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px] leading-6 text-ink focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+const labelClass = "text-[12px] font-semibold text-sage";
+const primaryButtonClass =
+  "h-10 rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
+const ghostButtonClass =
+  "h-10 inline-flex items-center rounded-[10px] border border-line bg-surface px-3 text-[12px] font-semibold text-ink transition-colors hover:border-clay hover:text-clay focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:outline-none";
+
+export default async function AdminTourCreatePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const admin = await requireCapabilityPage("catalog:write", "/admin/tours/new");
+  if (!admin) return <AccessDenied />;
+
+  const [query, mediaUrls] = await Promise.all([
+    searchParams,
+    listMediaImageUrls(),
+  ]);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <AdminPageHeader
+        breadcrumb={[
+          { label: "Quản trị", href: "/admin" },
+          { label: "Tour & chuyến", href: "/admin/tours" },
+          { label: "Tạo tour" },
+        ]}
+        title="Tạo tour mới"
+        description="Tour mới mặc định là Nháp. Sau khi lưu, thêm chuyến khởi hành rồi mới chuyển sang Đang bán."
+        actions={
+          <Link href="/admin/tours" className={ghostButtonClass}>
+            Về danh sách
+          </Link>
+        }
+      />
+
+      {query.error ? (
+        <p
+          role="alert"
+          className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-[13px] text-danger"
+        >
+          {query.error}
+        </p>
+      ) : null}
+
+      <form
+        action={createTourAction}
+        className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-4 md:p-5"
+      >
+        <fieldset className="flex flex-col gap-3">
+          <legend className="text-[15px] font-semibold text-ink">Thông tin chung</legend>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="code" className={labelClass}>
+                Mã tour *
+              </label>
+              <input
+                id="code"
+                name="code"
+                required
+                maxLength={20}
+                placeholder="XMSN-4N3D"
+                className={`${fieldClass} font-mono`}
+              />
+              <p className="text-[12px] text-sage">Chữ in hoa, số và dấu gạch nối, 3–20 ký tự.</p>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="slug" className={labelClass}>
+                Slug *
+              </label>
+              <input
+                id="slug"
+                name="slug"
+                required
+                maxLength={160}
+                placeholder="sai-gon-can-tho-u-minh-ha-dat-mui-4n3d"
+                className={`${fieldClass} font-mono`}
+              />
+              <p className="text-[12px] text-sage">Đường dẫn public: /tour/&lt;slug&gt;.</p>
+            </div>
+
+            <div className="flex flex-col gap-1.5 md:col-span-2">
+              <label htmlFor="name" className={labelClass}>
+                Tên tour *
+              </label>
+              <input id="name" name="name" required maxLength={200} className={fieldClass} />
+            </div>
+
+            <div className="flex flex-col gap-1.5 md:col-span-2">
+              <label htmlFor="tagline" className={labelClass}>
+                Tagline
+              </label>
+              <input id="tagline" name="tagline" maxLength={255} className={fieldClass} />
+            </div>
+
+            <div className="flex flex-col gap-1.5 md:col-span-2">
+              <label htmlFor="summary" className={labelClass}>
+                Tóm tắt
+              </label>
+              <textarea id="summary" name="summary" rows={3} maxLength={2000} className={textareaClass} />
+            </div>
+
+            <div className="flex flex-col gap-1.5 md:col-span-2">
+              <label htmlFor="description" className={labelClass}>
+                Mô tả dài
+              </label>
+              <textarea id="description" name="description" rows={6} className={textareaClass} />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+          <legend className="text-[15px] font-semibold text-ink">Thời lượng, giá &amp; trạng thái</legend>
+
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="durationDays" className={labelClass}>
+                Số ngày *
+              </label>
+              <input id="durationDays" name="durationDays" type="number" min={1} max={30} required defaultValue={4} className={fieldClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="durationNights" className={labelClass}>
+                Số đêm *
+              </label>
+              <input id="durationNights" name="durationNights" type="number" min={0} max={29} required defaultValue={3} className={fieldClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="basePriceAdult" className={labelClass}>
+                Giá người lớn *
+              </label>
+              <input id="basePriceAdult" name="basePriceAdult" type="number" min={0} step={1000} required className={fieldClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="basePriceChild" className={labelClass}>
+                Giá trẻ em *
+              </label>
+              <input id="basePriceChild" name="basePriceChild" type="number" min={0} step={1000} required className={fieldClass} />
+            </div>
+            <div className="flex flex-col gap-1.5 md:col-span-2">
+              <label htmlFor="childAgeNote" className={labelClass}>
+                Ghi chú độ tuổi trẻ em
+              </label>
+              <input id="childAgeNote" name="childAgeNote" maxLength={255} className={fieldClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="sortOrder" className={labelClass}>
+                Thứ tự
+              </label>
+              <input id="sortOrder" name="sortOrder" type="number" min={0} max={999} defaultValue={0} className={fieldClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="status" className={labelClass}>
+                Trạng thái
+              </label>
+              <select id="status" name="status" defaultValue="draft" className={fieldClass}>
+                <option value="draft">Nháp</option>
+                <option value="published">Đang bán</option>
+                <option value="archived">Lưu trữ</option>
+              </select>
+            </div>
+            <label className="flex items-center gap-2 self-end text-[12px] text-ink">
+              <input type="checkbox" name="isFeatured" className="size-4 rounded border-line" />
+              Tour nổi bật
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+          <legend className="text-[15px] font-semibold text-ink">Ảnh bìa</legend>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="coverImageUrl" className={labelClass}>
+              Đường dẫn ảnh
+            </label>
+            <input
+              id="coverImageUrl"
+              name="coverImageUrl"
+              list="create-tour-media-urls"
+              maxLength={500}
+              placeholder="/images/23-xuong-may-tren-kenh-phu-sa.webp"
+              className={fieldClass}
+            />
+            <datalist id="create-tour-media-urls">
+              {mediaUrls.map((url) => (
+                <option key={url} value={url} />
+              ))}
+            </datalist>
+          </div>
+        </fieldset>
+
+        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+          <legend className="text-[15px] font-semibold text-ink">
+            Nội dung nổi bật, gallery &amp; OG
+          </legend>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="highlights" className={labelClass}>
+                Điểm nổi bật (mỗi dòng một mục)
+              </label>
+              <textarea id="highlights" name="highlights" rows={5} className={textareaClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="includes" className={labelClass}>
+                Bao gồm (mỗi dòng một mục)
+              </label>
+              <textarea id="includes" name="includes" rows={5} className={textareaClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="excludes" className={labelClass}>
+                Không bao gồm (mỗi dòng một mục)
+              </label>
+              <textarea id="excludes" name="excludes" rows={5} className={textareaClass} />
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="gallery" className={labelClass}>
+                Gallery — mỗi dòng <code>url|alt</code>
+              </label>
+              <textarea id="gallery" name="gallery" rows={5} className={textareaClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="ogImageUrl" className={labelClass}>
+                Ảnh OG (mặc định dùng ảnh bìa)
+              </label>
+              <input
+                id="ogImageUrl"
+                name="ogImageUrl"
+                maxLength={500}
+                list="create-tour-media-urls"
+                className={fieldClass}
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+          <legend className="text-[15px] font-semibold text-ink">Chính sách, dặn dò &amp; SEO</legend>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="cancellationPolicy" className={labelClass}>
+                Chính sách huỷ
+              </label>
+              <textarea id="cancellationPolicy" name="cancellationPolicy" rows={4} maxLength={5000} className={textareaClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="packingNotes" className={labelClass}>
+                Dặn dò hành lý
+              </label>
+              <textarea id="packingNotes" name="packingNotes" rows={4} maxLength={5000} className={textareaClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="seoTitle" className={labelClass}>
+                Tiêu đề SEO
+              </label>
+              <input id="seoTitle" name="seoTitle" maxLength={200} className={fieldClass} />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="seoDescription" className={labelClass}>
+                Mô tả SEO
+              </label>
+              <input id="seoDescription" name="seoDescription" maxLength={320} className={fieldClass} />
+            </div>
+          </div>
+        </fieldset>
+
+        <div className="flex items-center gap-3 border-t border-line pt-4">
+          <button type="submit" className={primaryButtonClass}>
+            Tạo tour
+          </button>
+          <Link href="/admin/tours" className="text-[13px] font-medium text-sage transition-colors hover:text-ink">
+            Huỷ
+          </Link>
+        </div>
+      </form>
+    </div>
+  );
+}

@@ -11,6 +11,7 @@ import {
 } from "@/server/catalog/admin-tours";
 import { isAppError } from "@/server/errors";
 import { listMediaImageUrls } from "@/server/media/admin-media";
+import { deleteTourAction } from "../actions";
 import { setTourStatusAction, updateTourContentAction } from "./actions";
 
 export const instant = false;
@@ -20,6 +21,7 @@ export const metadata = {
 };
 
 const OK_MESSAGE: Record<string, string> = {
+  created: "Đã tạo tour. Hãy thêm chuyến khởi hành trước khi mở bán.",
   saved: "Đã lưu nội dung tour.",
   status: "Đã đổi trạng thái bán.",
 };
@@ -338,6 +340,81 @@ export default async function AdminTourEditPage({
 
         <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
           <legend className="text-[15px] font-semibold text-ink">
+            Nội dung nổi bật, gallery &amp; OG
+          </legend>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="highlights" className={labelClass}>
+                Điểm nổi bật (mỗi dòng một mục)
+              </label>
+              <textarea
+                id="highlights"
+                name="highlights"
+                rows={5}
+                className={textareaClass}
+                defaultValue={tour.highlights.join("\n")}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="includes" className={labelClass}>
+                Bao gồm (mỗi dòng một mục)
+              </label>
+              <textarea
+                id="includes"
+                name="includes"
+                rows={5}
+                className={textareaClass}
+                defaultValue={tour.includes.join("\n")}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="excludes" className={labelClass}>
+                Không bao gồm (mỗi dòng một mục)
+              </label>
+              <textarea
+                id="excludes"
+                name="excludes"
+                rows={5}
+                className={textareaClass}
+                defaultValue={tour.excludes.join("\n")}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="gallery" className={labelClass}>
+                Gallery — mỗi dòng <code>url|alt</code>
+              </label>
+              <textarea
+                id="gallery"
+                name="gallery"
+                rows={5}
+                className={textareaClass}
+                defaultValue={tour.gallery
+                  .map((item) => `${item.url}|${item.alt}`)
+                  .join("\n")}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="ogImageUrl" className={labelClass}>
+                Ảnh OG (mặc định dùng ảnh bìa)
+              </label>
+              <input
+                id="ogImageUrl"
+                name="ogImageUrl"
+                maxLength={500}
+                list="media-image-urls"
+                defaultValue={tour.ogImageUrl ?? ""}
+                className={fieldClass}
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset className="flex flex-col gap-3 border-t border-line pt-4">
+          <legend className="text-[15px] font-semibold text-ink">
             Chính sách &amp; dặn dò
           </legend>
 
@@ -416,6 +493,42 @@ export default async function AdminTourEditPage({
           </Link>
         </div>
       </form>
+
+      <details className="rounded-xl border border-danger/30 bg-danger/5 p-4">
+        <summary className="cursor-pointer text-[13px] font-semibold text-danger">
+          Xoá tour
+        </summary>
+        <p className="mt-2 text-[13px] leading-6 text-sage">
+          Chỉ xoá được tour chưa có chuyến, đơn hoặc đánh giá. Nếu tour đã từng
+          bán, hãy chuyển sang <strong>Lưu trữ</strong> để giữ lịch sử.
+        </p>
+        <p className="mt-2 text-[12px] text-sage">
+          Hiện có: {tour.departureCount} chuyến · {tour.orderCount} đơn ·{" "}
+          {tour.reviewCount} đánh giá.
+        </p>
+
+        <form action={deleteTourAction} className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
+          <input type="hidden" name="slug" value={tour.slug} />
+          <div className="flex flex-1 flex-col gap-1.5">
+            <label htmlFor="confirmSlug" className="text-[12px] font-semibold text-sage">
+              Nhập đúng slug <code className="font-mono">{tour.slug}</code> để xác nhận
+            </label>
+            <input
+              id="confirmSlug"
+              name="confirmSlug"
+              required
+              autoComplete="off"
+              className={fieldClass}
+            />
+          </div>
+          <button
+            type="submit"
+            className="h-10 rounded-[10px] bg-danger px-3 text-[12px] font-semibold text-white transition-colors hover:bg-danger/90 focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:outline-none"
+          >
+            Xoá tour
+          </button>
+        </form>
+      </details>
     </div>
   );
 }

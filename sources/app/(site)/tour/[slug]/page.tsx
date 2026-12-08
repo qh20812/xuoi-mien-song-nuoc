@@ -10,15 +10,19 @@ import { TourDestinations } from "@/components/tour-detail/tour-destinations";
 import { TourGallery } from "@/components/tour-detail/tour-gallery";
 import { TourHeading } from "@/components/tour-detail/tour-heading";
 import { TourOverview } from "@/components/tour-detail/tour-overview";
+import { ReviewList } from "@/components/reviews/review-list";
 import { Container } from "@/components/ui/container";
 import {
-  getTourDetailBySlug,
-  tourDetails,
-} from "@/lib/fixtures/tour-details";
-import { getBookableDepartures } from "@/server/catalog/get-bookable-departures";
+  getPublicTourBySlug,
+  listPublicTourSlugs,
+} from "@/server/catalog/public-tours";
 import { listCuisinesForTour } from "@/server/content/public-cuisines";
 import { listDestinationsForTour } from "@/server/content/public-destinations";
 import { getSiteSettings } from "@/server/settings/get-site-settings";
+import {
+  getTourRatingSummaryBySlug,
+  listApprovedReviewsForTourSlug,
+} from "@/server/reviews/public-reviews";
 
 type TourDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -27,27 +31,30 @@ type TourDetailPageProps = {
 // Trang chi tiết phụ thuộc trực tiếp vào slug và hiện được prerender đầy đủ.
 export const instant = false;
 
-export function generateStaticParams() {
-  return tourDetails.map((tour) => ({ slug: tour.slug }));
+export async function generateStaticParams() {
+  const slugs = await listPublicTourSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: TourDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const tour = getTourDetailBySlug(slug);
+  const tour = await getPublicTourBySlug(slug);
 
   if (!tour) {
     return { title: "Không tìm thấy tour" };
   }
 
+  const image = tour.ogImage ?? tour.coverImage;
+
   return {
-    title: tour.name,
-    description: tour.summary,
+    title: tour.seoTitle ?? tour.name,
+    description: tour.seoDescription ?? tour.summary,
     openGraph: {
-      title: tour.name,
-      description: tour.summary,
-      images: [{ url: tour.coverImage.src, alt: tour.coverImage.alt }],
+      title: tour.seoTitle ?? tour.name,
+      description: tour.seoDescription ?? tour.summary,
+      images: [{ url: image.src, alt: image.alt }],
       locale: "vi_VN",
       type: "website",
     },
@@ -56,7 +63,7 @@ export async function generateMetadata({
 
 export default async function TourDetailPage({ params }: TourDetailPageProps) {
   const { slug } = await params;
-  const tour = getTourDetailBySlug(slug);
+  const tour = await getPublicTourBySlug(slug);
 
   if (!tour) notFound();
 
@@ -65,26 +72,32 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
     ...tour.gallery.filter((image) => image.src !== tour.coverImage.src),
   ];
 
-  // Lịch khởi hành thật từ MySQL — fixture chỉ dùng cho nội dung marketing.
-  // Cấu hình đặt tour (hạn giữ chỗ, hạn huỷ, giới hạn khách) cũng lấy từ DB.
-  const [departures, settings, destinations, cuisines] = await Promise.all([
-    getBookableDepartures(tour.slug),
-    getSiteSettings(),
-    listDestinationsForTour(tour.slug),
-    listCuisinesForTour(tour.slug),
-  ]);
+  // Nội dung, lịch khởi hành và cấu hình đặt tour đều đọc từ MySQL.
+  const [settings, destinations, cuisines, reviews, reviewSummary] =
+    await Promise.all([
+      getSiteSettings(),
+      listDestinationsForTour(tour.slug),
+      listCuisinesForTour(tour.slug),
+      listApprovedReviewsForTourSlug(tour.slug),
+      getTourRatingSummaryBySlug(tour.slug),
+    ]);
 
   return (
     <Container className="pb-16 md:pb-24">
       <TourHeading tour={tour} />
       <TourGallery images={galleryImages} />
 
-      <TourBooking tour={tour} departures={departures} settings={settings}>
+      <TourBooking tour={tour} departures={tour.departures} settings={settings}>
         <div className="flex flex-col gap-12 md:gap-16">
           <TourOverview tour={tour} />
           <ItineraryTimeline tour={tour} />
           <TourDestinations destinations={destinations} />
           <TourCuisines cuisines={cuisines} />
+          <ReviewList
+            reviews={reviews}
+            summary={reviewSummary}
+            title={`Khách nói về ${tour.name}`}
+          />
           <IncludedExcluded tour={tour} />
           <PackingNotes tour={tour} />
           <BookingPolicy settings={settings} />

@@ -6,9 +6,9 @@ import { RelatedToursCta } from "@/components/posts/related-tours-cta";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { siteSettings } from "@/lib/fixtures/site";
-import { tourDetails } from "@/lib/fixtures/tour-details";
 import { POST_TOPICS } from "@/lib/posts/listing";
 import { cn } from "@/lib/utils";
+import { listPublicTourSummaries } from "@/server/catalog/public-tours";
 import { listPublicPosts } from "@/server/content/public-posts";
 
 export const metadata: Metadata = {
@@ -18,7 +18,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ExperienceListingPage() {
-  const posts = await listPublicPosts();
+  const [posts, tours] = await Promise.all([
+    listPublicPosts(),
+    listPublicTourSummaries(),
+  ]);
 
   return (
     <>
@@ -83,13 +86,13 @@ export default async function ExperienceListingPage() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-6 text-sage md:text-right">
-              Ba hành trình hiện có đi qua các điểm đến được nhắc trong cẩm nang.
-              Lịch khởi hành và giá lấy theo từng chuyến đang mở.
+              {tours.length} hành trình hiện có đi qua các điểm đến được nhắc
+              trong cẩm nang. Lịch khởi hành và giá lấy theo từng chuyến đang mở.
             </p>
           </div>
 
           <div className="mt-8">
-            <RelatedToursCta tours={tourDetails} />
+            <RelatedToursCta tours={tours} />
           </div>
 
           <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-[18px] border border-line bg-surface-warm/50 p-5 md:flex-row md:items-center md:p-6">
@@ -111,7 +114,7 @@ export default async function ExperienceListingPage() {
                 "w-full sm:w-auto",
               )}
             >
-              Xem 3 hành trình
+              Xem {tours.length} hành trình
             </Link>
           </div>
         </Container>

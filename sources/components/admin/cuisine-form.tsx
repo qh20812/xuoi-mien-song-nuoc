@@ -144,6 +144,16 @@ export function CuisineForm({
         </div>
       </div>
 
+      <label className="flex items-center gap-2 text-[12px] text-ink">
+        <input
+          type="checkbox"
+          name="isActive"
+          defaultChecked={cuisine?.isActive ?? true}
+          className="size-4 rounded border-line"
+        />
+        Đang hiển thị trên website
+      </label>
+
       <fieldset className="rounded-xl border border-line bg-surface-warm/40 p-4">
         <legend className="px-1 text-[12px] font-semibold text-sage">
           Tour có món này

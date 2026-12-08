@@ -97,6 +97,9 @@ export default async function AdminCuisinesPage({
                   Vùng
                 </th>
                 <th scope="col" className="px-4 py-3 text-[12px] font-semibold text-sage">
+                  Trạng thái
+                </th>
+                <th scope="col" className="px-4 py-3 text-[12px] font-semibold text-sage">
                   Tour
                 </th>
                 <th scope="col" className="px-4 py-3 text-right text-[12px] font-semibold text-sage">
@@ -113,6 +116,17 @@ export default async function AdminCuisinesPage({
                     <span className="font-mono text-[12px] text-sage">{cuisine.slug}</span>
                   </td>
                   <td className="px-4 py-3 text-ink">{cuisine.province ?? "—"}</td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={
+                        cuisine.isActive
+                          ? "inline-flex rounded-full bg-success/10 px-2.5 py-1 text-[12px] font-medium text-success"
+                          : "inline-flex rounded-full bg-surface-warm px-2.5 py-1 text-[12px] font-medium text-sage"
+                      }
+                    >
+                      {cuisine.isActive ? "Đang hiện" : "Đang ẩn"}
+                    </span>
+                  </td>
                   <td className="px-4 py-3 text-ink">{cuisine.tourIds.length}</td>
                   <td className="px-4 py-3 text-right text-ink tabular-nums">
                     {cuisine.sortOrder}

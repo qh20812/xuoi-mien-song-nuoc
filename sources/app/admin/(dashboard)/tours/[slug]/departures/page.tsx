@@ -343,7 +343,15 @@ export default async function AdminTourDeparturesPage({
                               <input type="hidden" name="tourSlug" value={tour.slug} />
                               <input type="hidden" name="departureId" value={departure.id} />
                               <input type="hidden" name="status" value="cancelled" />
-                              <button type="submit" className={secondaryButtonClass}>
+                              <button
+                                type="submit"
+                                className={secondaryButtonClass}
+                                title={
+                                  departure.orderCount > 0
+                                    ? `Huỷ chuyến sẽ huỷ ${departure.orderCount} đơn đang có và nhả chỗ`
+                                    : undefined
+                                }
+                              >
                                 Huỷ chuyến
                               </button>
                             </form>

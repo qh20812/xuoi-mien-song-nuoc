@@ -1,8 +1,10 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireCapabilityAction } from "@/lib/auth/session";
+import { CONTENT_CACHE_TAGS } from "@/lib/content/cache-tags";
 import {
   isAdminTourStatus,
   setTourStatus,
@@ -31,6 +33,7 @@ const tourSchema = z.object({
   cancellationPolicy: z.string().trim().max(5000).optional(),
   packingNotes: z.string().trim().max(5000).optional(),
   coverImageUrl: z.string().trim().max(500).optional(),
+  ogImageUrl: z.string().trim().max(500).optional(),
   seoTitle: z.string().trim().max(200).optional(),
   seoDescription: z.string().trim().max(320).optional(),
   sortOrder: z.coerce.number().int().min(0).max(999),
@@ -39,6 +42,21 @@ const tourSchema = z.object({
 function nullable(value: string | undefined): string | null {
   const trimmed = value?.trim();
   return trimmed ? trimmed : null;
+}
+
+function lines(value: FormDataEntryValue | null): string[] {
+  if (typeof value !== "string") return [];
+  return value
+    .split(/\r?\n/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function gallery(value: FormDataEntryValue | null): { url: string; alt: string }[] {
+  return lines(value).map((line) => {
+    const [url, ...rest] = line.split("|");
+    return { url: url.trim(), alt: rest.join("|").trim() };
+  });
 }
 
 function message(error: unknown): string {
@@ -74,6 +92,11 @@ export async function updateTourContentAction(formData: FormData) {
       cancellationPolicy: nullable(parsed.cancellationPolicy),
       packingNotes: nullable(parsed.packingNotes),
       coverImageUrl: nullable(parsed.coverImageUrl),
+      highlights: lines(formData.get("highlights")),
+      includes: lines(formData.get("includes")),
+      excludes: lines(formData.get("excludes")),
+      gallery: gallery(formData.get("gallery")),
+      ogImageUrl: nullable(parsed.ogImageUrl),
       seoTitle: nullable(parsed.seoTitle),
       seoDescription: nullable(parsed.seoDescription),
       isFeatured: formData.get("isFeatured") === "on",
@@ -81,6 +104,7 @@ export async function updateTourContentAction(formData: FormData) {
     };
 
     await updateAdminTour(slug, input, admin.id);
+    updateTag(CONTENT_CACHE_TAGS.tours);
     target = path(slug, { ok: "saved" });
   } catch (error) {
     target = path(slug, { error: message(error) });
@@ -99,6 +123,7 @@ export async function setTourStatusAction(formData: FormData) {
   let target: string;
   try {
     await setTourStatus(slug, status, admin.id);
+    updateTag(CONTENT_CACHE_TAGS.tours);
     target = path(slug, { ok: "status" });
   } catch (error) {
     target = path(slug, { error: message(error) });

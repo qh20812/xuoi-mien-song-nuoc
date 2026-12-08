@@ -10,15 +10,21 @@
 import bcrypt from "bcryptjs";
 import { Prisma, type AdminRole } from "@prisma/client";
 import prisma from "@/lib/prisma";
+import {
+  ADMIN_ROLE_VALUES,
+  isAdminRoleValue,
+  type AdminRoleValue,
+} from "@/server/auth/permissions";
 import { AppError } from "@/server/errors";
 
-export const ADMIN_ROLES = ["owner", "admin", "editor"] as const;
+/**
+ * Danh sách vai trò dùng cho UI. Nguồn duy nhất là `server/auth/permissions.ts`
+ * để ma trận quyền và form quản lý tài khoản không bị lệch.
+ */
+export const ADMIN_ROLES = ADMIN_ROLE_VALUES;
 
-export type AdminRoleValue = (typeof ADMIN_ROLES)[number];
-
-export function isAdminRole(value: unknown): value is AdminRoleValue {
-  return typeof value === "string" && (ADMIN_ROLES as readonly string[]).includes(value);
-}
+export { isAdminRoleValue as isAdminRole };
+export type { AdminRoleValue };
 
 export const ROLE_LABEL: Record<AdminRoleValue, string> = {
   owner: "Chủ sở hữu",
@@ -28,6 +34,30 @@ export const ROLE_LABEL: Record<AdminRoleValue, string> = {
 
 export const MIN_PASSWORD_LENGTH = 8;
 const BCRYPT_ROUNDS = 10;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function assertAdminName(name: string): string {
+  const value = name.trim();
+  if (value.length < 2 || value.length > 120) {
+    throw new AppError("INVALID_ADMIN", "Tên phải 2–120 ký tự", 400);
+  }
+  return value;
+}
+
+function assertAdminEmail(email: string): string {
+  const value = email.trim().toLowerCase();
+  if (value.length < 5 || value.length > 160 || !EMAIL_PATTERN.test(value)) {
+    throw new AppError("INVALID_ADMIN", "Email không hợp lệ", 400);
+  }
+  return value;
+}
+
+function assertAdminRoleValue(role: unknown): AdminRoleValue {
+  if (!isAdminRoleValue(role)) {
+    throw new AppError("INVALID_ADMIN", "Vai trò không hợp lệ", 400);
+  }
+  return role;
+}
 
 export type AdminUserRow = {
   id: number;
@@ -57,10 +87,6 @@ export type ChangeOwnPasswordInput = {
   currentPassword: string;
   newPassword: string;
 };
-
-function normalizeEmail(email: string): string {
-  return email.trim().toLowerCase();
-}
 
 function assertPassword(password: string): string {
   if (password.length < MIN_PASSWORD_LENGTH) {
@@ -148,7 +174,9 @@ export async function createAdminUser(
   input: CreateAdminUserInput,
   actorId: number,
 ): Promise<AdminUserRow> {
-  const email = normalizeEmail(input.email);
+  const email = assertAdminEmail(input.email);
+  const name = assertAdminName(input.name);
+  const role = assertAdminRoleValue(input.role);
   const passwordHash = await bcrypt.hash(assertPassword(input.password), BCRYPT_ROUNDS);
 
   const existing = await prisma.adminUser.findUnique({
@@ -164,9 +192,9 @@ export async function createAdminUser(
       const row = await tx.adminUser.create({
         data: {
           email,
-          name: input.name.trim(),
+          name,
           passwordHash,
-          role: input.role,
+          role,
         },
         select: {
           id: true,
@@ -214,6 +242,9 @@ export async function updateAdminUser(
     );
   }
 
+  const name = assertAdminName(input.name);
+  const role = assertAdminRoleValue(input.role);
+
   const updated = await prisma.$transaction(async (tx) => {
     const target = await tx.adminUser.findUnique({
       where: { id: targetId },
@@ -231,8 +262,8 @@ export async function updateAdminUser(
     const row = await tx.adminUser.update({
       where: { id: targetId },
       data: {
-        name: input.name.trim(),
-        role: input.role,
+        name,
+        role,
         isActive: input.isActive,
         // Khoá tài khoản ⇒ vô hiệu hoá mọi phiên đang mở của người đó.
         ...(input.isActive ? {} : { tokenVersion: { increment: 1 } }),

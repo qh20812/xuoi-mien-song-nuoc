@@ -69,4 +69,7 @@ export type TourDetailData = {
   gallery: ImageAsset[];
   itineraryDays: TourItineraryDay[];
   departures: TourDepartureOption[];
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  ogImage?: ImageAsset | null;
 };

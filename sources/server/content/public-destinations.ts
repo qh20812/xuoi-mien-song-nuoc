@@ -34,7 +34,7 @@ export async function listDestinationsForTour(
 ): Promise<DestinationData[]> {
   "use cache";
   cacheLife("max");
-  cacheTag(CONTENT_CACHE_TAGS.destinations);
+  cacheTag(CONTENT_CACHE_TAGS.destinations, CONTENT_CACHE_TAGS.tours);
 
   return queryDestinationsForTour(tourSlug);
 }

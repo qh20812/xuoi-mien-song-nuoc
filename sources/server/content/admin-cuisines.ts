@@ -18,6 +18,7 @@ export type AdminCuisineRow = {
   province: string | null;
   imageUrl: string | null;
   sortOrder: number;
+  isActive: boolean;
   tourIds: number[];
 };
 
@@ -29,6 +30,7 @@ export type CuisineInput = {
   province: string | null;
   imageUrl: string | null;
   sortOrder: number;
+  isActive: boolean;
   tourIds: number[];
 };
 
@@ -50,6 +52,7 @@ const ADMIN_CUISINE_SELECT = {
   province: true,
   imageUrl: true,
   sortOrder: true,
+  isActive: true,
   tours: { select: { tourId: true } },
 } satisfies Prisma.CuisineSelect;
 
@@ -67,6 +70,7 @@ function toRow(row: CuisineRecord): AdminCuisineRow {
     province: row.province,
     imageUrl: row.imageUrl,
     sortOrder: row.sortOrder,
+    isActive: row.isActive,
     tourIds: row.tours.map((tour) => tour.tourId),
   };
 }
@@ -109,6 +113,10 @@ function normalize(input: CuisineInput) {
     throw new AppError("INVALID_CUISINE", "Thứ tự phải trong khoảng 0–999", 400);
   }
 
+  if (typeof input.isActive !== "boolean") {
+    throw new AppError("INVALID_CUISINE", "Trạng thái hiển thị không hợp lệ", 400);
+  }
+
   const tourIds = Array.from(new Set(input.tourIds));
   if (tourIds.some((id) => !Number.isInteger(id) || id <= 0)) {
     throw new AppError("INVALID_CUISINE", "Tour liên kết không hợp lệ", 400);
@@ -122,6 +130,7 @@ function normalize(input: CuisineInput) {
     province: text(input.province, 120),
     imageUrl,
     sortOrder: input.sortOrder,
+    isActive: input.isActive,
     tourIds,
   };
 }
@@ -213,6 +222,7 @@ export async function createCuisine(
           province: data.province,
           imageUrl: data.imageUrl,
           sortOrder: data.sortOrder,
+          isActive: data.isActive,
           tours: {
             create: data.tourIds.map((tourId) => ({ tourId })),
           },
@@ -284,6 +294,7 @@ export async function updateCuisine(
           province: data.province,
           imageUrl: data.imageUrl,
           sortOrder: data.sortOrder,
+          isActive: data.isActive,
           tours: {
             deleteMany: {},
             create: data.tourIds.map((tourId) => ({ tourId })),

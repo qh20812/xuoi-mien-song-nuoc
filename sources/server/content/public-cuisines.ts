@@ -32,7 +32,7 @@ export async function listCuisinesForTour(
 ): Promise<CuisineData[]> {
   "use cache";
   cacheLife("max");
-  cacheTag(CONTENT_CACHE_TAGS.cuisines);
+  cacheTag(CONTENT_CACHE_TAGS.cuisines, CONTENT_CACHE_TAGS.tours);
 
   return queryCuisinesForTour(tourSlug);
 }

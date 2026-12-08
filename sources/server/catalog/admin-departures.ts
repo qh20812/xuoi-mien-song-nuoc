@@ -14,6 +14,7 @@
 import { Prisma, type DepartureStatus } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { dateOnly, parseDateOnly, todayVN } from "@/lib/time";
+import { cancelOrdersForDeparture } from "@/server/booking/cancel-departure-orders";
 import { AppError } from "@/server/errors";
 
 export const ADMIN_DEPARTURE_STATUSES = [
@@ -96,6 +97,16 @@ export type DepartureInput = {
 };
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+function assertNotPast(departureDate: string): void {
+  if (departureDate < todayVN()) {
+    throw new AppError(
+      "DEPARTURE_IN_PAST",
+      "Ngày khởi hành không được ở quá khứ",
+      400,
+    );
+  }
+}
 
 function assertDate(value: string, label: string): string {
   if (!DATE_PATTERN.test(value)) {
@@ -289,6 +300,7 @@ export async function createDeparture(
   adminId: number,
 ): Promise<AdminDepartureRow> {
   const data = normalizeInput(input);
+  assertNotPast(data.departureDate);
 
   const tour = await prisma.tour.findUnique({
     where: { slug: tourSlug },
@@ -372,10 +384,21 @@ export async function updateDeparture(
 
   const existing = await prisma.tourDeparture.findUnique({
     where: { id: departureId },
-    select: { id: true, tourId: true, seatsTaken: true, capacityTotal: true },
+    select: {
+      id: true,
+      tourId: true,
+      departureDate: true,
+      seatsTaken: true,
+      capacityTotal: true,
+    },
   });
   if (!existing) {
     throw new AppError("DEPARTURE_NOT_FOUND", "Không tìm thấy chuyến", 404);
+  }
+
+  // Cho phép sửa các field khác của chuyến cũ, nhưng không cho dời ngày về quá khứ.
+  if (data.departureDate !== dateOnly(existing.departureDate)) {
+    assertNotPast(data.departureDate);
   }
 
   const clash = await prisma.tourDeparture.findUnique({
@@ -466,6 +489,14 @@ export async function setDepartureStatus(
   }
 
   if (existing.status === status) {
+    // Chuyến đã cancelled từ trước vẫn có thể còn đơn active do dữ liệu cũ;
+    // chạy lại cascade để tự chữa thay vì bỏ qua.
+    if (status === "cancelled") {
+      await prisma.$transaction((tx) =>
+        cancelOrdersForDeparture(tx, departureId, adminId, "Chuyến khởi hành bị huỷ"),
+      );
+    }
+
     const current = await prisma.tourDeparture.findUniqueOrThrow({
       where: { id: departureId },
       include: { _count: { select: { orders: true } } },
@@ -480,6 +511,16 @@ export async function setDepartureStatus(
       include: { _count: { select: { orders: true } } },
     });
 
+    const cancelResult =
+      status === "cancelled"
+        ? await cancelOrdersForDeparture(
+            tx,
+            departureId,
+            adminId,
+            "Chuyến khởi hành bị huỷ",
+          )
+        : null;
+
     await tx.adminAuditLog.create({
       data: {
         adminId,
@@ -490,6 +531,12 @@ export async function setDepartureStatus(
           from: existing.status,
           to: status,
           note: note?.trim() ? note.trim().slice(0, 500) : null,
+          ...(cancelResult
+            ? {
+                cancelledOrders: cancelResult.cancelledOrders,
+                releasedSeats: cancelResult.releasedSeats,
+              }
+            : {}),
         },
       },
     });

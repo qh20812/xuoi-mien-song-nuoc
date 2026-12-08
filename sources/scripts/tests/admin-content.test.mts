@@ -109,28 +109,7 @@ after(async () => {
   await updateBookingSettings(originalSettings, adminId);
 
   // Trả tour về đúng trạng thái ban đầu vì các suite khác dùng chung DB.
-  await updateAdminTour(
-    TOUR_SLUG,
-    {
-      name: tourSnapshot.name,
-      tagline: tourSnapshot.tagline,
-      summary: tourSnapshot.summary,
-      description: tourSnapshot.description,
-      durationDays: tourSnapshot.durationDays,
-      durationNights: tourSnapshot.durationNights,
-      basePriceAdult: tourSnapshot.basePriceAdult,
-      basePriceChild: tourSnapshot.basePriceChild,
-      childAgeNote: tourSnapshot.childAgeNote,
-      cancellationPolicy: tourSnapshot.cancellationPolicy,
-      packingNotes: tourSnapshot.packingNotes,
-      coverImageUrl: tourSnapshot.coverImageUrl,
-      seoTitle: tourSnapshot.seoTitle,
-      seoDescription: tourSnapshot.seoDescription,
-      isFeatured: tourSnapshot.isFeatured,
-      sortOrder: tourSnapshot.sortOrder,
-    },
-    adminId,
-  );
+  await updateAdminTour(TOUR_SLUG, tourInputFrom(tourSnapshot), adminId);
   await setTourStatus(TOUR_SLUG, tourSnapshot.status, adminId);
 });
 
@@ -604,6 +583,11 @@ function tourInputFrom(tour: Awaited<ReturnType<typeof getAdminTour>>) {
     cancellationPolicy: tour.cancellationPolicy,
     packingNotes: tour.packingNotes,
     coverImageUrl: tour.coverImageUrl,
+    highlights: tour.highlights,
+    includes: tour.includes,
+    excludes: tour.excludes,
+    gallery: tour.gallery,
+    ogImageUrl: tour.ogImageUrl,
     seoTitle: tour.seoTitle,
     seoDescription: tour.seoDescription,
     isFeatured: tour.isFeatured,

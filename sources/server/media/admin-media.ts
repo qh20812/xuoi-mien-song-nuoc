@@ -52,13 +52,21 @@ export type MediaInput = {
   isActive: boolean;
 };
 
+function clampSortOrder(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.max(0, Math.min(9999, Math.trunc(value)));
+}
+
 function normalizeTags(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
-  return value
-    .filter((tag): tag is string => typeof tag === "string")
-    .map((tag) => tag.trim())
-    .filter(Boolean)
-    .slice(0, 20);
+  return [
+    ...new Set(
+      value
+        .filter((tag): tag is string => typeof tag === "string")
+        .map((tag) => tag.trim())
+        .filter(Boolean),
+    ),
+  ].slice(0, 20);
 }
 
 function toRow(row: {
@@ -126,6 +134,9 @@ export async function createMedia(
   input: MediaInput,
   adminId: number,
 ): Promise<AdminMediaRow> {
+  if (!isMediaType(input.type)) {
+    throw new AppError("MEDIA_INVALID_TYPE", "Loại media không hợp lệ", 400);
+  }
   const url = validateUrl(input.type, input.url);
 
   const created = await prisma.$transaction(async (tx) => {
@@ -135,8 +146,8 @@ export async function createMedia(
         url,
         title: input.title?.trim() ? input.title.trim().slice(0, 255) : null,
         alt: input.alt?.trim() ? input.alt.trim().slice(0, 255) : null,
-        tags: input.tags,
-        sortOrder: input.sortOrder,
+        tags: normalizeTags(input.tags),
+        sortOrder: clampSortOrder(input.sortOrder),
         isActive: input.isActive,
       },
     });
@@ -162,6 +173,9 @@ export async function updateMedia(
   input: MediaInput,
   adminId: number,
 ): Promise<AdminMediaRow> {
+  if (!isMediaType(input.type)) {
+    throw new AppError("MEDIA_INVALID_TYPE", "Loại media không hợp lệ", 400);
+  }
   const url = validateUrl(input.type, input.url);
 
   const existing = await prisma.media.findUnique({
@@ -188,8 +202,8 @@ export async function updateMedia(
         url,
         title: input.title?.trim() ? input.title.trim().slice(0, 255) : null,
         alt: input.alt?.trim() ? input.alt.trim().slice(0, 255) : null,
-        tags: input.tags,
-        sortOrder: input.sortOrder,
+        tags: normalizeTags(input.tags),
+        sortOrder: clampSortOrder(input.sortOrder),
         isActive: input.isActive,
       },
     });

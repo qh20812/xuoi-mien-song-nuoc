@@ -36,6 +36,10 @@ const cuisineSchema = z.object({
   province: nullableText(120),
   imageUrl: nullableText(500),
   sortOrder: z.coerce.number().int().min(0).max(999),
+  isActive: z.preprocess(
+    (value) => value === "on" || value === "true" || value === true,
+    z.boolean(),
+  ),
 });
 
 const idSchema = z.coerce.number().int().positive();
@@ -59,6 +63,7 @@ function toInput(
     province: data.province,
     imageUrl: data.imageUrl,
     sortOrder: data.sortOrder,
+    isActive: data.isActive,
     tourIds: selectedTourIds,
   };
 }

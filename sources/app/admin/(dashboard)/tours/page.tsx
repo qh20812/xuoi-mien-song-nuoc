@@ -17,11 +17,15 @@ const TOUR_STATUS_LABEL: Record<string, string> = {
   archived: "Lưu trữ",
 };
 
-export default async function AdminToursPage() {
+export default async function AdminToursPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ ok?: string }>;
+}) {
   const admin = await requireCapabilityPage("catalog:write", "/admin/tours");
   if (!admin) return <AccessDenied />;
 
-  const tours = await listAdminTours();
+  const [tours, query] = await Promise.all([listAdminTours(), searchParams]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -29,8 +33,27 @@ export default async function AdminToursPage() {
         breadcrumb={[{ label: "Quản trị", href: "/admin" }, { label: "Tour & chuyến" }]}
         title="Tour & chuyến khởi hành"
         description="Mở bán chuyến mới, chỉnh số chỗ và giá, đóng hoặc huỷ chuyến. Thay đổi áp dụng ngay cho trang đặt tour."
-        actions={<span className="text-[13px] text-sage">{tours.length} tour</span>}
+        actions={
+          <div className="flex items-center gap-3">
+            <span className="text-[13px] text-sage">{tours.length} tour</span>
+            <Link
+              href="/admin/tours/new"
+              className="inline-flex h-10 items-center rounded-[10px] bg-clay px-4 text-[13px] font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
+            >
+              Tạo tour
+            </Link>
+          </div>
+        }
       />
+
+      {query.ok === "deleted" ? (
+        <p
+          role="status"
+          className="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-[13px] text-success"
+        >
+          Đã xoá tour.
+        </p>
+      ) : null}
 
       {tours.length === 0 ? (
         <div className="rounded-xl border border-line bg-surface py-12 text-center">

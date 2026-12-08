@@ -1,7 +1,7 @@
 import { statusLabel } from "@/lib/booking/status-labels";
 import { cn } from "@/lib/utils";
 
-/** Màu chip theo token dự án — xem DESIGN-ADMIN.md §6. */
+/** Màu chip theo token dự án — xem DESIGN.md §8.11. */
 const STATUS_STYLES: Record<string, string> = {
   new: "bg-warning/15 text-warning",
   pending: "bg-surface-warm text-ink",
@@ -32,7 +32,7 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
   );
 }
 
-/** Đơn đã quá hạn giữ chỗ: nhãn chữ, không phải chip (DESIGN-ADMIN.md §6). */
+/** Đơn đã quá hạn giữ chỗ: nhãn chữ, không phải chip (DESIGN.md §8.11). */
 export function HoldExpiredLabel({ className }: { className?: string }) {
   return (
     <span className={cn("text-[12px] font-semibold text-danger", className)}>Quá hạn giữ chỗ</span>

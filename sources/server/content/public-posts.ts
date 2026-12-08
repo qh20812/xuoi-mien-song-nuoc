@@ -45,7 +45,7 @@ export async function listToursForPost(
 ): Promise<PostRelatedTour[]> {
   "use cache";
   cacheLife("max");
-  cacheTag(CONTENT_CACHE_TAGS.posts);
+  cacheTag(CONTENT_CACHE_TAGS.posts, CONTENT_CACHE_TAGS.tours);
 
   return queryToursForPost(tourCodes);
 }

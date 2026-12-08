@@ -18,8 +18,8 @@ import {
 } from "@/lib/cuisines/detail";
 import { getRelatedCuisines } from "@/lib/cuisines/listing";
 import { siteSettings } from "@/lib/fixtures/site";
-import { tourDetails } from "@/lib/fixtures/tour-details";
 import { cn } from "@/lib/utils";
+import { listPublicTourDetails } from "@/server/catalog/public-tours";
 import {
   getPublicCuisineBySlug,
   listPublicCuisines,
@@ -57,9 +57,10 @@ export default async function CuisineDetailPage({
   params,
 }: CuisineDetailPageProps) {
   const { slug } = await params;
-  const [cuisine, all] = await Promise.all([
+  const [cuisine, all, tourDetails] = await Promise.all([
     getPublicCuisineBySlug(slug),
     listPublicCuisines(),
+    listPublicTourDetails(),
   ]);
 
   if (!cuisine) notFound();

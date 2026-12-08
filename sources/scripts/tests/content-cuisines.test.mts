@@ -145,6 +145,7 @@ function cuisineInput(overrides: Partial<CuisineInput> = {}): CuisineInput {
     province: "Cà Mau",
     imageUrl: IMAGE,
     sortOrder: 903,
+    isActive: true,
     tourIds: [tourId],
     ...overrides,
   };
@@ -295,6 +296,36 @@ test("admin: sửa món, bỏ liên kết tour và ghi audit", async () => {
 
   const list = await listAdminCuisines();
   assert.ok(list.some((row) => row.id === created.id));
+});
+
+test("admin: tắt isActive thì biến khỏi public, bật lại thì thấy lại", async () => {
+  const input = cuisineInput({ slug: `${prefix}-toggle` });
+  const created = await createCuisine(input, adminId);
+  assert.equal(created.isActive, true);
+
+  const hidden = await updateCuisine(
+    created.id,
+    { ...input, isActive: false },
+    adminId,
+  );
+  assert.equal(hidden.isActive, false);
+  assert.equal(await queryPublicCuisineBySlug(input.slug), null);
+  assert.equal(
+    (await queryPublicCuisines()).some((row) => row.slug === input.slug),
+    false,
+  );
+  assert.equal(
+    (await queryCuisinesForTour(tourSlug)).some((row) => row.slug === input.slug),
+    false,
+  );
+
+  const shown = await updateCuisine(
+    created.id,
+    { ...input, isActive: true },
+    adminId,
+  );
+  assert.equal(shown.isActive, true);
+  assert.equal((await queryPublicCuisineBySlug(input.slug))?.name, input.name);
 });
 
 test("admin: xoá món, 404 và audit", async () => {

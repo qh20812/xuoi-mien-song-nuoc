@@ -5,8 +5,8 @@ import { CuisineCatalog } from "@/components/cuisines/cuisine-catalog";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { siteSettings } from "@/lib/fixtures/site";
-import { tourDetails } from "@/lib/fixtures/tour-details";
 import { cn } from "@/lib/utils";
+import { listPublicTourDetails } from "@/server/catalog/public-tours";
 import { listPublicCuisines } from "@/server/content/public-cuisines";
 
 export const metadata: Metadata = {
@@ -37,7 +37,10 @@ const SEASONS = [
 ];
 
 export default async function CuisineListingPage() {
-  const cuisines = await listPublicCuisines();
+  const [cuisines, tours] = await Promise.all([
+    listPublicCuisines(),
+    listPublicTourDetails(),
+  ]);
   const connectedCount = cuisines.filter(
     (cuisine) => cuisine.tourRefs.length > 0,
   ).length;
@@ -136,7 +139,7 @@ export default async function CuisineListingPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-sage md:text-base">
               {cuisines.length > 0
-                ? `${connectedCount}/${cuisines.length} món hiện có trong ${tourDetails.length} hành trình.`
+                ? `${connectedCount}/${cuisines.length} món hiện có trong ${tours.length} hành trình.`
                 : "Các hành trình hiện có vẫn sẵn sàng phục vụ; thực đơn sẽ được cập nhật khi dữ liệu món ăn đầy đủ."}{" "}
               {unlinked.length > 0
                 ? `${unlinked.map((item) => item.name).join(", ")} chưa nằm trong lịch trình hiện tại.`
@@ -151,7 +154,7 @@ export default async function CuisineListingPage() {
                   "w-full sm:w-auto",
                 )}
               >
-                Xem {tourDetails.length} hành trình
+                Xem {tours.length} hành trình
               </Link>
               <Link
                 href="/tra-cuu-don"
@@ -165,7 +168,7 @@ export default async function CuisineListingPage() {
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {tourDetails.map((tour) => (
+              {tours.map((tour) => (
                 <Link
                   key={tour.code}
                   href={`/tour/${tour.slug}`}

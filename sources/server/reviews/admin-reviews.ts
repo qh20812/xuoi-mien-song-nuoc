@@ -5,7 +5,7 @@
  * nơi duy nhất admin tương tác. Chưa có form khách gửi đánh giá, nên bảng sẽ
  * rỗng cho tới khi có nguồn nhập (nhập tay, API riêng hoặc job đồng bộ).
  */
-import type { ReviewStatus } from "@prisma/client";
+import type { Prisma, ReviewStatus } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { AppError } from "@/server/errors";
 
@@ -64,6 +64,31 @@ type ReviewRecord = {
   approvedAt: Date | null;
   tour: { name: string; slug: string } | null;
 };
+
+/**
+ * Giữ `tours.rating_avg` / `rating_count` khớp với các đánh giá đã duyệt.
+ * Gọi trong cùng transaction với thao tác đổi trạng thái/xoá đánh giá.
+ */
+async function recomputeTourRating(
+  tx: Prisma.TransactionClient,
+  tourId: number | null,
+): Promise<void> {
+  if (tourId === null) return;
+
+  const result = await tx.review.aggregate({
+    where: { tourId, status: "approved" },
+    _avg: { rating: true },
+    _count: { _all: true },
+  });
+
+  await tx.tour.update({
+    where: { id: tourId },
+    data: {
+      ratingAvg: result._avg.rating ?? 0,
+      ratingCount: result._count._all,
+    },
+  });
+}
 
 function toRow(review: ReviewRecord): AdminReviewRow {
   return {
@@ -132,7 +157,7 @@ export async function setReviewStatus(
 ): Promise<AdminReviewRow> {
   const existing = await prisma.review.findUnique({
     where: { id },
-    select: { id: true, status: true },
+    select: { id: true, status: true, tourId: true },
   });
   if (!existing) {
     throw new AppError("REVIEW_NOT_FOUND", "Không tìm thấy đánh giá", 404);
@@ -158,6 +183,8 @@ export async function setReviewStatus(
       },
     });
 
+    await recomputeTourRating(tx, existing.tourId);
+
     return row;
   });
 
@@ -169,6 +196,14 @@ export async function setReviewFeatured(
   isFeatured: boolean,
   adminId: number,
 ): Promise<AdminReviewRow> {
+  const existing = await prisma.review.findUnique({
+    where: { id },
+    select: { id: true },
+  });
+  if (!existing) {
+    throw new AppError("REVIEW_NOT_FOUND", "Không tìm thấy đánh giá", 404);
+  }
+
   const updated = await prisma.$transaction(async (tx) => {
     const row = await tx.review.update({
       where: { id },
@@ -199,6 +234,14 @@ export async function setReviewReply(
 ): Promise<AdminReviewRow> {
   const reply = adminReply?.trim() ? adminReply.trim().slice(0, 2000) : null;
 
+  const existing = await prisma.review.findUnique({
+    where: { id },
+    select: { id: true },
+  });
+  if (!existing) {
+    throw new AppError("REVIEW_NOT_FOUND", "Không tìm thấy đánh giá", 404);
+  }
+
   const updated = await prisma.$transaction(async (tx) => {
     const row = await tx.review.update({
       where: { id },
@@ -225,7 +268,7 @@ export async function setReviewReply(
 export async function deleteReview(id: number, adminId: number): Promise<void> {
   const existing = await prisma.review.findUnique({
     where: { id },
-    select: { id: true, authorName: true },
+    select: { id: true, authorName: true, tourId: true },
   });
   if (!existing) {
     throw new AppError("REVIEW_NOT_FOUND", "Không tìm thấy đánh giá", 404);
@@ -242,5 +285,7 @@ export async function deleteReview(id: number, adminId: number): Promise<void> {
         meta: { authorName: existing.authorName },
       },
     });
+
+    await recomputeTourRating(tx, existing.tourId);
   });
 }
