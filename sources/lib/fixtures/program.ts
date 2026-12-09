@@ -11,6 +11,12 @@ export type SeasonProgram = {
 };
 
 /**
+ * Bật/tắt khối tóm tắt "Chương trình Mùa 5" trên trang chủ.
+ * Đổi thành `true` để hiện lại — component vẫn giữ nguyên trong code.
+ */
+export const showProgramIntroOnHome: boolean = false;
+
+/**
  * Nội dung chương trình theo mùa. Đây là copy thương hiệu (không nằm trong DB),
  * sửa trực tiếp khi sang mùa mới.
  */

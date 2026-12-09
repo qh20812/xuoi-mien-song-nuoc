@@ -11,6 +11,7 @@ import { PromiseStrip } from "@/components/home/promise-strip";
 import { HomeReviewsSection } from "@/components/home/reviews-section";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { closingImage, heroMedia } from "@/lib/fixtures/home-media";
+import { showProgramIntroOnHome } from "@/lib/fixtures/program";
 import { siteSettings } from "@/lib/fixtures/site";
 import { listPublicTours } from "@/server/catalog/public-tours";
 import { listHomeCuisines } from "@/server/content/public-cuisines";
@@ -58,7 +59,7 @@ export default async function HomePage() {
   return (
     <>
       <HeroSection media={heroMedia} />
-      <ProgramIntroSection />
+      {showProgramIntroOnHome ? <ProgramIntroSection /> : null}
       <PromiseStrip />
       <FeaturedToursSection tours={homeTours} />
       <JourneySection legs={journey} />
