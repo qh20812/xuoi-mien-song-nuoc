@@ -35,7 +35,7 @@ export function DestinationsSection({ destinations }: DestinationsSectionProps) 
   if (destinations.length === 0) return null;
 
   return (
-    <section id="diem-den" className="scroll-mt-24 py-16 md:py-24">
+    <section id="diem-den" className="scroll-mt-24 py-8 md:py-10">
       <Container>
         <SectionHeading
           eyebrow="Ghi chép địa danh"
@@ -44,7 +44,7 @@ export function DestinationsSection({ destinations }: DestinationsSectionProps) 
           revealOrder={0}
         />
 
-        <div className="mt-10 grid grid-cols-1 items-start gap-6 md:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 items-start gap-6 md:grid-cols-12">
           {destinations.slice(0, 4).map((destination, index) => (
             <Link
               key={destination.slug}

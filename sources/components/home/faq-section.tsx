@@ -13,7 +13,7 @@ export function FaqSection({ faqs, settings }: FaqSectionProps) {
   if (faqs.length === 0) return null;
 
   return (
-    <section id="faq" className="scroll-mt-24 py-16 md:py-24">
+    <section id="faq" className="scroll-mt-24 py-8 md:py-10">
       <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">
           <SectionHeading
@@ -71,7 +71,7 @@ export function FaqSection({ faqs, settings }: FaqSectionProps) {
                 />
               </summary>
               <div className="pb-5 pr-8">
-                <p className="max-w-[65ch] text-sm leading-7 text-sage">{faq.answer}</p>
+                <p className="max-w-[65ch] text-sm leading-7 text-sage md:text-justified">{faq.answer}</p>
               </div>
             </details>
           ))}

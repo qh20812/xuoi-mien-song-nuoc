@@ -15,7 +15,7 @@ export function CuisineSection({ cuisines }: CuisineSectionProps) {
   return (
     <section
       id="am-thuc"
-      className="scroll-mt-24 py-16 md:py-24"
+      className="scroll-mt-24 py-8 md:py-10"
     >
       <Container>
         <div className="glass-static rounded-[28px] p-6 md:p-10">
@@ -34,7 +34,7 @@ export function CuisineSection({ cuisines }: CuisineSectionProps) {
           </p>
         </div>
 
-        <ol className="mt-10 grid grid-cols-1 gap-x-12 md:grid-cols-2">
+        <ol className="mt-8 grid grid-cols-1 gap-x-12 md:grid-cols-2">
           {cuisines.map((cuisine, index) => (
             <li key={cuisine.slug} className="border-b border-line py-6 first:border-t">
               <div className="flex gap-5">
@@ -64,7 +64,7 @@ export function CuisineSection({ cuisines }: CuisineSectionProps) {
                       </span>
                     ) : null}
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-sage">{cuisine.description}</p>
+                  <p className="mt-2 text-sm leading-6 text-sage md:text-justified">{cuisine.description}</p>
                   {cuisine.whereToEat ? (
                     <p className="mt-2 text-xs leading-5 text-sage">
                       <span className="font-semibold text-ink">Thử tại:</span>{" "}

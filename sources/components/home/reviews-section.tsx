@@ -11,7 +11,7 @@ export function HomeReviewsSection({ reviews, summary }: HomeReviewsSectionProps
   if (reviews.length === 0) return null;
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="py-8 md:py-10">
       <Container>
         <div className="glass-static rounded-[28px] p-6 md:p-10">
           <ReviewList

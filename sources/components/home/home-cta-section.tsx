@@ -14,7 +14,7 @@ type HomeCtaSectionProps = {
 
 export function HomeCtaSection({ image, settings }: HomeCtaSectionProps) {
   return (
-    <section className="pb-16 md:pb-24">
+    <section className="pb-8 md:pb-12">
       <Container>
         <div className="glass-regular grid grid-cols-1 overflow-hidden rounded-[24px] lg:grid-cols-12">
           <div className="flex flex-col justify-center p-7 md:p-10 lg:col-span-7 lg:p-14">

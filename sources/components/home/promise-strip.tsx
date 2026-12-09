@@ -24,7 +24,7 @@ const promises = [
 
 export function PromiseStrip() {
   return (
-    <section className="py-8 md:py-10">
+    <section className="py-5 md:py-6">
       <Container>
         <div className="glass-thin rounded-[24px] px-4 md:px-6">
           <div className="grid grid-cols-1 divide-y divide-line/70 md:grid-cols-3 md:divide-x md:divide-y-0">
