@@ -18,6 +18,10 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import {
+  CAMAU_DESTINATIONS,
+  LEGACY_DESTINATION_SLUGS,
+} from "./destinations-camau.mjs";
+import {
   CAMAU_CUISINES,
   LEGACY_CUISINE_SLUGS,
 } from "./cuisines-camau.mjs";
@@ -86,184 +90,7 @@ function weeklyDates(weekday, weeks, stepWeeks = 1) {
 // ---------------------------------------------------------------------------
 // ĐIỂM ĐẾN (toạ độ thật)
 // ---------------------------------------------------------------------------
-const DESTINATIONS = [
-  {
-    slug: "chua-vinh-trang",
-    name: "Chùa Vĩnh Tràng",
-    province: "Đồng Tháp",
-    category: "kien-truc",
-    shortDesc:
-      "Ngôi chùa cổ nổi tiếng của Mỹ Tho, kiến trúc pha trộn Á – Âu, điểm dừng đầu tiên trên hành trình xuôi về miền Tây.",
-    description:
-      "Chùa Vĩnh Tràng toạ lạc trên đường Nguyễn Trung Trực, TP Mỹ Tho (nay thuộc tỉnh Đồng Tháp sau sáp nhập 2025). Chùa được xây dựng từ thế kỷ 19, nổi bật với sự kết hợp kiến trúc Việt – Hoa – Khmer và các chi tiết trang trí kiểu Pháp: cổng tam quan, sân chùa rợp bóng cây, chánh điện có hệ cột gỗ và tượng Phật lớn. Đây là điểm dừng chân quen thuộc của các tour Sài Gòn – miền Tây.",
-    bestSeason: "Cả năm; đẹp nhất vào mùa khô (tháng 12 – tháng 4)",
-    lat: 10.362809,
-    lng: 106.373749,
-    travelNote: "Cách trung tâm Sài Gòn khoảng 72 km, đi cao tốc Trung Lương mất khoảng 1 giờ 30 phút.",
-    coverImageUrl: IMG.vinhTrang,
-    sortOrder: 1,
-  },
-  {
-    slug: "cu-lao-thoi-son",
-    name: "Cù lao Thới Sơn (cồn Lân)",
-    province: "Đồng Tháp",
-    category: "song-nuoc",
-    shortDesc:
-      "Cồn nổi giữa sông Tiền, nơi du khách đi xuồng, nghe đờn ca tài tử và thưởng thức trái cây miệt vườn.",
-    description:
-      "Cù lao Thới Sơn (cồn Lân) thuộc phường Thới Sơn, TP Mỹ Tho, cách trung tâm thành phố khoảng 3 km. Du khách qua cồn bằng thuyền/xuồng, tham quan vườn trái cây, thử mật ong, nghe đờn ca tài tử – loại hình nghệ thuật được UNESCO công nhận là di sản văn hoá phi vật thể đại diện của nhân loại.",
-    bestSeason: "Mùa trái cây tháng 5 – tháng 8",
-    lat: 10.332361,
-    lng: 106.330139,
-    travelNote: "Từ chùa Vĩnh Tràng ra bến thuyền khoảng 10 phút; thời gian tham quan cồn khoảng 2 giờ.",
-    coverImageUrl: IMG.thoiSon,
-    sortOrder: 2,
-  },
-  {
-    slug: "cho-noi-cai-rang",
-    name: "Chợ nổi Cái Răng",
-    province: "Cần Thơ",
-    category: "cho-noi",
-    shortDesc:
-      "Chợ nổi lớn nhất miền Tây, họp từ 4–5 giờ sáng trên sông Cần Thơ, chuyên trái cây và rau củ.",
-    description:
-      "Chợ nổi Cái Răng nằm trên sông Cần Thơ, thuộc phường Cái Răng, TP Cần Thơ. Chợ họp từ khoảng 4–5 giờ sáng và đông nhất từ 5–8 giờ; ghe thuyền bán trái cây, rau củ và đồ ăn sáng. Du khách thường thuê tàu nhỏ từ bến Ninh Kiều hoặc bến Cái Răng để len giữa các ghe hàng, ăn hủ tiếu/bún riêu ngay trên sông.",
-    bestSeason: "Cả năm; mùa trái cây (tháng 5 – tháng 8) nhộn nhịp nhất",
-    lat: 10.005,
-    lng: 105.746,
-    travelNote: "Cách trung tâm Cần Thơ khoảng 6 km; nên khởi hành từ 5 giờ sáng để kịp chợ đông.",
-    coverImageUrl: IMG.caiRang,
-    sortOrder: 3,
-  },
-  {
-    slug: "nha-co-binh-thuy",
-    name: "Nhà cổ Bình Thủy",
-    province: "Cần Thơ",
-    category: "kien-truc",
-    shortDesc:
-      "Dinh thự họ Dương xây cuối thế kỷ 19, kiến trúc Đông Dương, điểm tham quan đẹp nhất nhì Cần Thơ.",
-    description:
-      "Nhà cổ Bình Thủy (Phủ thờ họ Dương) tại số 144 đường Bùi Hữu Nghĩa, phường Bình Thủy, TP Cần Thơ. Ngôi nhà được xây dựng từ cuối thế kỷ 19, là công trình tiêu biểu cho phong cách kiến trúc Đông Dương ở Nam Kỳ: mặt tiền cổ điển Pháp, nội thất gỗ truyền thống Việt – Hoa. Vé tham quan khoảng 15.000–20.000đ/người; mở cửa 8:00–12:00 và 14:00–18:00.",
-    bestSeason: "Cả năm",
-    lat: 10.066996,
-    lng: 105.749631,
-    travelNote: "Từ chợ nổi Cái Răng khoảng 30 phút xe; tham quan khoảng 45–60 phút.",
-    coverImageUrl: IMG.binhThuy,
-    sortOrder: 4,
-  },
-  {
-    slug: "chua-doi",
-    name: "Chùa Dơi (Mahatup)",
-    province: "Cần Thơ",
-    category: "kien-truc",
-    shortDesc:
-      "Ngôi chùa Khmer cổ ở Sóc Trăng với hàng vạn con dơi quạ trú ngụ, kiến trúc Việt – Khmer độc đáo.",
-    description:
-      "Chùa Dơi (tên Khmer: Mahatup, người Kinh đọc thành Mã Tộc) nằm trên đường Văn Ngọc Chính, phường Phú Lợi, TP Sóc Trăng (nay thuộc TP Cần Thơ). Chùa có kiến trúc hoà trộn Việt – Khmer, xung quanh là rừng sao, dầu – nơi trú ngụ của hàng vạn con dơi quạ nặng 1–1,5 kg, sải cánh rộng. Chiều đến, dơi bay kín sân chùa, là điểm tham quan miễn phí nổi tiếng của Sóc Trăng.",
-    bestSeason: "Cả năm; buổi chiều dơi về nhiều nhất",
-    lat: 9.582919,
-    lng: 105.976713,
-    travelNote: "Cách Cần Thơ khoảng 64 km (1 giờ 15 phút) theo QL1A.",
-    coverImageUrl: IMG.chuaDoi,
-    sortOrder: 5,
-  },
-  {
-    slug: "nha-cong-tu-bac-lieu",
-    name: "Nhà công tử Bạc Liêu",
-    province: "Cà Mau",
-    category: "kien-truc",
-    shortDesc:
-      "Dinh thự của công tử Trần Trinh Huy, xây 1917–1919, biểu tượng giàu có của đất Bạc Liêu.",
-    description:
-      "Nhà công tử Bạc Liêu tại số 13 đường Điện Biên Phủ, phường Bạc Liêu, tỉnh Cà Mau (sau sáp nhập 2025). Ngôi nhà được xây dựng từ năm 1917 đến 1919, kiến trúc Pháp cổ, gắn với giai thoại về công tử Trần Trinh Huy. Vé tham quan khoảng 30.000đ/người lớn và 20.000đ/trẻ em; mở cửa khoảng 7:00–18:00 hằng ngày.",
-    bestSeason: "Cả năm",
-    lat: 9.284123,
-    lng: 105.723353,
-    travelNote: "Từ Sóc Trăng khoảng 50 km (1 giờ); từ đây ra cánh đồng điện gió khoảng 15 phút.",
-    coverImageUrl: IMG.congTu,
-    sortOrder: 6,
-  },
-  {
-    slug: "canh-dong-dien-gio-bac-lieu",
-    name: "Cánh đồng quạt gió Bạc Liêu",
-    province: "Cà Mau",
-    category: "bien",
-    shortDesc:
-      "Nhà máy điện gió ven biển đầu tiên của Việt Nam (2010), hàng chục trụ tuabin giữa đồng bãi bồi.",
-    description:
-      "Nhà máy điện gió Bạc Liêu toạ lạc tại khóm Biển Đông A, phường Hiệp Thành, tỉnh Cà Mau. Đây là nhà máy điện gió ven biển đầu tiên của Việt Nam, khởi công từ năm 2010; những trụ tuabin cao hàng chục mét giữa bãi bồi tạo nên khung cảnh check-in nổi tiếng, đặc biệt lúc hoàng hôn.",
-    bestSeason: "Tháng 12 – tháng 4 (trời khô, nắng đẹp)",
-    lat: 9.2212,
-    lng: 105.8009,
-    travelNote: "Cách trung tâm Bạc Liêu khoảng 15–20 phút xe; nên đi cuối chiều để ngắm hoàng hôn.",
-    coverImageUrl: IMG.dienGio,
-    sortOrder: 7,
-  },
-  {
-    slug: "vuon-quoc-gia-u-minh-ha",
-    name: "Vườn quốc gia U Minh Hạ",
-    province: "Cà Mau",
-    category: "rung",
-    shortDesc:
-      "Rừng tràm trên đất than bùn hơn 8.000 ha, nơi đi xuồng xuyên kênh, câu cá và ăn ong rừng.",
-    description:
-      "Vườn quốc gia U Minh Hạ thuộc các xã Khánh Lâm, Khánh An và Đá Bạc, tỉnh Cà Mau; thành lập năm 2006 trên cơ sở nâng cấp khu bảo tồn thiên nhiên Vồ Dơi, diện tích hơn 8.000 ha. Đây là hệ sinh thái đất ngập nước trên lớp than bùn đặc trưng với rừng tràm, chim nước, cá đồng và nghề gác kèo ong lâu đời. Vé vào cổng khoảng 10.000đ/người lớn, 5.000đ/trẻ em; thuê xuồng máy khoảng 150.000đ/khách (đoàn từ 3 khách).",
-    bestSeason: "Mùa khô tháng 12 – tháng 4; mùa nước nổi tháng 9 – tháng 11",
-    lat: 9.251389,
-    lng: 104.945278,
-    travelNote: "Cách TP Cà Mau khoảng 35 km; từ Bạc Liêu khoảng 95 km (1 giờ 45 phút).",
-    coverImageUrl: IMG.uMinh,
-    sortOrder: 8,
-  },
-  {
-    slug: "mui-ca-mau",
-    name: "Mũi Cà Mau – Mốc toạ độ quốc gia",
-    province: "Cà Mau",
-    category: "bien",
-    shortDesc:
-      "Cực Nam trên đất liền Việt Nam: mốc toạ độ quốc gia, cột cờ Hà Nội và rừng đước Năm Căn.",
-    description:
-      "Mũi Cà Mau thuộc xã Đất Mũi, tỉnh Cà Mau – cực Nam trên đất liền của Việt Nam. Khu du lịch Mũi Cà Mau có mốc toạ độ quốc gia, Cột cờ Hà Nội (khánh thành 10/12/2019, cao hơn 41 m, mô phỏng Cột cờ Hà Nội cổ), đường xuyên rừng đước và bãi bồi. Vé vào cổng 30.000đ/người lớn, 15.000đ/trẻ em 6–12 tuổi, miễn phí dưới 6 tuổi; xe điện trung chuyển 10.000–15.000đ/lượt. Có thể thuê cano/xuồng tham quan rừng ngập mặn.",
-    bestSeason: "Tháng 12 – tháng 4; hoàng hôn đẹp nhất khoảng 17:30–18:00",
-    lat: 8.60723,
-    lng: 104.720412,
-    travelNote: "Cách TP Cà Mau khoảng 100 km (2 giờ 30 phút); từ U Minh Hạ khoảng 136 km.",
-    coverImageUrl: IMG.muiCaMau,
-    sortOrder: 9,
-  },
-  {
-    slug: "cot-co-ha-noi-mui-ca-mau",
-    name: "Cột cờ Hà Nội tại Mũi Cà Mau",
-    province: "Cà Mau",
-    category: "kien-truc",
-    shortDesc:
-      "Công trình mô phỏng Cột cờ Hà Nội, cao hơn 41 m, khánh thành 10/12/2019 trong khu du lịch Mũi Cà Mau.",
-    description:
-      "Cột cờ Hà Nội tại Mũi Cà Mau nằm trong Khu du lịch quốc gia Mũi Cà Mau, ấp Mũi, xã Đất Mũi, tỉnh Cà Mau. Công trình khởi công năm 2016, khánh thành ngày 10/12/2019, mô phỏng kiến trúc Cột cờ Hà Nội cổ, tổng chiều cao hơn 41 m tính cả cán cờ. Lễ chào cờ và thượng cờ được tổ chức định kỳ 7:30 sáng thứ Hai hằng tuần.",
-    bestSeason: "Cả năm",
-    lat: 8.6075,
-    lng: 104.7208,
-    travelNote: "Nằm trong cùng khuôn viên với mốc toạ độ Đất Mũi, đi bộ hoặc xe điện từ cổng.",
-    coverImageUrl: IMG.cotCo,
-    sortOrder: 10,
-  },
-  {
-    slug: "nha-tho-tac-say",
-    name: "Nhà thờ Tắc Sậy",
-    province: "Cà Mau",
-    category: "kien-truc",
-    shortDesc:
-      "Trung tâm hành hương lớn nhất miền Tây, gắn với Cha Phanxicô Xaviê Trương Bửu Diệp.",
-    description:
-      "Nhà thờ Tắc Sậy (Trung tâm Hành hương Tắc Sậy) tại ấp 2, QL1A, xã Phong Thạnh, tỉnh Cà Mau (trước thuộc huyện Giá Rai, Bạc Liêu). Đây là nơi an nghỉ của Cha Phanxicô Xaviê Trương Bửu Diệp, thu hút hàng triệu lượt khách hành hương mỗi năm. Khuôn viên mở cửa khoảng 4:00–21:00 hằng ngày; thánh lễ thường vào 5:00, 9:00 và 17:00.",
-    bestSeason: "Cả năm; đông nhất vào tháng 12 và dịp lễ Cha Diệp (tháng 3 âm lịch)",
-    lat: null,
-    lng: null,
-    travelNote: "Nằm trên QL1A, cách TP Bạc Liêu khoảng 40 km; thuận tiện dừng trên đường Sóc Trăng – Cà Mau.",
-    coverImageUrl: IMG.tacSay,
-    sortOrder: 11,
-  },
-];
+const DESTINATIONS = CAMAU_DESTINATIONS;
 
 // ---------------------------------------------------------------------------
 // HÀNH TRÌNH LỚN (khoảng cách thật từ OSRM)
@@ -838,6 +665,16 @@ const MEDIA = [
     tags: ["am-thuc", "ca-mau"],
     sortOrder: 10 + index,
   })),
+  // Ảnh điểm đến sinh từ CAMAU_DESTINATIONS để thư viện ảnh luôn khớp dữ liệu điểm đến.
+  ...CAMAU_DESTINATIONS.filter((destination) => destination.coverImageUrl).map(
+    (destination, index) => ({
+      url: destination.coverImageUrl,
+      title: destination.name,
+      alt: `${destination.name} - điểm đến Cà Mau`,
+      tags: ["diem-den", "ca-mau"],
+      sortOrder: 30 + index,
+    }),
+  ),
 ];
 
 // ---------------------------------------------------------------------------
@@ -899,6 +736,11 @@ async function seedDestinations() {
       create: { ...d },
     });
   }
+
+  // B? c?c ?i?m ??n c? kh?ng c?n thu?c b? C? Mau.
+  await prisma.destination.deleteMany({
+    where: { slug: { in: LEGACY_DESTINATION_SLUGS } },
+  });
 }
 
 async function seedJourneyLegs() {
@@ -976,31 +818,11 @@ async function seedTours() {
     }
 
     // Gắn điểm đến & món ăn theo lịch trình
+    const camauDestinationSlugs = CAMAU_DESTINATIONS.map((d) => d.slug);
     const destSlugs = {
-      "XMSN-4N3D": [
-        "chua-vinh-trang",
-        "cu-lao-thoi-son",
-        "cho-noi-cai-rang",
-        "nha-co-binh-thuy",
-        "chua-doi",
-        "nha-cong-tu-bac-lieu",
-        "canh-dong-dien-gio-bac-lieu",
-        "vuon-quoc-gia-u-minh-ha",
-        "mui-ca-mau",
-        "cot-co-ha-noi-mui-ca-mau",
-      ],
-      "XMSN-3N2D": [
-        "chua-vinh-trang",
-        "cu-lao-thoi-son",
-        "cho-noi-cai-rang",
-        "nha-co-binh-thuy",
-        "chua-doi",
-        "nha-cong-tu-bac-lieu",
-        "canh-dong-dien-gio-bac-lieu",
-        "mui-ca-mau",
-        "cot-co-ha-noi-mui-ca-mau",
-      ],
-      "XMSN-2N1D": ["vuon-quoc-gia-u-minh-ha"],
+      "XMSN-4N3D": camauDestinationSlugs,
+      "XMSN-3N2D": camauDestinationSlugs,
+      "XMSN-2N1D": camauDestinationSlugs,
     }[t.code];
 
     const destinations = await prisma.destination.findMany({

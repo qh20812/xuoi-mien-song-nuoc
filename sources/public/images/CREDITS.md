@@ -39,6 +39,18 @@ Hiện **chưa xác định được tác giả và giấy phép** của 10 ản
 | `am-thuc/lau-ca-duoi.webp` | 1200×676 | Lẩu cá đuối |
 | `am-thuc/ca-ro-kho-to.webp` | 540×360 | Cá rô kho tộ |
 
+## Ảnh điểm đến (tải 10/12/2026)
+
+Resize cạnh dài ≤1600, WebP q80, EXIF đã strip.
+
+| File | Tác giả | Giấy phép | Trang gốc |
+|---|---|---|---|
+| `diem-den/dat-mui.webp` (1280×840) | Ctvn wikiviet | **Public domain** | [Commons](https://commons.wikimedia.org/wiki/File:Mui_Ca_Mau_005.JPG) |
+| `diem-den/vqg-mui-ca-mau.webp` (1280×960) | Alphama | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mudflats_in_Dat_Mui.jpg) |
+
+Ba điểm đến còn lại dùng ảnh có sẵn của dự án (bộ ảnh chuyến đi):
+`65-mui-ghe-dtc-kenh-rung-tram.webp` (U Minh Hạ), `36-nguoi-dan-luoi-trong-rung-tram.webp` (Rừng kinh tế), `52-khach-tao-dang-cau-go-rung-ngap-man.webp` (Rừng nguyên sinh).
+
 ## Ảnh chuyến đi (81 file `NN-*.webp`)
 
 Nguồn: ảnh chụp trong chuyến Cà Mau – Đất Mũi. Đã resize cạnh dài 1920 px, WebP q78; bản gốc JPG nằm ở `sources/assets/images-originals/` (ngoài `public/`, không được serve).
