@@ -17,6 +17,10 @@
  */
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import {
+  CAMAU_CUISINES,
+  LEGACY_CUISINE_SLUGS,
+} from "./cuisines-camau.mjs";
 
 process.loadEnvFile(".env");
 
@@ -318,80 +322,7 @@ const JOURNEY_LEGS = [
 // ---------------------------------------------------------------------------
 // ẨM THỰC
 // ---------------------------------------------------------------------------
-const CUISINES = [
-  {
-    slug: "lau-mam-u-minh",
-    name: "Lẩu mắm U Minh",
-    description:
-      "Món lẩu đặc trưng của vùng U Minh với mắm cá linh, cá sặc rằn nấu cùng nước dừa, ăn kèm cá đồng, tôm, rau đồng và bún. Vị mặn ngọt đậm đà, thường dùng trong bữa tối ở homestay trong rừng tràm.",
-    whereToEat: "Các homestay và quán ăn trong Vườn quốc gia U Minh Hạ, TP Cà Mau",
-    province: "Cà Mau",
-    imageUrl: null, // chờ ảnh món thật
-  },
-  {
-    slug: "cua-ca-mau",
-    name: "Cua Cà Mau",
-    description:
-      "Cua biển Năm Căn nổi tiếng chắc thịt, ngọt tự nhiên, thường hấp bia hoặc nấu lẩu. Mùa cua ngon nhất vào khoảng tháng 10 âm lịch đến tháng 3 âm lịch.",
-    whereToEat: "Năm Căn, Đất Mũi, chợ cua Cà Mau",
-    province: "Cà Mau",
-    imageUrl: null, // chờ ảnh món thật
-  },
-  {
-    slug: "ba-khia-muoi",
-    name: "Ba khía muối",
-    description:
-      "Ba khía (một loại còng biển) muối mặn, trộn với tỏi, ớt, chanh, đường và rau thơm. Món nhậu dân dã nổi tiếng của vùng Rạch Gốc – Ngọc Hiển.",
-    whereToEat: "Rạch Gốc, Ngọc Hiển, chợ đêm Cà Mau",
-    province: "Cà Mau",
-    imageUrl: null, // chờ ảnh món thật
-  },
-  {
-    slug: "vop-nuong",
-    name: "Vọp nướng",
-    description:
-      "Vọp (một loại sò nước lợ) nướng trên than hồng, chấm muối tiêu chanh. Món ăn vặt phổ biến ở vùng biển Đất Mũi và Bạc Liêu.",
-    whereToEat: "Đất Mũi, bãi biển Bạc Liêu",
-    province: "Cà Mau",
-    imageUrl: null, // chờ ảnh món thật
-  },
-  {
-    slug: "banh-xeo-mien-tay",
-    name: "Bánh xèo miền Tây",
-    description:
-      "Bánh xèo cỡ lớn, vỏ giòn rụm từ bột gạo nghệ, nhân tôm, thịt, giá đỗ, ăn cuốn với rau rừng và nước mắm chua ngọt. Mỗi địa phương có cách pha bột và nhân khác nhau.",
-    whereToEat: "Cần Thơ, Bạc Liêu, Cà Mau",
-    province: "Cần Thơ",
-    imageUrl: null, // chờ ảnh món thật
-  },
-  {
-    slug: "bun-nuoc-leo-soc-trang",
-    name: "Bún nước lèo Sóc Trăng",
-    description:
-      "Bún nước lèo của người Khmer với nước dùng nấu từ mắm bò hóc, cá lóc, tôm khô, ăn kèm bún, rau sống, bắp chuối và chả cá. Hương vị đậm đà, khác hẳn bún nước lèo Trà Vinh.",
-    whereToEat: "TP Sóc Trăng (nay thuộc Cần Thơ)",
-    province: "Cần Thơ",
-    imageUrl: null, // chờ ảnh món thật
-  },
-  {
-    slug: "banh-pia-soc-trang",
-    name: "Bánh pía Sóc Trăng",
-    description:
-      "Bánh nướng có vỏ nhiều lớp, nhân đậu xanh, mỡ, trứng muối và sầu riêng – đặc sản của người Hoa ở Sóc Trăng, thường mua làm quà.",
-    whereToEat: "Các lò bánh pía ở TP Sóc Trăng",
-    province: "Cần Thơ",
-    imageUrl: null, // chờ ảnh món thật
-  },
-  {
-    slug: "duong-cha-la",
-    name: "Đuông chà là",
-    description:
-      "Ấu trùng của bọ cánh cứng sống trong ngọn chà là, thường chiên bơ hoặc nướng. Là đặc sản hiếm và đắt của miền Tây, mùa chà là ra hoa mới có.",
-    whereToEat: "Một số quán đặc sản miền Tây (Bến Tre, Trà Vinh, Cà Mau)",
-    province: "Miền Tây",
-    imageUrl: null, // chờ ảnh món thật
-  },
-];
+const CUISINES = CAMAU_CUISINES;
 
 // ---------------------------------------------------------------------------
 // TOUR + LỊCH TRÌNH
@@ -899,6 +830,9 @@ const MEDIA = [
   { url: IMG.chuaDoi, title: "Chùa Dơi", alt: "Chùa Dơi (Mahatup) ở Sóc Trăng", tags: ["soc-trang", "chua"], sortOrder: 7 },
   { url: IMG.congTu, title: "Nhà công tử Bạc Liêu", alt: "Dinh thự nhà công tử Bạc Liêu", tags: ["bac-lieu", "kien-truc"], sortOrder: 8 },
   { url: IMG.dienGio, title: "Cánh đồng quạt gió Bạc Liêu", alt: "Các trụ tuabin điện gió Bạc Liêu", tags: ["bac-lieu", "dien-gio"], sortOrder: 9 },
+  { url: "/images/am-thuc/ca-loc-nuong.webp", title: "Cá lóc nướng", alt: "Cá lóc nướng trui trên rơm", tags: ["am-thuc", "ca-mau"], sortOrder: 10 },
+  { url: "/images/am-thuc/cua-ca-mau.webp", title: "Cua Cà Mau", alt: "Cua Cà Mau hấp", tags: ["am-thuc", "ca-mau"], sortOrder: 11 },
+  { url: "/images/am-thuc/ca-ro-kho-to.webp", title: "Cá rô kho tộ", alt: "Cá rô kho tộ trong tộ đất", tags: ["am-thuc", "ca-mau"], sortOrder: 12 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -975,6 +909,11 @@ async function seedCuisines() {
       create: { ...c },
     });
   }
+
+  // Bỏ các món cũ không còn thuộc bộ Cà Mau.
+  await prisma.cuisine.deleteMany({
+    where: { slug: { in: LEGACY_CUISINE_SLUGS } },
+  });
 }
 
 async function seedTours() {
@@ -1071,18 +1010,11 @@ async function seedTours() {
         .map((d, index) => ({ tourId: tour.id, destinationId: d.id, sortOrder: index })),
     });
 
+    const camauCuisineSlugs = CAMAU_CUISINES.map((c) => c.slug);
     const cuisineSlugs = {
-      "XMSN-4N3D": [
-        "lau-mam-u-minh",
-        "cua-ca-mau",
-        "ba-khia-muoi",
-        "vop-nuong",
-        "banh-xeo-mien-tay",
-        "bun-nuoc-leo-soc-trang",
-        "banh-pia-soc-trang",
-      ],
-      "XMSN-3N2D": ["cua-ca-mau", "vop-nuong", "banh-xeo-mien-tay", "bun-nuoc-leo-soc-trang", "banh-pia-soc-trang"],
-      "XMSN-2N1D": ["lau-mam-u-minh", "cua-ca-mau", "ba-khia-muoi"],
+      "XMSN-4N3D": camauCuisineSlugs,
+      "XMSN-3N2D": camauCuisineSlugs,
+      "XMSN-2N1D": camauCuisineSlugs,
     }[t.code];
 
     const cuisines = await prisma.cuisine.findMany({
