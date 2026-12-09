@@ -830,9 +830,14 @@ const MEDIA = [
   { url: IMG.chuaDoi, title: "Chùa Dơi", alt: "Chùa Dơi (Mahatup) ở Sóc Trăng", tags: ["soc-trang", "chua"], sortOrder: 7 },
   { url: IMG.congTu, title: "Nhà công tử Bạc Liêu", alt: "Dinh thự nhà công tử Bạc Liêu", tags: ["bac-lieu", "kien-truc"], sortOrder: 8 },
   { url: IMG.dienGio, title: "Cánh đồng quạt gió Bạc Liêu", alt: "Các trụ tuabin điện gió Bạc Liêu", tags: ["bac-lieu", "dien-gio"], sortOrder: 9 },
-  { url: "/images/am-thuc/ca-loc-nuong.webp", title: "Cá lóc nướng", alt: "Cá lóc nướng trui trên rơm", tags: ["am-thuc", "ca-mau"], sortOrder: 10 },
-  { url: "/images/am-thuc/cua-ca-mau.webp", title: "Cua Cà Mau", alt: "Cua Cà Mau hấp", tags: ["am-thuc", "ca-mau"], sortOrder: 11 },
-  { url: "/images/am-thuc/ca-ro-kho-to.webp", title: "Cá rô kho tộ", alt: "Cá rô kho tộ trong tộ đất", tags: ["am-thuc", "ca-mau"], sortOrder: 12 },
+  // Ảnh món ăn Cà Mau sinh từ CAMAU_CUISINES để thư viện ảnh luôn khớp dữ liệu món.
+  ...CAMAU_CUISINES.filter((cuisine) => cuisine.imageUrl).map((cuisine, index) => ({
+    url: cuisine.imageUrl,
+    title: cuisine.name,
+    alt: `${cuisine.name} - ẩm thực Cà Mau`,
+    tags: ["am-thuc", "ca-mau"],
+    sortOrder: 10 + index,
+  })),
 ];
 
 // ---------------------------------------------------------------------------

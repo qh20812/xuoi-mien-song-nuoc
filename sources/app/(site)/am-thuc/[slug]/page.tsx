@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -45,6 +46,15 @@ export async function generateMetadata({
   return {
     title: cuisine.name,
     description: cuisine.description,
+    openGraph: {
+      title: cuisine.name,
+      description: cuisine.description,
+      ...(cuisine.image
+        ? { images: [{ url: cuisine.image.src, alt: cuisine.image.alt }] }
+        : {}),
+      locale: "vi_VN",
+      type: "article",
+    },
   };
 }
 
@@ -93,35 +103,58 @@ export default async function CuisineDetailPage({
         <span className="font-medium text-ink">{cuisine.name}</span>
       </nav>
 
-      <section className="glass-regular mt-6 rounded-[28px] p-6 md:p-10 lg:p-14">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="rounded-full border border-white/30 bg-clay-soft/60 px-3 py-1 text-xs font-semibold tracking-[0.1em] text-ink uppercase">
-            Món {String(cuisine.sortOrder).padStart(2, "0")} /{" "}
-            {String(total).padStart(2, "0")}
-          </span>
-          <span className="rounded-full border border-white/50 bg-white/40 px-3 py-1 text-xs font-medium text-ink">
-            {cuisine.province}
-          </span>
+      <section className="glass-regular mt-6 overflow-hidden rounded-[28px]">
+        <div className="relative aspect-[16/9] bg-surface-warm/40 md:aspect-[21/9]">
+          {cuisine.image ? (
+            <Image
+              src={cuisine.image.src}
+              alt={cuisine.image.alt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 1200px, 100vw"
+              className="object-cover"
+            />
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
+              <Utensils aria-hidden="true" className="size-7 text-sage" />
+              <span className="font-mono text-[0.68rem] tracking-[0.1em] text-sage uppercase">
+                Chưa có ảnh món
+              </span>
+              <span className="max-w-72 text-sm text-sage">{cuisine.name}</span>
+            </div>
+          )}
         </div>
 
-        <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
-          {cuisine.name}
-        </h1>
-        <p className="mt-5 max-w-3xl text-base leading-7 text-sage md:text-lg">
-          {cuisine.description}
-        </p>
+        <div className="p-6 md:p-10 lg:p-14">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="rounded-full border border-white/30 bg-clay-soft/60 px-3 py-1 text-xs font-semibold tracking-[0.1em] text-ink uppercase">
+              Món {String(cuisine.sortOrder).padStart(2, "0")} /{" "}
+              {String(total).padStart(2, "0")}
+            </span>
+            <span className="rounded-full border border-white/50 bg-white/40 px-3 py-1 text-xs font-medium text-ink">
+              {cuisine.province}
+            </span>
+          </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5 text-xs text-sage">
-          <span className="inline-flex items-center gap-1.5">
-            <Utensils aria-hidden="true" className="size-4 text-clay" />
-            {tours.length > 0
-              ? `Có trong ${tours.length} tuyến tour`
-              : "Ngoài lịch trình tour hiện tại"}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin aria-hidden="true" className="size-4 text-clay" />
-            {cuisine.province}
-          </span>
+          <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
+            {cuisine.name}
+          </h1>
+          <p className="mt-5 max-w-3xl text-base leading-7 text-sage md:text-lg">
+            {cuisine.description}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5 text-xs text-sage">
+            <span className="inline-flex items-center gap-1.5">
+              <Utensils aria-hidden="true" className="size-4 text-clay" />
+              {tours.length > 0
+                ? `Có trong ${tours.length} tuyến tour`
+                : "Ngoài lịch trình tour hiện tại"}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin aria-hidden="true" className="size-4 text-clay" />
+              {cuisine.province}
+            </span>
+          </div>
         </div>
       </section>
 

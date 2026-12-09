@@ -11,15 +11,17 @@ type CuisineCatalogProps = {
 };
 
 const CURATED = {
-  lead: "lau-mam-u-minh",
+  lead: "laumamuminh",
   rows: [
-    { slug: "cua-ca-mau", span: "lg:col-span-7", variant: "wide" },
-    { slug: "ba-khia-muoi", span: "lg:col-span-5", variant: "compact" },
-    { slug: "vop-nuong", span: "lg:col-span-5", variant: "compact" },
-    { slug: "banh-xeo-mien-tay", span: "lg:col-span-7", variant: "wide" },
-    { slug: "bun-nuoc-leo-soc-trang", span: "lg:col-span-7", variant: "wide" },
-    { slug: "banh-pia-soc-trang", span: "lg:col-span-5", variant: "compact" },
-    { slug: "duong-cha-la", span: "lg:col-span-12", variant: "wide" },
+    { slug: "cuacamau", span: "lg:col-span-7", variant: "wide" },
+    { slug: "hau-nuong-mo-hanh", span: "lg:col-span-5", variant: "compact" },
+    { slug: "calocnuong", span: "lg:col-span-5", variant: "compact" },
+    { slug: "ca-thoi-loi-nuong", span: "lg:col-span-7", variant: "wide" },
+    { slug: "oc-len-xao-dua", span: "lg:col-span-7", variant: "wide" },
+    { slug: "cum-num", span: "lg:col-span-5", variant: "compact" },
+    { slug: "ga-ham-xa", span: "lg:col-span-5", variant: "compact" },
+    { slug: "lau-ca-duoi", span: "lg:col-span-7", variant: "wide" },
+    { slug: "ca-ro-kho-to", span: "lg:col-span-12", variant: "wide" },
   ],
 } as const;
 

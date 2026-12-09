@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Images, MapPin } from "lucide-react";
 import type { CuisineListingData } from "@/lib/contracts/cuisine";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +9,56 @@ type CuisineCardProps = {
   total: number;
   variant: "lead" | "wide" | "compact";
 };
+
+function visualClass(variant: CuisineCardProps["variant"]) {
+  if (variant === "lead") return "aspect-[4/3] lg:aspect-auto lg:min-h-[420px]";
+  if (variant === "wide") return "aspect-[16/9]";
+  return "aspect-[4/3]";
+}
+
+function imageSizes(variant: CuisineCardProps["variant"]) {
+  if (variant === "lead") return "(min-width: 1024px) 56vw, 100vw";
+  if (variant === "wide") return "(min-width: 1024px) 45vw, 100vw";
+  return "(min-width: 1024px) 28vw, 100vw";
+}
+
+function CuisineVisual({
+  cuisine,
+  variant,
+}: {
+  cuisine: CuisineListingData;
+  variant: CuisineCardProps["variant"];
+}) {
+  return (
+    <div
+      className={cn(
+        "relative h-full overflow-hidden bg-surface-warm/40",
+        visualClass(variant),
+      )}
+    >
+      {cuisine.image ? (
+        <Image
+          src={cuisine.image.src}
+          alt={cuisine.image.alt}
+          fill
+          priority={variant === "lead"}
+          sizes={imageSizes(variant)}
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+        />
+      ) : (
+        <div className="flex h-full min-h-40 flex-col items-center justify-center gap-3 p-8 text-center">
+          <Images aria-hidden="true" className="size-7 text-sage" />
+          <span className="font-mono text-[0.68rem] tracking-[0.1em] text-sage uppercase">
+            Chưa có ảnh món
+          </span>
+          <span className="max-w-56 text-sm leading-6 text-sage">
+            {cuisine.name}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function RelatedTours({ cuisine }: { cuisine: CuisineListingData }) {
   if (cuisine.tourRefs.length === 0) {
@@ -57,6 +108,19 @@ function WhereToEat({ cuisine }: { cuisine: CuisineListingData }) {
   );
 }
 
+function CuisineTags({ cuisine }: { cuisine: CuisineListingData }) {
+  const serial = `${String(cuisine.sortOrder).padStart(2, "0")}`;
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <span className="font-mono text-xl font-medium text-clay">{serial}</span>
+      <span className="rounded-full border border-white/40 bg-white/35 px-2.5 py-1 text-[0.68rem] font-medium text-ink">
+        {cuisine.province}
+      </span>
+    </div>
+  );
+}
+
 export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
   const serial = `${String(cuisine.sortOrder).padStart(2, "0")} / ${String(
     total,
@@ -64,40 +128,52 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
 
   if (variant === "lead") {
     return (
-      <article className="glass-regular rounded-[28px] p-6 md:p-9 lg:p-11">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col justify-between border-b border-white/30 pb-6 lg:col-span-4 lg:border-r lg:border-b-0 lg:pb-0 lg:pr-8">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-2xl font-medium tracking-tight text-clay">
-                  {serial}
-                </span>
-                <span className="rounded-full border border-white/50 bg-white/40 px-3 py-1 text-xs font-medium text-ink">
-                  {cuisine.province}
-                </span>
-              </div>
-              <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3rem)] leading-[1.06] font-semibold text-ink">
-                <Link
-                  href={`/am-thuc/${cuisine.slug}`}
-                  className="transition-colors hover:text-clay"
-                >
-                  {cuisine.name}
-                </Link>
-              </h2>
-            </div>
-            <div className="mt-6 border-t border-white/30 pt-4">
-              <WhereToEat cuisine={cuisine} />
-            </div>
-          </div>
+      <article className="glass-regular group grid grid-cols-1 overflow-hidden rounded-[28px] lg:grid-cols-12">
+        {cuisine.image ? (
+          <Link
+            href={`/am-thuc/${cuisine.slug}`}
+            className="block lg:col-span-7"
+            aria-label={`Xem ${cuisine.name}`}
+          >
+            <CuisineVisual cuisine={cuisine} variant={variant} />
+          </Link>
+        ) : null}
 
-          <div className="flex flex-col justify-between lg:col-span-8">
-            <p className="max-w-[68ch] text-base leading-7 text-ink md:text-lg">
+        <div
+          className={cn(
+            "flex flex-col justify-between p-6 md:p-9 lg:p-11",
+            cuisine.image ? "lg:col-span-5" : "lg:col-span-12",
+          )}
+        >
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-2xl font-medium tracking-tight text-clay">
+                {serial}
+              </span>
+              <span className="rounded-full border border-white/50 bg-white/40 px-3 py-1 text-xs font-medium text-ink">
+                {cuisine.province}
+              </span>
+            </div>
+            <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3rem)] leading-[1.06] font-semibold text-ink">
+              <Link
+                href={`/am-thuc/${cuisine.slug}`}
+                className="transition-colors hover:text-clay"
+              >
+                {cuisine.name}
+              </Link>
+            </h2>
+            <p className="mt-4 max-w-[62ch] text-base leading-7 text-ink md:text-lg">
               {cuisine.description}
             </p>
-            <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-white/30 pt-4">
-              <RelatedTours cuisine={cuisine} />
-              <DetailLink cuisine={cuisine} />
-            </div>
+          </div>
+
+          <div className="mt-6 border-t border-white/30 pt-4">
+            <WhereToEat cuisine={cuisine} />
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-white/30 pt-4">
+            <RelatedTours cuisine={cuisine} />
+            <DetailLink cuisine={cuisine} />
           </div>
         </div>
       </article>
@@ -105,17 +181,20 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
   }
 
   return (
-    <article className="glass-static flex h-full flex-col rounded-[24px] p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80 md:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-xl font-medium text-clay">{serial}</span>
-        <span className="rounded-full border border-white/40 bg-white/35 px-2.5 py-1 text-[0.68rem] font-medium text-ink">
-          {cuisine.province}
-        </span>
-      </div>
+    <article className="glass-static group flex h-full flex-col rounded-[24px] p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/80 md:p-7">
+      <CuisineTags cuisine={cuisine} />
+
+      <Link
+        href={`/am-thuc/${cuisine.slug}`}
+        className="mt-3 block overflow-hidden rounded-[18px]"
+        aria-label={`Xem ${cuisine.name}`}
+      >
+        <CuisineVisual cuisine={cuisine} variant={variant} />
+      </Link>
 
       <h3
         className={cn(
-          "mt-3 font-display leading-tight font-semibold text-ink",
+          "mt-4 font-display leading-tight font-semibold text-ink",
           variant === "wide" ? "text-2xl md:text-[1.7rem]" : "text-xl",
         )}
       >

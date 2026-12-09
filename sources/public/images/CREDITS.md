@@ -14,13 +14,30 @@ Tải ngày 16/11/2026 · thumb 1920 px · WebP q78 · EXIF đã strip.
 | `nha-cong-tu-bac-lieu.webp` | 1024×768 (1024×768) | Dongson.vmvn | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Nh%C3%A0_C%C3%B4ng_t%E1%BB%AD_B%E1%BA%A1c_Li%C3%AAu,_TX.B%E1%BA%A1c_Li%C3%AAu.jpg) |
 | `canh-dong-dien-gio-bac-lieu.webp` | 1920×1080 (2352×1323) | Tycho (shansov.net) | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:B%E1%BA%A1c_Li%C3%AAu_windpower_farm.jpg) |
 | `nha-tho-tac-say.webp` | 1920×1440 (4608×3456) | Bùi Thụy Đào Nguyên | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_T%E1%BA%AFc_S%E1%BA%ADy.jpg) |
-| `am-thuc/ca-loc-nuong.webp` | 1280×960 | Memberofc1 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:C%C3%A1_l%C3%B3c_n%C6%B0%E1%BB%9Bng_trui.JPG) |
-| `am-thuc/cua-ca-mau.webp` | 1280×1531 | Phương Huy | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:M%C3%B3n_cua_C%C3%A0_Mau_%E1%BB%9F_nh%C3%A0_ng30th7n2023_(1).jpg) |
-| `am-thuc/ca-ro-kho-to.webp` | 1280×964 | Binh Giang | **Public domain** | [Commons](https://commons.wikimedia.org/wiki/File:C%C3%A1_kho_t%E1%BB%99.JPG) |
 
 **Nghĩa vụ khi dùng CC BY / CC BY-SA:** ghi tên tác giả + tên giấy phép + link tới trang gốc (cột cuối). CC0 / Public domain không bắt buộc, nhưng nên giữ dòng credit.
 
 Ghi chú license CC BY-SA: nếu bạn **cắt/crop hoặc chỉnh màu** ảnh (tạo tác phẩm phái sinh) thì tác phẩm phái sinh phải chia sẻ theo cùng giấy phép. Dùng nguyên bản + ghi công thì không ảnh hưởng phần còn lại của website.
+
+## Ảnh món ăn Cà Mau (chủ dự án cung cấp)
+
+Nhận ngày 10/12/2026 · resize cạnh dài ≤1600 · WebP q80 · EXIF đã strip.
+Bản gốc JPG lưu tại `assets/images-originals/am-thuc/`.
+
+Hiện **chưa xác định được tác giả và giấy phép** của 10 ảnh này (chủ dự án tải về và cung cấp trực tiếp). Cần bổ sung nguồn + giấy phép trước khi dùng cho mục đích quảng bá rộng rãi; nếu không truy được nguồn, nên thay bằng ảnh do đội chụp.
+
+| File | Kích thước | Món |
+|---|---|---|
+| `am-thuc/ca-loc-nuong.webp` | 600×400 | Cá lóc nướng |
+| `am-thuc/cua-ca-mau.webp` | 799×600 | Cua Cà Mau |
+| `am-thuc/hau-nuong-mo-hanh.webp` | 1290×954 | Hàu nướng mỡ hành |
+| `am-thuc/lau-mam.webp` | 700×523 | Lẩu mắm U Minh |
+| `am-thuc/ca-thoi-loi-nuong.webp` | 1290×1166 | Cá thòi lòi nướng |
+| `am-thuc/oc-len-xao-dua.webp` | 1280×960 | Ốc len xào dừa |
+| `am-thuc/cum-num.webp` | 1168×1404 | Cúm núm |
+| `am-thuc/ga-ham-xa.webp` | 1290×1289 | Gà hầm xả |
+| `am-thuc/lau-ca-duoi.webp` | 1200×676 | Lẩu cá đuối |
+| `am-thuc/ca-ro-kho-to.webp` | 540×360 | Cá rô kho tộ |
 
 ## Ảnh chuyến đi (81 file `NN-*.webp`)
 

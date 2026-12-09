@@ -12,7 +12,7 @@ import { listPublicCuisines } from "@/server/content/public-cuisines";
 export const metadata: Metadata = {
   title: "Ẩm thực miền Tây",
   description:
-    "Tuyển tập món ăn Nam Bộ: lẩu mắm U Minh, cua Cà Mau, bánh xèo, bún nước lèo Sóc Trăng và các đặc sản miền Tây.",
+    "Tuyển tập món ăn Cà Mau: lẩu mắm U Minh, cua Năm Căn, hàu nướng mỡ hành, cá thòi lòi nướng và các đặc sản vùng Mũi.",
 };
 
 const SEASONS = [
@@ -75,7 +75,7 @@ export default async function CuisineListingPage() {
           <div className="lg:col-span-4">
             <p className="border-l-2 border-clay pl-5 text-sm leading-7 text-sage md:text-base">
               {cuisines.length > 0
-                ? `Tuyển tập ${cuisines.length} món ăn bản địa dọc sông Cửu Long, từ lẩu mắm U Minh và cua Năm Căn đến bún nước lèo Sóc Trăng. Mỗi món gắn với một vùng nguyên liệu và mùa con nước.`
+                ? `Tuyển tập ${cuisines.length} món ăn Cà Mau, từ lẩu mắm U Minh và cua Năm Căn đến hàu nướng mỡ hành, cá thòi lòi nướng ở Đất Mũi. Mỗi món gắn với một vùng nguyên liệu và mùa con nước.`
                 : "Danh sách món ăn đang được cập nhật. Vui lòng quay lại sau hoặc liên hệ để được tư vấn thực đơn."}
             </p>
             {cuisines.length > 0 ? (
