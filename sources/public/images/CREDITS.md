@@ -51,6 +51,25 @@ Resize cạnh dài ≤1600, WebP q80, EXIF đã strip.
 Ba điểm đến còn lại dùng ảnh có sẵn của dự án (bộ ảnh chuyến đi):
 `65-mui-ghe-dtc-kenh-rung-tram.webp` (U Minh Hạ), `36-nguoi-dan-luoi-trong-rung-tram.webp` (Rừng kinh tế), `52-khach-tao-dang-cau-go-rung-ngap-man.webp` (Rừng nguyên sinh).
 
+## Ảnh bài viết kinh nghiệm (10 file, 10/12/2026)
+
+Ảnh chuyến đi do chủ dự án cung cấp; resize cạnh dài ≤1600, WebP q80, EXIF đã strip.
+Lưu tại `kinh-nghiem/`. Cần xác nhận sự đồng ý của người xuất hiện trong ảnh trước khi
+dùng cho quảng bá rộng rãi ngoài website.
+
+| File | Nội dung |
+|---|---|
+| `kinh-nghiem/u-minh-ha-doan-tai-ben.webp` | Đoàn khách tại bến rừng tràm U Minh Hạ |
+| `kinh-nghiem/u-minh-ha-xuong-rung-tram.webp` | Xuồng nhỏ trên kênh rừng tràm |
+| `kinh-nghiem/u-minh-ha-dat-lop.webp` | Đặt lọp bắt cá cùng người dân |
+| `kinh-nghiem/u-minh-ha-doan-rung-tram.webp` | Đoàn khách trước rừng tràm |
+| `kinh-nghiem/dat-mui-ghe-tai-ben.webp` | Ghe và hành lý tại bến rừng đước |
+| `kinh-nghiem/dat-mui-ghe-ra-dat-mui.webp` | Trên ghe ra Đất Mũi |
+| `kinh-nghiem/dat-mui-cot-co-ha-noi.webp` | Cột cờ Hà Nội tại Mũi Cà Mau |
+| `kinh-nghiem/dat-mui-moc-gps-0001.webp` | Mốc tọa độ Quốc gia GPS 0001 |
+| `kinh-nghiem/dat-mui-bieu-tuong-tau.webp` | Biểu tượng con tàu Mũi Cà Mau |
+| `kinh-nghiem/dat-mui-check-in.webp` | Check-in trên biểu tượng con tàu |
+
 ## Ảnh chuyến đi (81 file `NN-*.webp`)
 
 Nguồn: ảnh chụp trong chuyến Cà Mau – Đất Mũi. Đã resize cạnh dài 1920 px, WebP q78; bản gốc JPG nằm ở `sources/assets/images-originals/` (ngoài `public/`, không được serve).

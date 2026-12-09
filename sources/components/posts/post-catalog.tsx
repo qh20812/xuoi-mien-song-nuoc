@@ -4,12 +4,50 @@ import { useMemo, useState } from "react";
 import { RotateCcw, SearchX } from "lucide-react";
 import { PostCard } from "@/components/posts/post-card";
 import type { PostListingData, PostTopic } from "@/lib/contracts/post";
+import { asymmetricRowLayout } from "@/lib/layout/asymmetric-rows";
 import { POST_TOPICS } from "@/lib/posts/listing";
 import { cn } from "@/lib/utils";
 
 type PostCatalogProps = {
   posts: PostListingData[];
 };
+
+const SPAN_CLASS = {
+  4: "lg:col-span-4",
+  5: "lg:col-span-5",
+  7: "lg:col-span-7",
+} as const;
+
+function PostRows({ posts }: { posts: PostListingData[] }) {
+  if (posts.length === 0) return null;
+
+  if (posts.length === 1) {
+    return (
+      <div className="mx-auto w-full max-w-2xl">
+        <PostCard post={posts[0]!} variant="standard" />
+      </div>
+    );
+  }
+
+  const layout = asymmetricRowLayout(posts.length);
+
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      {posts.map((post, index) => {
+        const item = layout[index]!;
+
+        return (
+          <div key={post.slug} className={SPAN_CLASS[item.span]}>
+            <PostCard
+              post={post}
+              variant={item.variant === "compact" ? "compact" : "standard"}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export function PostCatalog({ posts }: PostCatalogProps) {
   const [activeTopic, setActiveTopic] = useState<"all" | PostTopic>("all");
@@ -113,18 +151,7 @@ export function PostCatalog({ posts }: PostCatalogProps) {
       {visiblePosts.length > 0 && activeTopic === "all" && lead ? (
         <div className="flex flex-col gap-8">
           <PostCard post={lead} variant="lead" />
-          {secondary.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              {secondary.map((post, index) => (
-                <div
-                  key={post.slug}
-                  className={index === 0 ? "lg:col-span-5" : "lg:col-span-7"}
-                >
-                  <PostCard post={post} variant="standard" />
-                </div>
-              ))}
-            </div>
-          ) : null}
+          <PostRows posts={secondary} />
         </div>
       ) : null}
 
@@ -132,11 +159,7 @@ export function PostCatalog({ posts }: PostCatalogProps) {
         visiblePosts.length === 1 ? (
           <PostCard post={visiblePosts[0]!} variant="lead" />
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {visiblePosts.map((post) => (
-              <PostCard key={post.slug} post={post} variant="standard" />
-            ))}
-          </div>
+          <PostRows posts={visiblePosts} />
         )
       ) : null}
     </div>

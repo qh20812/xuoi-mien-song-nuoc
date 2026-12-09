@@ -8,11 +8,12 @@ import { routes } from "@/lib/routes";
 
 type PostCardProps = {
   post: PostListingData;
-  variant: "lead" | "standard";
+  variant: "lead" | "standard" | "compact";
 };
 
 export function PostCard({ post, variant }: PostCardProps) {
   const isLead = variant === "lead";
+  const isCompact = variant === "compact";
   const articleHref = routes.postDetail(post.slug);
 
   const meta = (
@@ -35,7 +36,11 @@ export function PostCard({ post, variant }: PostCardProps) {
     <div
       className={cn(
         "relative overflow-hidden bg-surface-warm/40",
-        isLead ? "aspect-[4/3] lg:h-full lg:min-h-[440px] lg:aspect-auto" : "aspect-[16/9]",
+        isLead
+          ? "aspect-[4/3] lg:h-full lg:min-h-[440px] lg:aspect-auto"
+          : isCompact
+            ? "aspect-[4/3]"
+            : "aspect-[16/9]",
       )}
     >
       <Image
@@ -43,7 +48,13 @@ export function PostCard({ post, variant }: PostCardProps) {
         alt={post.coverImage.alt}
         fill
         priority={isLead}
-        sizes={isLead ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 42vw, 100vw"}
+        sizes={
+          isLead
+            ? "(min-width: 1024px) 58vw, 100vw"
+            : isCompact
+              ? "(min-width: 1024px) 34vw, 100vw"
+              : "(min-width: 1024px) 42vw, 100vw"
+        }
         className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
       />
     </div>
@@ -91,9 +102,14 @@ export function PostCard({ post, variant }: PostCardProps) {
       <Link href={articleHref} aria-label={`Đọc ${post.title}`}>
         {image}
       </Link>
-      <div className="flex flex-1 flex-col p-5 md:p-6">
+      <div className={cn("flex flex-1 flex-col", isCompact ? "p-4 md:p-5" : "p-5 md:p-6")}>
         {meta}
-        <h3 className="mt-4 font-display text-xl leading-snug font-semibold text-ink md:text-2xl">
+        <h3
+          className={cn(
+            "mt-4 font-display leading-snug font-semibold text-ink",
+            isCompact ? "text-lg md:text-xl" : "text-xl md:text-2xl",
+          )}
+        >
           <Link href={articleHref} className="transition-colors hover:text-clay">
             {post.title}
           </Link>
