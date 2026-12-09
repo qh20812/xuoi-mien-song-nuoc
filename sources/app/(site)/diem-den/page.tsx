@@ -39,7 +39,7 @@ export default async function DestinationListingPage() {
             <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
               Những miền đất còn giữ nét nguyên sơ
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-sage md:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-sage text-justify md:text-lg">
               Tuyển tập {destinations.length} điểm đến trải dài từ Đồng Tháp qua
               Cần Thơ đến Cà Mau. Mỗi nơi là một mảnh ghép của chợ nổi, rừng tràm,
               kiến trúc cổ và vùng cửa sông Nam Bộ.
@@ -92,7 +92,7 @@ export default async function DestinationListingPage() {
               <h2 className="mt-3 max-w-[24ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-surface">
                 Bạn muốn xuôi dòng ghé thăm những điểm đến này?
               </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-surface/70 md:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-surface/70 text-justify md:text-base">
                 Các hành trình hiện có đưa bạn qua những điểm đến tiêu biểu bằng xe
                 du lịch và đường thủy. Lịch khởi hành, giá và số chỗ được cập nhật
                 theo từng chuyến.

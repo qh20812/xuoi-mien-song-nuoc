@@ -26,7 +26,7 @@ export function BookingPolicy({ settings }: BookingPolicyProps) {
             <Clock3 aria-hidden="true" className="size-4 text-clay" />
             Giữ chỗ & đặt cọc
           </h3>
-          <p className="mt-2 text-sm leading-6 text-sage">
+          <p className="mt-2 text-sm leading-6 text-sage text-justify">
             Đơn online được giữ tối đa {holdHours} giờ và chưa thu tiền trực tuyến.
             Nhân viên liên hệ hướng dẫn đặt cọc để xác nhận; tiền cọc được trừ vào
             tổng giá tour.
@@ -38,7 +38,7 @@ export function BookingPolicy({ settings }: BookingPolicyProps) {
             <ShieldCheck aria-hidden="true" className="size-4 text-clay" />
             Hủy & hoàn cọc
           </h3>
-          <p className="mt-2 text-sm leading-6 text-sage">
+          <p className="mt-2 text-sm leading-6 text-sage text-justify">
             Hủy trước ít nhất {cancelCutoffDays} ngày: miễn phí và hoàn 100% tiền
             cọc. Trong vòng {cancelCutoffDays} ngày, vui lòng liên hệ Zalo; khoản
             hoàn được tính theo chi phí thực tế đã phát sinh.
@@ -50,7 +50,7 @@ export function BookingPolicy({ settings }: BookingPolicyProps) {
             <RotateCcw aria-hidden="true" className="size-4 text-clay" />
             Dời lịch
           </h3>
-          <p className="mt-2 text-sm leading-6 text-sage">
+          <p className="mt-2 text-sm leading-6 text-sage text-justify">
             Miễn phí thủ tục dời lịch khi chuyến mới còn chỗ. Tiền cọc được chuyển
             sang ngày mới; phần chênh lệch giá tour, nếu có, được xử lý theo báo giá
             mới.
@@ -58,7 +58,7 @@ export function BookingPolicy({ settings }: BookingPolicyProps) {
         </div>
       </div>
 
-      <p className="mt-5 border-t border-line pt-4 text-xs leading-5 text-sage">
+      <p className="mt-5 border-t border-line pt-4 text-xs leading-5 text-sage text-justify">
         Trường hợp bất khả kháng như thiên tai, dịch bệnh hoặc lệnh cấm đi lại,
         chuyến đi được ưu tiên bảo lưu; nếu không thể sắp xếp sẽ hoàn theo thỏa
         thuận.

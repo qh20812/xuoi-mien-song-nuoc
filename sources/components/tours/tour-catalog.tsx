@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Check, SearchX } from "lucide-react";
 import { TourListingCard } from "@/components/tours/tour-listing-card";
+import { tourCatalogLayout } from "@/lib/tours/catalog-layout";
 import { durationKey } from "@/lib/tours/listing";
 import type { TourListingData } from "@/lib/contracts/tour";
 import { cn } from "@/lib/utils";
@@ -129,19 +130,28 @@ export function TourCatalog({ tours }: TourCatalogProps) {
             <TourListingCard tour={lead} variant="lead" />
 
             <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-              {rest.map((tour, index) => (
-                <div
-                  key={tour.code}
-                  className={cn(
-                    index === 0 ? "lg:col-span-7" : "lg:col-span-5",
-                  )}
-                >
-                  <TourListingCard
-                    tour={tour}
-                    variant={index === 0 ? "wide" : "compact"}
-                  />
-                </div>
-              ))}
+              {rest.map((tour, index) => {
+                const layout = tourCatalogLayout(index, rest.length);
+
+                return (
+                  <div
+                    key={tour.code}
+                    className={cn(
+                      layout === "full"
+                        ? "lg:col-span-12"
+                        : layout === "wide"
+                          ? "lg:col-span-7"
+                          : "lg:col-span-5",
+                    )}
+                  >
+                    <TourListingCard
+                      tour={tour}
+                      variant={layout === "compact" ? "compact" : "wide"}
+                      fullWidth={layout === "full"}
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         )

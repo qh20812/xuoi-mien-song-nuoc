@@ -73,7 +73,7 @@ export default async function CuisineListingPage() {
             </h1>
           </div>
           <div className="lg:col-span-4">
-            <p className="border-l-2 border-clay pl-5 text-sm leading-7 text-sage md:text-base">
+            <p className="border-l-2 border-clay pl-5 text-sm leading-7 text-sage text-justify md:text-base">
               {cuisines.length > 0
                 ? `Tuyển tập ${cuisines.length} món ăn Cà Mau, từ lẩu mắm U Minh và cua Năm Căn đến hàu nướng mỡ hành, cá thòi lòi nướng ở Đất Mũi. Mỗi món gắn với một vùng nguyên liệu và mùa con nước.`
                 : "Danh sách món ăn đang được cập nhật. Vui lòng quay lại sau hoặc liên hệ để được tư vấn thực đơn."}
@@ -107,7 +107,7 @@ export default async function CuisineListingPage() {
           <h2 className="mt-2 font-display text-[clamp(1.8rem,3.6vw,2.75rem)] leading-tight font-semibold text-ink">
             Ẩm thực theo con nước
           </h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-sage">
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-sage text-justify">
             Người miền Tây chọn món theo mùa và theo con nước. Lịch trình thực tế
             có thể điều chỉnh tùy nguyên liệu tại điểm dừng.
           </p>
@@ -119,7 +119,7 @@ export default async function CuisineListingPage() {
                 <span className="mt-1 block font-mono text-[0.7rem] text-clay">
                   {season.timing}
                 </span>
-                <p className="mt-2 text-xs leading-5 text-sage">
+                <p className="mt-2 text-xs leading-5 text-sage text-justify">
                   {season.description}
                 </p>
               </div>
@@ -138,7 +138,7 @@ export default async function CuisineListingPage() {
             <h2 className="mt-3 max-w-[22ch] font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-ink">
               Muốn thưởng thức những món này trong chuyến đi?
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-sage md:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-sage text-justify md:text-base">
               {cuisines.length > 0
                 ? `${connectedCount}/${cuisines.length} món hiện có trong ${tours.length} hành trình.`
                 : "Các hành trình hiện có vẫn sẵn sàng phục vụ; thực đơn sẽ được cập nhật khi dữ liệu món ăn đầy đủ."}{" "}

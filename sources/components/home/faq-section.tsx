@@ -71,7 +71,7 @@ export function FaqSection({ faqs, settings }: FaqSectionProps) {
                 />
               </summary>
               <div className="pb-5 pr-8">
-                <p className="max-w-[65ch] text-sm leading-7 text-sage md:text-justified">{faq.answer}</p>
+                <p className="max-w-[65ch] text-sm leading-7 text-sage text-justify">{faq.answer}</p>
               </div>
             </details>
           ))}

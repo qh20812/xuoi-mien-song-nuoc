@@ -38,7 +38,7 @@ function ArticleSection({
           {section.title}
         </h2>
       </div>
-      <p className="mt-3 max-w-[70ch] text-base leading-7 text-sage">
+      <p className="mt-3 max-w-[70ch] text-base leading-7 text-sage text-justify">
         {renderInline(section.body)}
       </p>
     </section>
@@ -49,7 +49,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
   return (
     <div className="flex flex-col gap-7">
       {article.intro.length > 0 ? (
-        <div className="max-w-[70ch] text-base leading-8 text-ink md:text-lg">
+        <div className="max-w-[70ch] text-base leading-8 text-ink text-justify md:text-lg">
           {article.intro.map((paragraph, index) => (
             <p key={`intro-${index}`} className={index > 0 ? "mt-4" : undefined}>
               {renderInline(paragraph)}
@@ -74,7 +74,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
           {article.closing.map((paragraph, index) => (
             <p
               key={`closing-${index}`}
-              className="max-w-[70ch] text-base leading-7 text-sage"
+              className="max-w-[70ch] text-base leading-7 text-sage text-justify"
             >
               {renderInline(paragraph)}
             </p>

@@ -39,7 +39,7 @@ export function TourCuisines({ cuisines }: TourCuisinesProps) {
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-sm leading-6 text-sage">
+                <p className="mt-1 text-sm leading-6 text-sage text-justify">
                   {cuisine.description}
                 </p>
                 {cuisine.whereToEat ? (

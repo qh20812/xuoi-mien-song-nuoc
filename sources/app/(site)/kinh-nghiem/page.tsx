@@ -47,7 +47,7 @@ export default async function ExperienceListingPage() {
             </h1>
           </div>
           <div className="lg:col-span-4">
-            <p className="border-l-2 border-clay pl-5 text-sm leading-7 text-sage md:text-base">
+            <p className="border-l-2 border-clay pl-5 text-sm leading-7 text-sage text-justify md:text-base">
               Những ghi chú thực tế về mùa con nước, hành lý đi rừng tràm và một
               ngày ở Đất Mũi, được biên soạn từ dữ liệu cẩm nang hiện có.
             </p>

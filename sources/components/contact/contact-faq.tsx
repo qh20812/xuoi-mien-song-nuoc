@@ -51,7 +51,7 @@ export function ContactFaq({ faqs }: ContactFaqProps) {
                   className="size-4 shrink-0 text-sage transition-transform group-open:rotate-180"
                 />
               </summary>
-              <p className="max-w-[65ch] pb-5 text-sm leading-7 text-sage">
+              <p className="max-w-[65ch] pb-5 text-sm leading-7 text-sage text-justify">
                 {faq.answer}
               </p>
             </details>

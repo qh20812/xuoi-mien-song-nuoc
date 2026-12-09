@@ -15,7 +15,7 @@ export function PackingNotes({ tour }: PackingNotesProps) {
         <Backpack aria-hidden="true" className="size-5 text-clay" />
         Hành lý & chuẩn bị
       </h2>
-      <p className="mt-3 max-w-[68ch] text-sm leading-7 text-sage">
+      <p className="mt-3 max-w-[68ch] text-sm leading-7 text-sage text-justify">
         {tour.packingNotes}
       </p>
     </section>

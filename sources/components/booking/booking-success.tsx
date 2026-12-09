@@ -102,7 +102,7 @@ export function BookingSuccess({
           <h1 className="mt-4 font-display text-[clamp(2.25rem,4.8vw,4rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
             Chỗ của bạn đang được giữ
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-sage">
+          <p className="mt-4 max-w-2xl text-base leading-7 text-sage text-justify">
             Nhân viên sẽ liên hệ qua Zalo để xác nhận lịch trình,
             điểm đón và hướng dẫn đặt cọc. Đơn chỉ được xác nhận sau khi hoàn tất
             bước này.

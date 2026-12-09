@@ -151,7 +151,7 @@ export function DestinationCard({
                   {destination.name}
                 </Link>
               </h2>
-              <p className="mt-4 text-sm leading-7 text-sage md:text-base">
+              <p className="mt-4 text-sm leading-7 text-sage text-justify md:text-base">
                 {destination.shortDescription}
               </p>
 
@@ -207,7 +207,7 @@ export function DestinationCard({
         </h3>
         <p
           className={cn(
-            "mt-2 text-sm leading-6 text-sage",
+            "mt-2 text-sm leading-6 text-sage text-justify",
             variant === "compact" && "line-clamp-3",
           )}
         >

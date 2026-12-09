@@ -196,7 +196,7 @@ export default function ProgramStoryPage() {
                 <p
                   key={paragraph}
                   className={cn(
-                    "max-w-[68ch] text-base leading-[1.75] text-sage md:text-lg",
+                    "max-w-[68ch] text-base leading-[1.75] text-sage text-justify md:text-lg",
                     index === 0 && "text-ink",
                   )}
                 >
@@ -229,7 +229,7 @@ export default function ProgramStoryPage() {
             <div className="glass-thick mt-6 rounded-[28px] p-6 md:p-8">
               <div className="space-y-4">
                 {uMinh.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="text-base leading-[1.75] text-sage">
+                  <p key={paragraph} className="text-base leading-[1.75] text-sage text-justify">
                     {paragraph}
                   </p>
                 ))}
@@ -247,7 +247,7 @@ export default function ProgramStoryPage() {
             <div className="glass-thick mt-6 rounded-[28px] p-6 md:p-8">
               <div className="space-y-4">
                 {datMui.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="text-base leading-[1.75] text-sage">
+                  <p key={paragraph} className="text-base leading-[1.75] text-sage text-justify">
                     {paragraph}
                   </p>
                 ))}
@@ -281,7 +281,7 @@ export default function ProgramStoryPage() {
             <SectionHeading eyebrow={connection.eyebrow} title={connection.title} />
             <div className="mt-5 space-y-5">
               {connection.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-base leading-[1.75] text-sage">
+                <p key={paragraph} className="text-base leading-[1.75] text-sage text-justify">
                   {paragraph}
                 </p>
               ))}
@@ -333,7 +333,7 @@ export default function ProgramStoryPage() {
                 </h2>
                 <div className="mt-4 space-y-4">
                   {closing.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="text-sm leading-7 text-surface/80 md:text-base">
+                    <p key={paragraph} className="text-sm leading-7 text-surface/80 text-justify md:text-base">
                       {paragraph}
                     </p>
                   ))}

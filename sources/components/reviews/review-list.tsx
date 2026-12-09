@@ -87,7 +87,7 @@ export function ReviewList({
               <Stars rating={review.rating} />
             </div>
 
-            <p className="mt-3 line-clamp-6 text-[13px] leading-6 whitespace-pre-line text-sage">
+            <p className="mt-3 line-clamp-6 text-[13px] leading-6 whitespace-pre-line text-sage text-justify">
               {review.comment}
             </p>
 
@@ -96,7 +96,7 @@ export function ReviewList({
                 <p className="text-[11px] font-semibold tracking-[0.08em] text-sage uppercase">
                   Phản hồi từ Xuôi Miền Sông Nước
                 </p>
-                <p className="mt-1 text-[13px] leading-6 whitespace-pre-line text-ink">
+                <p className="mt-1 text-[13px] leading-6 whitespace-pre-line text-ink text-justify">
                   {review.adminReply}
                 </p>
               </div>

@@ -36,7 +36,7 @@ export function SectionHeading({
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 max-w-[62ch] text-base leading-[1.65] text-sage md:text-lg">
+        <p className="mt-4 max-w-[62ch] text-base leading-[1.65] text-sage text-justify md:text-lg">
           {description}
         </p>
       ) : null}

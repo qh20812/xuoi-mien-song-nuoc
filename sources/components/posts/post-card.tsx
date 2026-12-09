@@ -68,7 +68,7 @@ export function PostCard({ post, variant }: PostCardProps) {
                   {post.title}
                 </Link>
               </h2>
-              <p className="mt-4 text-sm leading-7 text-sage md:text-base">
+              <p className="mt-4 text-sm leading-7 text-sage text-justify md:text-base">
                 {post.excerpt}
               </p>
             </div>
@@ -97,7 +97,7 @@ export function PostCard({ post, variant }: PostCardProps) {
             {post.title}
           </Link>
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-6 text-sage">{post.excerpt}</p>
+        <p className="mt-2 flex-1 text-sm leading-6 text-sage text-justify">{post.excerpt}</p>
         <Link
           href={articleHref}
           className="mt-4 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-clay transition-colors hover:text-clay-hover"

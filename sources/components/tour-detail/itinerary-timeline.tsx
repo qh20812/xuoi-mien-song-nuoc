@@ -63,7 +63,7 @@ export function ItineraryTimeline({ tour }: ItineraryTimelineProps) {
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-ink">{item.title}</p>
-                    <p className="mt-1 text-sm leading-6 text-sage">{item.content}</p>
+                    <p className="mt-1 text-sm leading-6 text-sage text-justify">{item.content}</p>
                   </div>
                 </div>
               ))}

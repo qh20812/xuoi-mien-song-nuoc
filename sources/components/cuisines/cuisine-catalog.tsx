@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { SearchX, Utensils } from "lucide-react";
 import { CuisineCard } from "@/components/cuisines/cuisine-card";
 import type { CuisineListingData } from "@/lib/contracts/cuisine";
+import { cuisineRowLayout } from "@/lib/cuisines/layout";
 import { cn } from "@/lib/utils";
 
 type CuisineCatalogProps = {
@@ -12,20 +13,62 @@ type CuisineCatalogProps = {
 
 const CURATED = {
   lead: "laumamuminh",
-  rows: [
-    { slug: "cuacamau", span: "lg:col-span-7", variant: "wide" },
-    { slug: "hau-nuong-mo-hanh", span: "lg:col-span-5", variant: "compact" },
-    { slug: "calocnuong", span: "lg:col-span-5", variant: "compact" },
-    { slug: "ca-thoi-loi-nuong", span: "lg:col-span-7", variant: "wide" },
-    { slug: "oc-len-xao-dua", span: "lg:col-span-7", variant: "wide" },
-    { slug: "cum-num", span: "lg:col-span-5", variant: "compact" },
-    { slug: "ga-ham-xa", span: "lg:col-span-5", variant: "compact" },
-    { slug: "lau-ca-duoi", span: "lg:col-span-7", variant: "wide" },
-    { slug: "ca-ro-kho-to", span: "lg:col-span-12", variant: "wide" },
+  order: [
+    "cuacamau",
+    "hau-nuong-mo-hanh",
+    "calocnuong",
+    "cathoiloinuong",
+    "oc-len-xao-dua",
+    "cum-num",
+    "ga-ham-xa",
+    "lau-ca-duoi",
+    "ca-ro-kho-to",
   ],
 } as const;
 
-type RowVariant = "wide" | "compact";
+const SPAN_CLASS = {
+  4: "lg:col-span-4",
+  5: "lg:col-span-5",
+  7: "lg:col-span-7",
+} as const;
+
+function CuisineRows({
+  cuisines,
+  total,
+}: {
+  cuisines: CuisineListingData[];
+  total: number;
+}) {
+  if (cuisines.length === 0) return null;
+
+  if (cuisines.length === 1) {
+    return (
+      <div className="mx-auto w-full max-w-2xl">
+        <CuisineCard cuisine={cuisines[0]!} total={total} variant="wide" />
+      </div>
+    );
+  }
+
+  const layout = cuisineRowLayout(cuisines.length);
+
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      {cuisines.map((cuisine, index) => {
+        const item = layout[index]!;
+
+        return (
+          <div key={cuisine.slug} className={SPAN_CLASS[item.span]}>
+            <CuisineCard
+              cuisine={cuisine}
+              total={total}
+              variant={item.variant}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export function CuisineCatalog({ cuisines }: CuisineCatalogProps) {
   const [activeRegion, setActiveRegion] = useState("all");
@@ -67,37 +110,24 @@ export function CuisineCatalog({ cuisines }: CuisineCatalogProps) {
 
   const curated = useMemo(() => {
     if (cuisines.length === 0) {
-      return { lead: undefined, rows: [] as Array<{
-        cuisine: CuisineListingData;
-        span: string;
-        variant: RowVariant;
-      }> };
+      return {
+        lead: undefined as CuisineListingData | undefined,
+        rows: [] as CuisineListingData[],
+      };
     }
 
     const lead = bySlug.get(CURATED.lead) ?? cuisines[0]!;
-    const used = new Set<string>([lead.slug, ...CURATED.rows.map((row) => row.slug)]);
+    const used = new Set<string>([lead.slug, ...CURATED.order]);
 
-    const rows = CURATED.rows.flatMap((item) => {
-      const cuisine = bySlug.get(item.slug);
-      if (!cuisine || cuisine.slug === lead.slug) return [];
-      return [{ cuisine, span: item.span, variant: item.variant as RowVariant }];
-    });
+    const rows = [
+      ...CURATED.order.flatMap((slug) => {
+        const cuisine = bySlug.get(slug);
+        return cuisine && cuisine.slug !== lead.slug ? [cuisine] : [];
+      }),
+      ...cuisines.filter((cuisine) => !used.has(cuisine.slug)),
+    ];
 
-    // Món admin thêm mới vẫn phải xuất hiện, xếp sau các món curated.
-    const extras = cuisines
-      .filter((cuisine) => !used.has(cuisine.slug))
-      .map((cuisine, index) => ({
-        cuisine,
-        span:
-          index % 3 === 2
-            ? "lg:col-span-12"
-            : index % 2 === 0
-              ? "lg:col-span-7"
-              : "lg:col-span-5",
-        variant: (index % 3 === 2 ? "wide" : "compact") as RowVariant,
-      }));
-
-    return { lead, rows: [...rows, ...extras] };
+    return { lead, rows };
   }, [bySlug, cuisines]);
 
   function resetFilter() {
@@ -181,17 +211,7 @@ export function CuisineCatalog({ cuisines }: CuisineCatalogProps) {
             variant="lead"
           />
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {curated.rows.map((item) => (
-              <div key={item.cuisine.slug} className={item.span}>
-                <CuisineCard
-                  cuisine={item.cuisine}
-                  total={cuisines.length}
-                  variant={item.variant}
-                />
-              </div>
-            ))}
-          </div>
+          <CuisineRows cuisines={curated.rows} total={cuisines.length} />
         </div>
       ) : null}
 
@@ -203,23 +223,10 @@ export function CuisineCatalog({ cuisines }: CuisineCatalogProps) {
             variant="lead"
           />
         ) : (
-          <div
-            className={cn(
-              "grid grid-cols-1 gap-6",
-              visibleCuisines.length === 3
-                ? "md:grid-cols-3"
-                : "md:grid-cols-2",
-            )}
-          >
-            {visibleCuisines.map((cuisine) => (
-              <CuisineCard
-                key={cuisine.slug}
-                cuisine={cuisine}
-                total={cuisines.length}
-                variant={visibleCuisines.length === 3 ? "compact" : "wide"}
-              />
-            ))}
-          </div>
+          <CuisineRows
+            cuisines={visibleCuisines}
+            total={cuisines.length}
+          />
         )
       ) : null}
     </div>

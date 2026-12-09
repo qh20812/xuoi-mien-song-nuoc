@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 type TourListingCardProps = {
   tour: TourListingData;
   variant: "lead" | "wide" | "compact";
+  /** Card chiếm toàn bộ chiều rộng — dùng cho card lẻ cuối cùng. */
+  fullWidth?: boolean;
 };
 
 function seatsLabel(seats: number) {
@@ -22,7 +24,11 @@ function seatsTone(seats: number) {
   return "bg-success/10 text-success";
 }
 
-export function TourListingCard({ tour, variant }: TourListingCardProps) {
+export function TourListingCard({
+  tour,
+  variant,
+  fullWidth = false,
+}: TourListingCardProps) {
   const seats = tour.nextDeparture?.seatsRemaining ?? 0;
   const isLead = variant === "lead";
   const isWide = variant === "wide";
@@ -36,7 +42,9 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
         sizes={
           isLead
             ? "(min-width: 1024px) 55vw, 100vw"
-            : "(min-width: 1024px) 38vw, 100vw"
+            : fullWidth
+              ? "(min-width: 1024px) 88vw, 100vw"
+              : "(min-width: 1024px) 38vw, 100vw"
         }
         className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
       />
@@ -121,7 +129,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
             <p className="mt-3 font-display text-base leading-snug font-medium text-clay">
               {tour.tagline}
             </p>
-            <p className="mt-3 text-sm leading-6 text-sage md:text-base">
+            <p className="mt-3 text-sm leading-6 text-sage text-justify md:text-base">
               {tour.summary}
             </p>
 
@@ -168,7 +176,7 @@ export function TourListingCard({ tour, variant }: TourListingCardProps) {
         <p className="mt-2 font-display text-sm leading-snug font-medium text-clay">
           {tour.tagline}
         </p>
-        <p className="mt-2 text-sm leading-6 text-sage">{tour.summary}</p>
+        <p className="mt-2 text-sm leading-6 text-sage text-justify">{tour.summary}</p>
       </div>
 
       {footer}

@@ -29,7 +29,7 @@ export default async function TourListingPage() {
             <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
               Những chuyến xuôi dòng Nam Bộ
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-sage md:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-sage text-justify md:text-lg">
               Hành trình qua miệt vườn, rừng tràm ngập nước và điểm cực Nam Tổ
               quốc. Mỗi chuyến đi có lịch trình rõ ràng, giá trọn gói và đội ngũ
               điều phối trực tiếp.

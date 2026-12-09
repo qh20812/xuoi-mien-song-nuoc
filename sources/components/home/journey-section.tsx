@@ -85,7 +85,7 @@ export function JourneySection({ legs }: JourneySectionProps) {
                     <MapPin aria-hidden="true" className="size-3.5 text-clay" />
                     {leg.fromPlace} → {leg.toPlace}
                   </p>
-                  <p className="mt-3 text-sm leading-6 text-sage md:text-justified">{leg.description}</p>
+                  <p className="mt-3 text-sm leading-6 text-sage text-justify">{leg.description}</p>
                   {leg.foodNote ? (
                     <p className="mt-3 text-xs leading-5 text-sage">
                       <span className="font-semibold text-ink">Dọc đường:</span>{" "}

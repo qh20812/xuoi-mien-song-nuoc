@@ -162,7 +162,7 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
                 {cuisine.name}
               </Link>
             </h2>
-            <p className="mt-4 max-w-[62ch] text-base leading-7 text-ink md:text-lg">
+            <p className="mt-4 max-w-[62ch] text-base leading-7 text-ink text-justify md:text-lg">
               {cuisine.description}
             </p>
           </div>
@@ -206,7 +206,7 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
         </Link>
       </h3>
 
-      <p className="mt-3 flex-1 text-sm leading-6 text-sage">
+      <p className="mt-3 flex-1 text-sm leading-6 text-sage text-justify">
         {cuisine.description}
       </p>
 

@@ -14,7 +14,7 @@ export function TourOverview({ tour }: TourOverviewProps) {
         title="Hành trình trọn vẹn mạch nguồn phù sa"
         titleClassName="text-[clamp(1.75rem,3.4vw,2.5rem)]"
       />
-      <p className="mt-5 max-w-[70ch] text-base leading-7 text-sage">
+      <p className="mt-5 max-w-[70ch] text-base leading-7 text-sage text-justify">
         {tour.description}
       </p>
 

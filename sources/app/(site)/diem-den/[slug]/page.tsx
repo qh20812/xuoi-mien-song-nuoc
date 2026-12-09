@@ -108,7 +108,7 @@ export default async function DestinationDetailPage({
             {destination.name}
           </h1>
 
-          <p className="mt-5 max-w-3xl text-base leading-7 text-sage md:text-lg">
+          <p className="mt-5 max-w-3xl text-base leading-7 text-sage text-justify md:text-lg">
             {destination.description || destination.shortDescription}
           </p>
 

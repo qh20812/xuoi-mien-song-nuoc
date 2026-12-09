@@ -145,7 +145,7 @@ export function OrderLookup({ settings }: OrderLookupProps) {
           <h1 className="mt-3 font-display text-[clamp(2.25rem,4.8vw,4rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
             Kiểm tra tình trạng đơn
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-sage">
+          <p className="mt-4 max-w-2xl text-base leading-7 text-sage text-justify">
             Nhập mã đơn và số điện thoại đã dùng khi đặt chỗ để xem trạng thái,
             lịch khởi hành và yêu cầu hủy nếu đủ điều kiện.
           </p>

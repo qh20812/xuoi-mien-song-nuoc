@@ -38,7 +38,7 @@ export default async function ContactPage() {
           <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
             Gửi lời nhắn hoặc chuyện trò cùng người dẫn đường
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-sage md:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-sage text-justify md:text-lg">
             Cần hỏi về lịch trình, đơn giữ chỗ hay nhu cầu riêng của gia đình? Gửi
             lời nhắn hoặc liên hệ trực tiếp qua Zalo.
           </p>

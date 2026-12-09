@@ -139,7 +139,7 @@ export default async function CuisineDetailPage({
           <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink">
             {cuisine.name}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-sage md:text-lg">
+          <p className="mt-5 max-w-3xl text-base leading-7 text-sage text-justify md:text-lg">
             {cuisine.description}
           </p>
 

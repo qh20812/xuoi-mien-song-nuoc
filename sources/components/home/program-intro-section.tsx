@@ -58,7 +58,7 @@ export function ProgramIntroSection() {
                 key={paragraph}
                 {...revealAttrs(index + 1)}
                 className={cn(
-                  "max-w-[62ch] text-base leading-[1.7] text-sage md:text-justified md:text-lg",
+                  "max-w-[62ch] text-base leading-[1.7] text-sage text-justify md:text-lg",
                   index === 0 && "text-ink",
                 )}
               >
@@ -78,7 +78,7 @@ export function ProgramIntroSection() {
 
           <p
             {...revealAttrs(paragraphs.length + 2)}
-            className="mt-5 max-w-[62ch] text-base leading-[1.7] text-sage md:text-justified"
+            className="mt-5 max-w-[62ch] text-base leading-[1.7] text-sage text-justify"
           >
             {closing}
           </p>

@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 type TourCardProps = {
   tour: TourCardData;
   variant?: "featured" | "compact";
+  /** Card chiếm toàn bộ chiều rộng — dùng khi chỉ có một tour. */
+  fullWidth?: boolean;
 };
 
 function durationLabel(tour: TourCardData) {
@@ -20,7 +22,11 @@ function seatLabel(seats: number) {
   return `Còn ${seats} chỗ`;
 }
 
-export function TourCard({ tour, variant = "featured" }: TourCardProps) {
+export function TourCard({
+  tour,
+  variant = "featured",
+  fullWidth = false,
+}: TourCardProps) {
   const seats = tour.nextDeparture?.seatsRemaining ?? 0;
   const seatTone =
     seats === 0
@@ -55,7 +61,7 @@ export function TourCard({ tour, variant = "featured" }: TourCardProps) {
               {tour.name}
             </Link>
           </h3>
-          <p className="mt-2 line-clamp-2 text-sm leading-6 text-sage">{tour.summary}</p>
+          <p className="mt-2 line-clamp-2 text-sm leading-6 text-sage text-justify">{tour.summary}</p>
 
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-sage">
             {tour.nextDeparture ? (
@@ -111,7 +117,11 @@ export function TourCard({ tour, variant = "featured" }: TourCardProps) {
             src={tour.image.src}
             alt={tour.image.alt}
             fill
-            sizes="(min-width: 1024px) 54vw, 100vw"
+            sizes={
+              fullWidth
+                ? "(min-width: 1024px) 88vw, 100vw"
+                : "(min-width: 1024px) 54vw, 100vw"
+            }
             className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
           />
         </div>
@@ -139,7 +149,7 @@ export function TourCard({ tour, variant = "featured" }: TourCardProps) {
             {tour.name}
           </Link>
         </h3>
-        <p className="mt-3 text-sm leading-6 text-sage md:text-base">{tour.summary}</p>
+        <p className="mt-3 text-sm leading-6 text-sage text-justify md:text-base">{tour.summary}</p>
 
         {tour.highlights.length > 0 ? (
           <div className="mt-5 grid grid-cols-1 gap-2 border-t border-line/70 pt-4 text-xs text-ink sm:grid-cols-2">

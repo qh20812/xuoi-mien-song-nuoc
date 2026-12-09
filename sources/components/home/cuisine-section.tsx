@@ -64,7 +64,7 @@ export function CuisineSection({ cuisines }: CuisineSectionProps) {
                       </span>
                     ) : null}
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-sage md:text-justified">{cuisine.description}</p>
+                  <p className="mt-2 text-sm leading-6 text-sage text-justify">{cuisine.description}</p>
                   {cuisine.whereToEat ? (
                     <p className="mt-2 text-xs leading-5 text-sage">
                       <span className="font-semibold text-ink">Thử tại:</span>{" "}
