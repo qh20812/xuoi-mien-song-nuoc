@@ -1,9 +1,10 @@
 import type { NavigationItem } from "@/lib/contracts/site";
+import { routes } from "@/lib/routes";
 
 export const primaryNavigation: NavigationItem[] = [
-  { label: "Tour", href: "/tour" },
-  { label: "Điểm đến", href: "/diem-den" },
-  { label: "Ẩm thực", href: "/am-thuc" },
-  { label: "Kinh nghiệm", href: "/kinh-nghiem" },
-  { label: "Tra cứu đơn", href: "/tra-cuu-don" },
+  { label: "Tour", href: routes.tours },
+  { label: "Điểm đến", href: routes.destinations },
+  { label: "Ẩm thực", href: routes.cuisines },
+  { label: "Kinh nghiệm", href: routes.posts },
+  { label: "Tra cứu đơn", href: routes.orderLookup },
 ];

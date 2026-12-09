@@ -2,26 +2,27 @@ import Link from "next/link";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import type { SiteSettings } from "@/lib/contracts/site";
+import { routes } from "@/lib/routes";
 
 const exploreLinks = [
-  { label: "Giới thiệu chương trình Mùa 5", href: "/gioi-thieu-chuong-trinh" },
-  { label: "Tất cả tour sông nước", href: "/tour" },
+  { label: "Giới thiệu chương trình Mùa 5", href: routes.program },
+  { label: "Tất cả tour sông nước", href: routes.tours },
   { label: "Hành trình đò dọc", href: "/#hanh-trinh" },
-  { label: "Điểm đến tiêu biểu", href: "/diem-den" },
-  { label: "Ẩm thực miền Tây", href: "/am-thuc" },
-  { label: "Kinh nghiệm con nước", href: "/kinh-nghiem" },
+  { label: "Điểm đến tiêu biểu", href: routes.destinations },
+  { label: "Ẩm thực miền Tây", href: routes.cuisines },
+  { label: "Kinh nghiệm con nước", href: routes.posts },
 ];
 
 const bookingLinks = [
-  { label: "Quy trình giữ chỗ & đặt cọc", href: "/#faq" },
-  { label: "Hủy và dời lịch", href: "/#faq" },
-  { label: "Điểm đón khách", href: "/#faq" },
-  { label: "Câu hỏi thường gặp", href: "/#faq" },
+  { label: "Quy trình giữ chỗ & đặt cọc", href: routes.booking },
+  { label: "Hủy và dời lịch", href: `${routes.contact}#contact-faq` },
+  { label: "Điểm đón khách", href: routes.booking },
+  { label: "Câu hỏi thường gặp", href: `${routes.contact}#contact-faq` },
 ];
 
 const supportLinks = [
-  { label: "Tra cứu tình trạng đơn", href: "/tra-cuu-don" },
-  { label: "Liên hệ ban tiếp đón", href: "/lien-he" },
+  { label: "Tra cứu tình trạng đơn", href: routes.orderLookup },
+  { label: "Liên hệ & hỗ trợ", href: routes.contact },
 ];
 
 type SiteFooterProps = {
@@ -129,11 +130,11 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
             Nam Bộ.
           </span>
           <div className="flex flex-wrap gap-5">
-            <Link href="/dieu-khoan-su-dung" className="transition-colors hover:text-surface">
-              Điều khoản sử dụng
+            <Link href={`${routes.contact}#contact-faq`} className="transition-colors hover:text-surface">
+              Câu hỏi thường gặp
             </Link>
-            <Link href="/chinh-sach-bao-mat" className="transition-colors hover:text-surface">
-              Bảo mật thông tin
+            <Link href={routes.contact} className="transition-colors hover:text-surface">
+              Liên hệ &amp; hỗ trợ
             </Link>
           </div>
         </div>

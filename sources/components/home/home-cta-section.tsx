@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import type { ImageAsset } from "@/lib/contracts/home";
 import type { SiteSettings } from "@/lib/contracts/site";
+import { routes } from "@/lib/routes";
 
 type HomeCtaSectionProps = {
   image: ImageAsset;
@@ -40,7 +41,7 @@ export function HomeCtaSection({ image, settings }: HomeCtaSectionProps) {
 
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link
-                href="/dat-tour"
+                href={routes.booking}
                 className={buttonVariants({ variant: "site", size: "site" })}
               >
                 Đặt giữ chỗ

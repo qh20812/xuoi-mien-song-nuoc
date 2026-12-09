@@ -8,6 +8,7 @@ import { MobileNavigation } from "@/components/site/mobile-navigation";
 import { SiteNav } from "@/components/site/site-nav";
 import type { NavigationItem, SiteSettings } from "@/lib/contracts/site";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type SiteHeaderProps = {
   navigation: NavigationItem[];
@@ -53,7 +54,7 @@ export function SiteHeader({ navigation, settings }: SiteHeaderProps) {
             Zalo: {settings.zalo}
           </a>
           <Link
-            href="/dat-tour"
+            href={routes.booking}
             className={cn(
               buttonVariants({ variant: "site", size: "site-sm" }),
               "hidden sm:inline-flex lg:h-11 lg:px-6",

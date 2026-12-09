@@ -19,6 +19,7 @@ import { closingImage, heroMedia } from "@/lib/fixtures/home-media";
 import { seasonFiveStory } from "@/lib/fixtures/program-page";
 import { siteSettings } from "@/lib/fixtures/site";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Giới thiệu chương trình Mùa 5 | Xuôi Miền Sông Nước",
@@ -104,7 +105,7 @@ export default function ProgramStoryPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link
-                href="/tour"
+                href={routes.tours}
                 className={cn(
                   buttonVariants({ variant: "site", size: "site" }),
                   "ring-1 ring-white/40",
@@ -113,7 +114,7 @@ export default function ProgramStoryPage() {
                 Xem các tuyến tour
               </Link>
               <Link
-                href="/dat-tour"
+                href={routes.booking}
                 className="inline-flex min-h-12 items-center gap-2 border-b border-white/40 text-sm font-semibold text-surface transition-colors hover:border-aqua hover:text-aqua"
               >
                 Đặt giữ chỗ
@@ -176,7 +177,7 @@ export default function ProgramStoryPage() {
               </dl>
 
               <Link
-                href="/dat-tour"
+                href={routes.booking}
                 className={cn(
                   buttonVariants({ variant: "site", size: "site" }),
                   "mt-5 w-full",
@@ -340,13 +341,13 @@ export default function ProgramStoryPage() {
                 </div>
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Link
-                    href="/dat-tour"
+                    href={routes.booking}
                     className={buttonVariants({ variant: "site", size: "site" })}
                   >
                     Đặt giữ chỗ
                   </Link>
                   <Link
-                    href="/tour"
+                    href={routes.tours}
                     className="inline-flex min-h-11 items-center gap-2 border-b border-white/40 text-sm font-semibold text-surface transition-colors hover:border-aqua hover:text-aqua"
                   >
                     Xem các tuyến tour

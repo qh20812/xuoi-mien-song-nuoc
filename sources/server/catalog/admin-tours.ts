@@ -1,8 +1,8 @@
 /**
  * Sửa nội dung tour + bật/tắt bán (P4).
  *
- * Đây là phần CRUD nội dung **có tác dụng thật**: `/dat-tour` và phần lịch khởi
- * hành của `/tour/[slug]` đọc trực tiếp bảng `tours`, nên đổi tên/giá/thời lượng
+ * Đây là phần CRUD nội dung **có tác dụng thật**: `/booking` và phần lịch khởi
+ * hành của `/tours/[slug]` đọc trực tiếp bảng `tours`, nên đổi tên/giá/thời lượng
  * hay ảnh bìa ở đây là khách thấy ngay.
  *
  * Lịch trình chi tiết, gallery và các quan hệ (điểm đến/món ăn) vẫn do seed quản

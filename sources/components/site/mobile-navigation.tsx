@@ -8,6 +8,7 @@ import { Menu, MessageCircle, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import type { NavigationItem, SiteSettings } from "@/lib/contracts/site";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type MobileNavigationProps = {
   navigation: NavigationItem[];
@@ -112,7 +113,7 @@ export function MobileNavigation({
             </nav>
 
             <Link
-              href="/dat-tour"
+              href={routes.booking}
               onClick={() => setOpen(false)}
               className={cn(
                 buttonVariants({ variant: "site", size: "site" }),

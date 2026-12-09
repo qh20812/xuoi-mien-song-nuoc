@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/contracts/site";
+import { routes } from "@/lib/routes";
 
 type ContactChannelsProps = {
   settings: SiteSettings;
@@ -71,7 +72,7 @@ export function ContactChannels({ settings }: ContactChannelsProps) {
           xem trạng thái trước khi liên hệ.
         </p>
         <Link
-          href="/tra-cuu-don"
+          href={routes.orderLookup}
           className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-clay transition-colors hover:text-clay-hover"
         >
           Tra cứu đơn giữ chỗ

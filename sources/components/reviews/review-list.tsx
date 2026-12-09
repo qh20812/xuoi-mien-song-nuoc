@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { PublicReview, RatingSummary } from "@/server/reviews/public-reviews";
 import { formatDateVN } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type ReviewListProps = {
   reviews: PublicReview[];
@@ -75,7 +76,7 @@ export function ReviewList({
                     <>
                       {" · "}
                       <Link
-                        href={`/tour/${review.tourSlug}`}
+                        href={routes.tourDetail(review.tourSlug)}
                         className="font-medium text-clay underline-offset-4 hover:underline"
                       >
                         {review.tourName}

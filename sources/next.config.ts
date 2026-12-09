@@ -41,6 +41,27 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  /**
+   * Route public đã đổi từ tiếng Việt (và `/tour`) sang tiếng Anh. Giữ redirect vĩnh viễn
+   * để link đã chia sẻ/Zalo/Google index vẫn vào đúng trang. Query string được Next giữ
+   * nguyên, nên `/dat-tour?tour=...` vẫn khôi phục đúng lựa chọn ở `/booking`.
+   */
+  async redirects() {
+    return [
+      { source: "/tour", destination: "/tours", permanent: true },
+      { source: "/tour/:slug", destination: "/tours/:slug", permanent: true },
+      { source: "/diem-den", destination: "/destinations", permanent: true },
+      { source: "/diem-den/:slug", destination: "/destinations/:slug", permanent: true },
+      { source: "/am-thuc", destination: "/cuisines", permanent: true },
+      { source: "/am-thuc/:slug", destination: "/cuisines/:slug", permanent: true },
+      { source: "/kinh-nghiem", destination: "/posts", permanent: true },
+      { source: "/kinh-nghiem/:slug", destination: "/posts/:slug", permanent: true },
+      { source: "/lien-he", destination: "/contact", permanent: true },
+      { source: "/dat-tour", destination: "/booking", permanent: true },
+      { source: "/tra-cuu-don", destination: "/order-lookup", permanent: true },
+      { source: "/gioi-thieu-chuong-trinh", destination: "/program", permanent: true },
+    ];
+  },
   experimental: {
     agentUpgrade: "security",
     ...(Number.isInteger(buildCpus) && buildCpus > 0 ? { cpus: buildCpus } : {}),

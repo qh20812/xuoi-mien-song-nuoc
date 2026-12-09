@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { PublicFaqRecord } from "@/lib/contracts/faq";
+import { routes } from "@/lib/routes";
 
 type ContactFaqProps = {
   faqs: PublicFaqRecord[];
@@ -22,7 +23,7 @@ export function ContactFaq({ faqs }: ContactFaqProps) {
           </h2>
         </div>
         <Link
-          href="/tra-cuu-don"
+          href={routes.orderLookup}
           className="text-sm font-semibold text-clay transition-colors hover:text-clay-hover"
         >
           Tra cứu đơn giữ chỗ

@@ -5,6 +5,8 @@ import { buttonVariants } from "@/components/ui/button";
 import type { TourCardData } from "@/lib/contracts/home";
 import { formatLongDateVN, formatVndDisplay } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
+import { seatAvailability } from "@/lib/tours/availability";
 
 type TourCardProps = {
   tour: TourCardData;
@@ -17,23 +19,12 @@ function durationLabel(tour: TourCardData) {
   return `${tour.durationDays} ngày ${tour.durationNights} đêm`;
 }
 
-function seatLabel(seats: number) {
-  if (seats <= 0) return "Hết chỗ";
-  return `Còn ${seats} chỗ`;
-}
-
 export function TourCard({
   tour,
   variant = "featured",
   fullWidth = false,
 }: TourCardProps) {
-  const seats = tour.nextDeparture?.seatsRemaining ?? 0;
-  const seatTone =
-    seats === 0
-      ? "bg-danger/10 text-danger"
-      : seats <= 5
-        ? "bg-warning/10 text-warning"
-        : "bg-success/10 text-success";
+  const seat = seatAvailability(tour.nextDeparture);
 
   if (variant === "compact") {
     return (
@@ -46,16 +37,16 @@ export function TourCard({
             <span
               className={cn(
                 "rounded-full px-2.5 py-1 text-xs font-semibold",
-                seatTone,
+                seat.className,
               )}
             >
-              {seatLabel(seats)}
+              {seat.label}
             </span>
           </div>
 
           <h3 className="font-display text-[1.45rem] leading-tight font-semibold text-ink">
             <Link
-              href={`/tour/${tour.slug}`}
+              href={routes.tourDetail(tour.slug)}
               className="transition-colors hover:text-clay"
             >
               {tour.name}
@@ -85,7 +76,7 @@ export function TourCard({
             </span>
           </div>
           <Link
-            href={`/tour/${tour.slug}`}
+            href={routes.tourDetail(tour.slug)}
             className={buttonVariants({ variant: "site-outline", size: "site-sm" })}
           >
             Xem chi tiết
@@ -104,10 +95,10 @@ export function TourCard({
         <span
           className={cn(
             "rounded-full px-3 py-1 text-xs font-semibold",
-            seatTone,
+            seat.className,
           )}
         >
-          {seatLabel(seats)}
+          {seat.label}
         </span>
       </div>
 
@@ -143,7 +134,7 @@ export function TourCard({
 
         <h3 className="mt-3 font-display text-[1.7rem] leading-tight font-semibold text-ink">
           <Link
-            href={`/tour/${tour.slug}`}
+            href={routes.tourDetail(tour.slug)}
             className="transition-colors hover:text-clay"
           >
             {tour.name}
@@ -175,7 +166,7 @@ export function TourCard({
           <span className="ml-1 text-xs text-sage">/ khách</span>
         </div>
         <Link
-          href={`/dat-tour?tour=${tour.slug}`}
+          href={`${routes.booking}?tour=${tour.slug}`}
           className={buttonVariants({ variant: "site", size: "site" })}
         >
           Giữ chỗ ngay

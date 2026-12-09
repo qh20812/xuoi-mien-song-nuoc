@@ -4,6 +4,7 @@ import { revealAttrs } from "@/components/site/reveal";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { CuisineData } from "@/lib/contracts/home";
+import { routes } from "@/lib/routes";
 
 type CuisineSectionProps = {
   cuisines: CuisineData[];
@@ -48,7 +49,7 @@ export function CuisineSection({ cuisines }: CuisineSectionProps) {
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <h3 className="font-display text-xl font-semibold text-ink">
                       <Link
-                        href={`/am-thuc/${cuisine.slug}`}
+                        href={routes.cuisineDetail(cuisine.slug)}
                         className="inline-flex items-center gap-2 transition-colors hover:text-clay"
                       >
                         {cuisine.name}

@@ -23,6 +23,7 @@ import {
   listRelatedPosts,
   listToursForPost,
 } from "@/server/content/public-posts";
+import { routes } from "@/lib/routes";
 
 // Trang chi tiết đọc slug và dữ liệu DB; render động để DB trống vẫn build được.
 export const instant = false;
@@ -78,7 +79,7 @@ export default async function ExperienceDetailPage({
           Trang chủ
         </Link>
         <ChevronRight aria-hidden="true" className="size-3.5" />
-        <Link href="/kinh-nghiem" className="transition-colors hover:text-ink">
+        <Link href={routes.posts} className="transition-colors hover:text-ink">
           Kinh nghiệm
         </Link>
         <ChevronRight aria-hidden="true" className="size-3.5" />
@@ -170,7 +171,7 @@ export default async function ExperienceDetailPage({
                   </h2>
                 </div>
                 <Link
-                  href="/kinh-nghiem"
+                  href={routes.posts}
                   className="text-sm font-semibold text-clay transition-colors hover:text-clay-hover"
                 >
                   Xem tất cả bài viết

@@ -7,9 +7,13 @@ khu quản trị tối giản để xử lý đơn.
 > Trạng thái: storefront, form đặt giữ chỗ, tra cứu/huỷ đơn, form liên hệ, mini admin và
 > CRUD nội dung (tour, chuyến, điểm đến, bài viết, món ăn, FAQ, media, đánh giá) đều đã nối
 > backend thật (MySQL). Không còn adapter mock nào ở phía khách.
-> Tour public (`/tour`, `/tour/[slug]`), điểm đến, bài viết, món ăn và FAQ đọc từ MySQL qua
+> Tour public (`/tours`, `/tours/[slug]`), điểm đến, bài viết, món ăn và FAQ đọc từ MySQL qua
 > `server/catalog/*` / `server/content/*` và cache theo tag; brand (`site.ts`) và media
 > trang chủ vẫn là fixture.
+>
+> URL public dùng tiếng Anh (`/tours`, `/destinations`, `/cuisines`, `/posts`, `/contact`,
+> `/booking`, `/order-lookup`, `/program`); label UI vẫn tiếng Việt. Khai báo tập trung ở
+> `lib/routes.ts` — đổi route thì sửa file đó và thêm redirect trong `next.config.ts`.
 
 ## Công nghệ
 

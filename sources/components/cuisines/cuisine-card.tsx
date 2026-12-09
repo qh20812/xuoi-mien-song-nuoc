@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Images, MapPin } from "lucide-react";
 import type { CuisineListingData } from "@/lib/contracts/cuisine";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type CuisineCardProps = {
   cuisine: CuisineListingData;
@@ -71,7 +72,7 @@ function RelatedTours({ cuisine }: { cuisine: CuisineListingData }) {
       {cuisine.tourRefs.map((tour) => (
         <Link
           key={tour.code}
-          href={`/tour/${tour.slug}`}
+          href={routes.tourDetail(tour.slug)}
           title={tour.name}
           className="rounded-[8px] border border-white/40 bg-white/30 px-2 py-0.5 font-mono text-[0.65rem] text-clay transition-colors hover:border-clay/40 hover:bg-clay-soft/40"
         >
@@ -85,7 +86,7 @@ function RelatedTours({ cuisine }: { cuisine: CuisineListingData }) {
 function DetailLink({ cuisine }: { cuisine: CuisineListingData }) {
   return (
     <Link
-      href={`/am-thuc/${cuisine.slug}`}
+      href={routes.cuisineDetail(cuisine.slug)}
       className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-clay transition-colors hover:text-clay-hover"
     >
       Xem chi tiết món ăn
@@ -131,7 +132,7 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
       <article className="glass-regular group grid grid-cols-1 overflow-hidden rounded-[28px] lg:grid-cols-12">
         {cuisine.image ? (
           <Link
-            href={`/am-thuc/${cuisine.slug}`}
+            href={routes.cuisineDetail(cuisine.slug)}
             className="block lg:col-span-7"
             aria-label={`Xem ${cuisine.name}`}
           >
@@ -156,7 +157,7 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
             </div>
             <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3rem)] leading-[1.06] font-semibold text-ink">
               <Link
-                href={`/am-thuc/${cuisine.slug}`}
+                href={routes.cuisineDetail(cuisine.slug)}
                 className="transition-colors hover:text-clay"
               >
                 {cuisine.name}
@@ -185,7 +186,7 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
       <CuisineTags cuisine={cuisine} />
 
       <Link
-        href={`/am-thuc/${cuisine.slug}`}
+        href={routes.cuisineDetail(cuisine.slug)}
         className="mt-3 block overflow-hidden rounded-[18px]"
         aria-label={`Xem ${cuisine.name}`}
       >
@@ -199,7 +200,7 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
         )}
       >
         <Link
-          href={`/am-thuc/${cuisine.slug}`}
+          href={routes.cuisineDetail(cuisine.slug)}
           className="transition-colors hover:text-clay"
         >
           {cuisine.name}

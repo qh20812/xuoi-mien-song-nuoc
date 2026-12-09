@@ -5,13 +5,14 @@ import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { siteSettings } from "@/lib/fixtures/site";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 const suggestions = [
-  { label: "Tuyến tour", href: "/tour" },
-  { label: "Điểm đến", href: "/diem-den" },
-  { label: "Ẩm thực", href: "/am-thuc" },
-  { label: "Kinh nghiệm", href: "/kinh-nghiem" },
-  { label: "Liên hệ", href: "/lien-he" },
+  { label: "Tuyến tour", href: routes.tours },
+  { label: "Điểm đến", href: routes.destinations },
+  { label: "Ẩm thực", href: routes.cuisines },
+  { label: "Kinh nghiệm", href: routes.posts },
+  { label: "Liên hệ", href: routes.contact },
 ];
 
 export function NotFoundContent() {
@@ -45,7 +46,7 @@ export function NotFoundContent() {
                 Về trang chủ
               </Link>
               <Link
-                href="/tour"
+                href={routes.tours}
                 className={cn(
                   buttonVariants({ variant: "site-outline", size: "site" }),
                   "w-full sm:w-auto",

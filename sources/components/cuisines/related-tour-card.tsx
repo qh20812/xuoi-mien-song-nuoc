@@ -4,7 +4,9 @@ import type { CuisineListingData } from "@/lib/contracts/cuisine";
 import type { TourDetailData } from "@/lib/contracts/tour";
 import type { CuisineMealMatch } from "@/lib/cuisines/detail";
 import { formatLongDateVN, formatVndDisplay } from "@/lib/format";
+import { seatAvailability } from "@/lib/tours/availability";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type RelatedTourCardProps = {
   tour: TourDetailData;
@@ -12,19 +14,13 @@ type RelatedTourCardProps = {
   meal: CuisineMealMatch | null;
 };
 
-function seatsLabel(seats: number) {
-  if (seats <= 0) return "Hết chỗ";
-  if (seats <= 5) return `Còn ${seats} chỗ`;
-  return `Còn ${seats} chỗ`;
-}
-
 export function RelatedTourCard({
   tour,
   cuisine,
   meal,
 }: RelatedTourCardProps) {
   const departure = tour.departures[0] ?? null;
-  const seats = departure?.seatsRemaining ?? 0;
+  const seat = seatAvailability(departure);
   const price = departure?.priceAdult ?? tour.priceAdult;
 
   return (
@@ -36,20 +32,16 @@ export function RelatedTourCard({
         <span
           className={cn(
             "rounded-full px-2.5 py-1 text-[0.68rem] font-semibold",
-            seats === 0
-              ? "bg-danger/10 text-danger"
-              : seats <= 5
-                ? "bg-warning/10 text-warning"
-                : "bg-success/10 text-success",
+            seat.className,
           )}
         >
-          {departure ? seatsLabel(seats) : "Đang cập nhật lịch"}
+          {seat.label}
         </span>
       </div>
 
       <h3 className="mt-3 font-display text-xl leading-snug font-semibold text-ink">
         <Link
-          href={`/tour/${tour.slug}`}
+          href={routes.tourDetail(tour.slug)}
           className="transition-colors hover:text-clay"
         >
           {tour.name}
@@ -88,7 +80,7 @@ export function RelatedTourCard({
           </span>
         </div>
         <Link
-          href={`/tour/${tour.slug}`}
+          href={routes.tourDetail(tour.slug)}
           className="text-sm font-semibold text-clay transition-colors hover:text-clay-hover"
         >
           Xem tour

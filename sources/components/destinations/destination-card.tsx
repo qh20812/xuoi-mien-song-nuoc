@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Images, Sun } from "lucide-react";
 import type { DestinationListingData } from "@/lib/contracts/destination";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type DestinationCardProps = {
   destination: DestinationListingData;
@@ -70,7 +71,7 @@ function RelatedTours({ destination }: { destination: DestinationListingData }) 
       {destination.tourRefs.map((tour) => (
         <Link
           key={tour.code}
-          href={`/tour/${tour.slug}`}
+          href={routes.tourDetail(tour.slug)}
           className="rounded-[8px] border border-white/40 bg-white/30 px-2 py-0.5 font-mono text-[0.65rem] text-clay transition-colors hover:border-clay/40 hover:bg-clay-soft/40"
           title={tour.name}
         >
@@ -103,7 +104,7 @@ function DetailLink({
 }) {
   return (
     <Link
-      href={`/diem-den/${destination.slug}`}
+      href={routes.destinationDetail(destination.slug)}
       className={cn(
         "inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-clay transition-colors hover:text-clay-hover",
         className,
@@ -127,7 +128,7 @@ export function DestinationCard({
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {destination.image ? (
             <Link
-              href={`/diem-den/${destination.slug}`}
+              href={routes.destinationDetail(destination.slug)}
               className="block lg:col-span-7"
               aria-label={`Xem ${destination.name}`}
             >
@@ -145,7 +146,7 @@ export function DestinationCard({
               <DestinationTags destination={destination} />
               <h2 className="mt-4 font-display text-[clamp(1.9rem,3.4vw,2.65rem)] leading-[1.08] font-semibold text-ink">
                 <Link
-                  href={`/diem-den/${destination.slug}`}
+                  href={routes.destinationDetail(destination.slug)}
                   className="transition-colors hover:text-clay"
                 >
                   {destination.name}
@@ -184,7 +185,7 @@ export function DestinationCard({
       </div>
 
       <Link
-        href={`/diem-den/${destination.slug}`}
+        href={routes.destinationDetail(destination.slug)}
         className="mx-4 mt-3 block overflow-hidden rounded-[18px]"
         aria-label={`Xem ${destination.name}`}
       >
@@ -199,7 +200,7 @@ export function DestinationCard({
           )}
         >
           <Link
-            href={`/diem-den/${destination.slug}`}
+            href={routes.destinationDetail(destination.slug)}
             className="transition-colors hover:text-clay"
           >
             {destination.name}

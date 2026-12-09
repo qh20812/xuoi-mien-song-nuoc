@@ -7,6 +7,7 @@ import type { BookingInitialSelection } from "@/lib/contracts/booking";
 import type { SiteSettings } from "@/lib/contracts/site";
 import { listBookableTours } from "@/server/catalog/list-bookable-tours";
 import { getSiteSettings } from "@/server/settings/get-site-settings";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Đặt giữ chỗ tour",
@@ -55,7 +56,7 @@ function NoBookableSchedule({ settings }: { settings: SiteSettings }) {
             Nhắn Zalo
           </a>
           <Link
-            href="/tour"
+            href={routes.tours}
             className={buttonVariants({ variant: "site-outline", size: "site" })}
           >
             Xem danh sách tour

@@ -25,6 +25,7 @@ import {
   getPublicCuisineBySlug,
   listPublicCuisines,
 } from "@/server/content/public-cuisines";
+import { routes } from "@/lib/routes";
 
 // Trang chi tiết đọc slug; render động để DB trống vẫn build được.
 export const instant = false;
@@ -94,7 +95,7 @@ export default async function CuisineDetailPage({
           Trang chủ
         </Link>
         <ChevronRight aria-hidden="true" className="size-3.5" />
-        <Link href="/am-thuc" className="transition-colors hover:text-ink">
+        <Link href={routes.cuisines} className="transition-colors hover:text-ink">
           Ẩm thực
         </Link>
         <ChevronRight aria-hidden="true" className="size-3.5" />
@@ -248,7 +249,7 @@ export default async function CuisineDetailPage({
                   {cuisine.tourRefs.map((tour) => (
                     <Link
                       key={tour.code}
-                      href={`/tour/${tour.slug}`}
+                      href={routes.tourDetail(tour.slug)}
                       className="rounded-[8px] border border-white/40 bg-white/30 px-2 py-1 font-mono text-[0.68rem] text-clay transition-colors hover:border-clay/40"
                     >
                       {tour.code}
@@ -275,7 +276,7 @@ export default async function CuisineDetailPage({
             </a>
           ) : (
             <Link
-              href="/tour"
+              href={routes.tours}
               className={cn(
                 buttonVariants({ variant: "site", size: "site" }),
                 "mt-5 w-full",
@@ -331,7 +332,7 @@ export default async function CuisineDetailPage({
             </h2>
           </div>
           <Link
-            href="/am-thuc"
+            href={routes.cuisines}
             className="text-sm font-semibold text-clay transition-colors hover:text-clay-hover"
           >
             Xem toàn bộ ẩm thực
@@ -362,7 +363,7 @@ export default async function CuisineDetailPage({
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
             <Link
-              href={tours[0] ? `/dat-tour?tour=${tours[0].slug}` : "/tour"}
+              href={tours[0] ? `${routes.booking}?tour=${tours[0].slug}` : routes.tours}
               className={buttonVariants({ variant: "site", size: "site" })}
             >
               {tours[0] ? "Đặt giữ chỗ" : "Xem các hành trình"}

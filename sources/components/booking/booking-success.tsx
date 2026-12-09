@@ -25,6 +25,7 @@ import {
   formatVndDisplay,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type BookingSuccessProps = {
   success: BookingSuccessData;
@@ -86,7 +87,7 @@ export function BookingSuccess({
           Trang chủ
         </Link>
         <ChevronRight aria-hidden="true" className="size-3.5" />
-        <Link href="/dat-tour" className="transition-colors hover:text-ink">
+        <Link href={routes.booking} className="transition-colors hover:text-ink">
           Đặt giữ chỗ
         </Link>
         <ChevronRight aria-hidden="true" className="size-3.5" />
@@ -208,7 +209,7 @@ export function BookingSuccess({
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/tra-cuu-don"
+              href={routes.orderLookup}
               className={cn(
                 buttonVariants({ variant: "site", size: "site" }),
                 "w-full sm:w-auto",
@@ -261,7 +262,7 @@ export function BookingSuccess({
               </div>
               <h2 className="mt-2 font-display text-xl leading-tight font-semibold text-ink">
                 <Link
-                  href={`/tour/${success.tourSlug}`}
+                  href={routes.tourDetail(success.tourSlug)}
                   className="transition-colors hover:text-clay"
                 >
                   {success.tourName}

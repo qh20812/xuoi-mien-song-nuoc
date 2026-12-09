@@ -10,6 +10,7 @@ import { POST_TOPICS } from "@/lib/posts/listing";
 import { cn } from "@/lib/utils";
 import { listPublicTourSummaries } from "@/server/catalog/public-tours";
 import { listPublicPosts } from "@/server/content/public-posts";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Kinh nghiệm du lịch miền Tây",
@@ -109,7 +110,7 @@ export default async function ExperienceListingPage() {
               </span>
             </div>
             <Link
-              href="/tour"
+              href={routes.tours}
               className={cn(
                 buttonVariants({ variant: "site", size: "site-sm" }),
                 "w-full sm:w-auto",

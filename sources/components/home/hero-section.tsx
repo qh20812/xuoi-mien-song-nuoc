@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import type { HeroMedia } from "@/lib/contracts/home";
 import { seasonFiveProgram } from "@/lib/fixtures/program";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type HeroSectionProps = {
   media: HeroMedia;
@@ -44,7 +45,7 @@ export function HeroSection({ media }: HeroSectionProps) {
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link
-              href="/dat-tour"
+              href={routes.booking}
               className={cn(
                 buttonVariants({ variant: "site", size: "site" }),
                 "ring-1 ring-white/40",
@@ -61,7 +62,7 @@ export function HeroSection({ media }: HeroSectionProps) {
           </div>
 
           <Link
-            href="/gioi-thieu-chuong-trinh"
+            href={routes.program}
             className="group mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-surface transition-colors hover:text-aqua"
           >
             Đọc về chương trình {seasonFiveProgram.seasonLabel}

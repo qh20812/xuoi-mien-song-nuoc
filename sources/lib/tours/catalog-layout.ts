@@ -1,5 +1,5 @@
 /**
- * Bố cục 12 cột cho các tour phụ trong danh sách `/tour` (sau tour lead).
+ * Bố cục 12 cột cho các tour phụ trong danh sách `/tours` (sau tour lead).
  *
  * - Số chẵn: lặp lại cặp 7/5 cột.
  * - Số lẻ: thẻ cuối chiếm cả 12 cột để không chừa khoảng trống bên phải.

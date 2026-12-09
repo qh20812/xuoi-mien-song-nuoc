@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { getPublicDestinationBySlug } from "@/server/content/public-destinations";
+import { routes } from "@/lib/routes";
 
 type DestinationDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -65,7 +66,7 @@ export default async function DestinationDetailPage({
           Trang chủ
         </Link>
         <span aria-hidden="true">/</span>
-        <Link href="/diem-den" className="transition-colors hover:text-ink">
+        <Link href={routes.destinations} className="transition-colors hover:text-ink">
           Điểm đến
         </Link>
         <span aria-hidden="true">/</span>
@@ -174,7 +175,7 @@ export default async function DestinationDetailPage({
             {destination.tourRefs.map((tour) => (
               <Link
                 key={tour.code}
-                href={`/tour/${tour.slug}`}
+                href={routes.tourDetail(tour.slug)}
                 className="group flex items-start justify-between gap-4 rounded-[18px] border border-white/40 bg-white/30 p-4 transition-colors hover:border-white/70"
               >
                 <div>
@@ -195,7 +196,7 @@ export default async function DestinationDetailPage({
 
       <div className="mt-8">
         <Link
-          href="/diem-den"
+          href={routes.destinations}
           className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-clay transition-colors hover:text-clay-hover"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />

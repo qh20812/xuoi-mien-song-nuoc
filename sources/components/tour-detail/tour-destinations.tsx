@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { DestinationData } from "@/lib/contracts/home";
+import { routes } from "@/lib/routes";
 
 type TourDestinationsProps = {
   destinations: DestinationData[];
@@ -26,7 +27,7 @@ export function TourDestinations({ destinations }: TourDestinationsProps) {
         {destinations.map((destination) => (
           <Link
             key={destination.slug}
-            href={`/diem-den/${destination.slug}`}
+            href={routes.destinationDetail(destination.slug)}
             className="group flex items-start gap-4 border-t border-line py-4"
           >
             <div className="relative size-20 shrink-0 overflow-hidden rounded-[12px] border border-white/40 bg-white/30">

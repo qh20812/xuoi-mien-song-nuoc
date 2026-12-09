@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { revealAttrs } from "@/components/site/reveal";
 import { seasonFiveProgram } from "@/lib/fixtures/program";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 const { eyebrow, title, subtitle, durationLabel, paragraphs, quote, closing } =
   seasonFiveProgram;
@@ -40,7 +41,7 @@ export function ProgramIntroSection() {
             />
           </Link>
           <Link
-            href="/gioi-thieu-chuong-trinh"
+            href={routes.program}
             className="group mt-3 inline-flex items-center gap-2 text-sm font-semibold text-sage transition-colors hover:text-clay"
           >
             Đọc toàn bộ câu chuyện

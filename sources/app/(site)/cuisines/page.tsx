@@ -8,6 +8,7 @@ import { siteSettings } from "@/lib/fixtures/site";
 import { cn } from "@/lib/utils";
 import { listPublicTourDetails } from "@/server/catalog/public-tours";
 import { listPublicCuisines } from "@/server/content/public-cuisines";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Ẩm thực miền Tây",
@@ -149,7 +150,7 @@ export default async function CuisineListingPage() {
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/tour"
+                href={routes.tours}
                 className={cn(
                   buttonVariants({ variant: "site", size: "site" }),
                   "w-full sm:w-auto",
@@ -158,7 +159,7 @@ export default async function CuisineListingPage() {
                 Xem {tours.length} hành trình
               </Link>
               <Link
-                href="/tra-cuu-don"
+                href={routes.orderLookup}
                 className={cn(
                   buttonVariants({ variant: "site-outline", size: "site" }),
                   "w-full sm:w-auto",
@@ -172,7 +173,7 @@ export default async function CuisineListingPage() {
               {tours.map((tour) => (
                 <Link
                   key={tour.code}
-                  href={`/tour/${tour.slug}`}
+                  href={routes.tourDetail(tour.slug)}
                   className="rounded-[12px] border border-white/40 bg-white/30 p-3 transition-colors hover:border-clay/40"
                 >
                   <span className="block font-mono text-[0.65rem] text-clay">

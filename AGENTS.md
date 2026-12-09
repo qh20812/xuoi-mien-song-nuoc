@@ -27,7 +27,7 @@ npm test               # unit + all DB suites, --test-concurrency=1
 
 - **Public content is DB-driven.** Destinations, posts, cuisines, FAQs, tours and approved reviews come from MySQL through `server/content/*`, `server/catalog/public-tours.ts` and `server/reviews/public-reviews.ts`, cached with `"use cache"` + `cacheLife("max")` + `cacheTag` (`content:destinations|posts|cuisines|faqs|tours|reviews`). Admin actions call `updateTag` after writes. **Manual DB edits do not invalidate this cache** — use the admin UI or restart the dev server.
 - **Fixtures remain in `lib/fixtures/*`** for brand/site, home, program and home media. `tour-details.ts` and `lib/tours/listing.ts` are legacy leftovers (no current route imports them); verify before reusing.
-- **Tours are DB-driven too.** `/tour` calls `listPublicTours()`, `/tour/[slug]` calls `getPublicTourBySlug()` and builds `generateStaticParams` from `listPublicTourSlugs()`. Add/edit tours at `/admin/tours`; booking needs a real `tours` row and open `tour_departures`. Content detail routes (`/diem-den/[slug]`, `/kinh-nghiem/[slug]`, `/am-thuc/[slug]`) also build `generateStaticParams` from the DB.
+- **Tours are DB-driven too.** `/tours` calls `listPublicTours()`, `/tours/[slug]` calls `getPublicTourBySlug()` and builds `generateStaticParams` from `listPublicTourSlugs()`. Add/edit tours at `/admin/tours`; booking needs a real `tours` row and open `tour_departures`. Content detail routes (`/destinations/[slug]`, `/posts/[slug]`, `/cuisines/[slug]`) also build `generateStaticParams` from the DB. Public route names are declared once in `lib/routes.ts`; renames also need a redirect in `next.config.ts`.
 - **Every customer flow is real.** `lib/booking/submit.ts`, `lib/orders/client.ts`, `lib/contact/client.ts` and `lib/reviews/client.ts` call `/api/*` via `lib/api/client.ts`; no mock adapters remain. `apiRequest` accepts `baseUrl` and `fetchImpl` — use them to unit-test adapters in Node, whose `fetch` cannot resolve relative URLs.
 - **Prisma is confined to `server/**`.** The only `app`-side importer is `lib/auth/session.ts` (admin sessions). Do not import `@/lib/prisma` from `app/` or `components/`; add a `server/<domain>/` service instead.
 
@@ -44,7 +44,7 @@ npm test               # unit + all DB suites, --test-concurrency=1
 
 - `cacheComponents: true` and `partialPrefetching: true` are on. Route handlers must **not** export `runtime` or `dynamic` (the build fails). Request-time GETs call `await connection()` from `next/server`.
 - The admin guard is `sources/proxy.ts` (Next 16's rename of `middleware.ts`). It only matches `/admin` pages; API routes authenticate themselves via `requireAdminApi()` / `requireCapabilityApi()`. On Vercel Preview it returns 404 for `/admin` unless `ALLOW_ADMIN_ON_PREVIEW=1`.
-- Pages that read `cookies()` / `searchParams` declare `export const instant = false` (see `app/admin/layout.tsx`, `app/(site)/tour/[slug]/page.tsx`, `app/(site)/dat-tour/page.tsx`).
+- Pages that read `cookies()` / `searchParams` declare `export const instant = false` (see `app/admin/layout.tsx`, `app/(site)/tours/[slug]/page.tsx`, `app/(site)/booking/page.tsx`).
 
 ## Tests
 

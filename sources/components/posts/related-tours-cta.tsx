@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CalendarDays } from "lucide-react";
 import type { PostRelatedTour } from "@/lib/contracts/post";
 import { formatLongDateVN, formatVndDisplay } from "@/lib/format";
+import { routes } from "@/lib/routes";
 
 type RelatedToursCtaProps = {
   tours: PostRelatedTour[];
@@ -41,7 +42,7 @@ export function RelatedToursCta({ tours }: RelatedToursCtaProps) {
                 </div>
                 <h3 className="mt-1 font-display text-lg leading-snug font-semibold text-ink">
                   <Link
-                    href={`/tour/${tour.slug}`}
+                    href={routes.tourDetail(tour.slug)}
                     className="transition-colors hover:text-clay"
                   >
                     {tour.name}
@@ -69,7 +70,7 @@ export function RelatedToursCta({ tours }: RelatedToursCtaProps) {
                 </span>
               </div>
               <Link
-                href={`/tour/${tour.slug}`}
+                href={routes.tourDetail(tour.slug)}
                 className="glass-primary inline-flex min-h-11 items-center justify-center rounded-[14px] px-4 text-sm font-semibold text-contrast-on-accent transition-colors hover:bg-clay-hover"
               >
                 Xem tour

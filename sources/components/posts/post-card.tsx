@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, Clock3 } from "lucide-react";
 import type { PostListingData } from "@/lib/contracts/post";
 import { formatDateVN } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type PostCardProps = {
   post: PostListingData;
@@ -12,7 +13,7 @@ type PostCardProps = {
 
 export function PostCard({ post, variant }: PostCardProps) {
   const isLead = variant === "lead";
-  const articleHref = `/kinh-nghiem/${post.slug}`;
+  const articleHref = routes.postDetail(post.slug);
 
   const meta = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-sage">

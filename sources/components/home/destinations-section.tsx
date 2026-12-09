@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { DestinationData } from "@/lib/contracts/home";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type DestinationsSectionProps = {
   destinations: DestinationData[];
@@ -48,7 +49,7 @@ export function DestinationsSection({ destinations }: DestinationsSectionProps) 
           {destinations.slice(0, 4).map((destination, index) => (
             <Link
               key={destination.slug}
-              href={`/diem-den/${destination.slug}`}
+              href={routes.destinationDetail(destination.slug)}
               className={cn("glass-static group flex flex-col rounded-[24px] p-3 transition-transform duration-300 hover:-translate-y-0.5 md:p-4", columnClasses[index])}
             >
               <div

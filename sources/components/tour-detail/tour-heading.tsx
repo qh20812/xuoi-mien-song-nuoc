@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import type { TourDetailData } from "@/lib/contracts/tour";
 import { formatLongDateVN } from "@/lib/format";
+import { routes } from "@/lib/routes";
 
 type TourHeadingProps = {
   tour: TourDetailData;
@@ -26,7 +27,7 @@ export function TourHeading({ tour }: TourHeadingProps) {
           Trang chủ
         </Link>
         <ChevronRight aria-hidden="true" className="size-3.5" />
-        <Link href="/tour" className="transition-colors hover:text-ink">
+        <Link href={routes.tours} className="transition-colors hover:text-ink">
           Chuyến đi
         </Link>
         <ChevronRight aria-hidden="true" className="size-3.5" />

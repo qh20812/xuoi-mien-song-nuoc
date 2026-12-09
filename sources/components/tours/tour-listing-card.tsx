@@ -4,7 +4,9 @@ import { CalendarDays, Check, Clock3 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import type { TourListingData } from "@/lib/contracts/tour";
 import { formatLongDateVN, formatVndDisplay } from "@/lib/format";
+import { seatAvailability } from "@/lib/tours/availability";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type TourListingCardProps = {
   tour: TourListingData;
@@ -13,23 +15,12 @@ type TourListingCardProps = {
   fullWidth?: boolean;
 };
 
-function seatsLabel(seats: number) {
-  if (seats <= 0) return "Hết chỗ";
-  return `Còn ${seats} chỗ`;
-}
-
-function seatsTone(seats: number) {
-  if (seats <= 0) return "bg-danger/10 text-danger";
-  if (seats <= 5) return "bg-warning/10 text-warning";
-  return "bg-success/10 text-success";
-}
-
 export function TourListingCard({
   tour,
   variant,
   fullWidth = false,
 }: TourListingCardProps) {
-  const seats = tour.nextDeparture?.seatsRemaining ?? 0;
+  const seat = seatAvailability(tour.nextDeparture);
   const isLead = variant === "lead";
   const isWide = variant === "wide";
 
@@ -65,10 +56,10 @@ export function TourListingCard({
       <span
         className={cn(
           "rounded-full px-2.5 py-1 text-[0.7rem] font-semibold",
-          seatsTone(tour.nextDeparture ? seats : 0),
+          seat.className,
         )}
       >
-        {tour.nextDeparture ? seatsLabel(seats) : "Đang cập nhật lịch"}
+        {seat.label}
       </span>
     </div>
   );
@@ -97,7 +88,7 @@ export function TourListingCard({
       </div>
 
       <Link
-        href={`/tour/${tour.slug}`}
+        href={routes.tourDetail(tour.slug)}
         className={cn(
           buttonVariants({ variant: "site", size: isLead ? "site" : "site-sm" }),
           "shrink-0",
@@ -122,7 +113,7 @@ export function TourListingCard({
               Hành trình chủ lực
             </span>
             <h2 className="mt-2 font-display text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.07] font-semibold text-ink">
-              <Link href={`/tour/${tour.slug}`} className="transition-colors hover:text-clay">
+              <Link href={routes.tourDetail(tour.slug)} className="transition-colors hover:text-clay">
                 {tour.name}
               </Link>
             </h2>
@@ -146,7 +137,7 @@ export function TourListingCard({
               {footer}
               <div className="mt-3 flex justify-end">
                 <Link
-                  href={`/tour/${tour.slug}#tour-itinerary`}
+                  href={`${routes.tourDetail(tour.slug)}#tour-itinerary`}
                   className="text-xs font-semibold text-sage underline underline-offset-4 transition-colors hover:text-ink"
                 >
                   Xem lịch trình chi tiết
@@ -169,7 +160,7 @@ export function TourListingCard({
           Hành trình chọn lọc
         </span>
         <h3 className="mt-1 font-display text-xl leading-tight font-semibold text-ink md:text-2xl">
-          <Link href={`/tour/${tour.slug}`} className="transition-colors hover:text-clay">
+          <Link href={routes.tourDetail(tour.slug)} className="transition-colors hover:text-clay">
             {tour.name}
           </Link>
         </h3>

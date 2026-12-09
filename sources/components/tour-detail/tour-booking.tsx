@@ -25,6 +25,7 @@ import {
   formatVndDisplay,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
 
 type GuestCounts = {
   adults: number;
@@ -168,14 +169,14 @@ export function TourBooking({
     guestCounts.adults >= 1;
 
   const bookingHref = selectedDeparture
-    ? `/dat-tour?${new URLSearchParams({
+    ? `${routes.booking}?${new URLSearchParams({
         tour: tour.slug,
         departureId: String(selectedDeparture.id),
         adults: String(guestCounts.adults),
         children: String(guestCounts.children),
         infants: String(guestCounts.infants),
       }).toString()}`
-    : "/dat-tour";
+    : routes.booking;
 
   function changeDeparture(departureId: number, availableSeats: number) {
     setSelectedDepartureId(departureId);

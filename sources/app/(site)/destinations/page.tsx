@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import { siteSettings } from "@/lib/fixtures/site";
 import { cn } from "@/lib/utils";
 import { listPublicDestinations } from "@/server/content/public-destinations";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Điểm đến miền Tây",
@@ -101,7 +102,7 @@ export default async function DestinationListingPage() {
 
             <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">
               <Link
-                href="/tour"
+                href={routes.tours}
                 className={cn(
                   buttonVariants({ variant: "site", size: "site" }),
                   "w-full sm:w-auto",

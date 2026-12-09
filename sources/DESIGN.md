@@ -643,7 +643,7 @@ Có thể dùng `corner-shape: superellipse(1.6)` như progressive enhancement; 
 11. CTA cuối: dải ảnh lớn + panel `glass-dark` hoặc `glass-regular`; một CTA.
 12. Footer.
 
-### 9.2 Danh sách tour `/tour`
+### 9.2 Danh sách tour `/tours`
 
 - Tiêu đề ngắn + mô tả 1–2 câu.
 - Filter bar `glass-thin` trên desktop; drawer/sheet `glass-thick` trên mobile.
@@ -652,7 +652,7 @@ Có thể dùng `corner-shape: superellipse(1.6)` như progressive enhancement; 
 - Empty state: panel `glass-thin`, nút xóa filter.
 - Pagination rõ ràng; không infinite scroll im lặng.
 
-### 9.3 Chi tiết tour `/tour/[slug]`
+### 9.3 Chi tiết tour `/tours/[slug]`
 
 1. Breadcrumb trên nền trong.
 2. Tiêu đề, thời lượng, tagline; gallery với overlay `glass-ultra`.
@@ -662,7 +662,7 @@ Có thể dùng `corner-shape: superellipse(1.6)` như progressive enhancement; 
 5. Mobile: CTA sticky `glass-thin` + safe-area; không che footer.
 6. Không thanh toán, không mã giảm giá, không giỏ hàng.
 
-### 9.4 Đặt giữ chỗ `/dat-tour`
+### 9.4 Đặt giữ chỗ `/booking`
 
 1. **Chọn chuyến:** tour, ngày, số người lớn/trẻ em/em bé, tóm tắt chỗ.
 2. **Thông tin liên hệ:** họ tên, SĐT bắt buộc; email, điểm đón, ghi chú tùy chọn.
@@ -676,7 +676,7 @@ Có thể dùng `corner-shape: superellipse(1.6)` như progressive enhancement; 
 - Tổng tiền read-only; giá đổi phải báo rõ và yêu cầu xem lại.
 - Thành công: mã đơn, nút copy, hạn giữ chỗ, hướng dẫn chờ xác nhận, link tra cứu.
 
-### 9.5 Tra cứu / hủy đơn `/tra-cuu-don`
+### 9.5 Tra cứu / hủy đơn `/order-lookup`
 
 - Form `glass-thick`: mã đơn + số điện thoại, cả hai bắt buộc.
 - Kết quả: card `glass-regular`; trạng thái chip; tổng tiền; hạn giữ chỗ.
@@ -687,7 +687,7 @@ Có thể dùng `corner-shape: superellipse(1.6)` như progressive enhancement; 
 
 ### 9.6 Trang nội dung
 
-Áp dụng cho `/diem-den`, `/am-thuc`, `/kinh-nghiem`, `/lien-he`:
+Áp dụng cho `/destinations`, `/cuisines`, `/posts`, `/contact`:
 
 - Article body trên `glass-thick`, tối đa `68ch`; ảnh có thể full-bleed ra ngoài panel.
 - Giữ nhịp editorial; không bọc mọi đoạn trong card.
