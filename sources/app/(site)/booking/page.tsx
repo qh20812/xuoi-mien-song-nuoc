@@ -34,7 +34,7 @@ function positiveInteger(value: string | undefined) {
 
 function NoBookableSchedule({ settings }: { settings: SiteSettings }) {
   return (
-    <Container className="py-16 md:py-24">
+    <Container className="py-8 md:py-12">
       <div className="glass-regular mx-auto max-w-2xl rounded-[28px] p-8 text-center md:p-12">
         <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
           Đặt giữ chỗ

@@ -38,7 +38,7 @@ export async function SiteFooter({ settings }: SiteFooterProps) {
   const copyrightYear = await getCopyrightYear();
 
   return (
-    <footer className="glass-dark relative mt-8 rounded-t-[28px] border-x-0 border-b-0 border-t border-white/10 pt-16 pb-8 text-contrast-on-accent md:pt-24">
+    <footer className="glass-dark relative mt-8 rounded-t-[28px] border-x-0 border-b-0 border-t border-white/10 pt-12 pb-8 text-contrast-on-accent md:pt-16">
       <Container>
         <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4 lg:pr-10">

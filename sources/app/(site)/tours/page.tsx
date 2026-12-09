@@ -17,7 +17,7 @@ export default async function TourListingPage() {
 
   return (
     <>
-      <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
+      <Container className="pt-6 pb-10 md:pt-8 md:pb-14">
         <section className="glass-regular grid grid-cols-1 items-end gap-8 rounded-[28px] p-6 md:p-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="flex items-center gap-3">

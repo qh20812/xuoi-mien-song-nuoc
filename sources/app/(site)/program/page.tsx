@@ -92,7 +92,7 @@ export default function ProgramStoryPage() {
         />
         <div className="absolute inset-0 bg-ink/70" />
 
-        <Container className="relative flex min-h-[88svh] flex-col justify-end pb-16 pt-32 md:pb-24">
+        <Container className="relative flex min-h-[88svh] flex-col justify-end pb-10 pt-28 md:pb-14">
           <div className="max-w-4xl">
             <span className="glass-dark inline-flex rounded-full px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-surface uppercase">
               {eyebrow} · {durationLabel}
@@ -125,7 +125,7 @@ export default function ProgramStoryPage() {
         </Container>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="py-8 md:py-10">
         <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <aside className="lg:col-span-4" {...revealAttrs(0)}>
             <SectionHeading
@@ -209,7 +209,7 @@ export default function ProgramStoryPage() {
         </Container>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="py-8 md:py-10">
         <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <figure
             className="glass-regular rounded-[28px] p-2 lg:col-span-5"
@@ -241,7 +241,7 @@ export default function ProgramStoryPage() {
         </Container>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="py-8 md:py-10">
         <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:order-1 lg:col-span-7" {...revealAttrs(0)}>
             <SectionHeading eyebrow={datMui.eyebrow} title={datMui.title} />
@@ -273,7 +273,7 @@ export default function ProgramStoryPage() {
         </Container>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="py-8 md:py-10">
         <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <article
             className="glass-thick rounded-[28px] p-6 md:p-10 lg:col-span-7"
@@ -313,7 +313,7 @@ export default function ProgramStoryPage() {
         </Container>
       </section>
 
-      <section className="pb-16 md:pb-24">
+      <section className="pb-10 md:pb-14">
         <Container>
           <div className="relative isolate overflow-hidden rounded-[28px]">
             <Image

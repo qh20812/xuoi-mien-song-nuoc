@@ -26,7 +26,7 @@ export default async function ExperienceListingPage() {
 
   return (
     <>
-      <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
+      <Container className="pt-6 pb-10 md:pt-8 md:pb-14">
         <nav
           aria-label="Đường dẫn trang"
           className="flex flex-wrap items-center gap-1.5 text-xs text-sage"
@@ -75,7 +75,7 @@ export default async function ExperienceListingPage() {
         </div>
       </Container>
 
-      <section className="pb-16 lg:pb-24">
+      <section className="pb-10 lg:pb-14">
         <Container>
           <div className="glass-regular rounded-[28px] p-6 md:p-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">

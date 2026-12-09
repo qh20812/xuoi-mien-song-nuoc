@@ -52,7 +52,7 @@ export default async function CuisineListingPage() {
 
   return (
     <>
-      <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
+      <Container className="pt-6 pb-10 md:pt-8 md:pb-14">
         <nav
           aria-label="Đường dẫn trang"
           className="flex flex-wrap items-center gap-1.5 text-xs text-sage"
@@ -101,7 +101,7 @@ export default async function CuisineListingPage() {
           )}
         </div>
 
-        <section className="glass-static mt-16 rounded-[28px] p-6 md:p-9">
+        <section className="glass-static mt-10 rounded-[28px] p-6 md:p-9">
           <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
             Quy luật tự nhiên của phù sa
           </span>
@@ -129,7 +129,7 @@ export default async function CuisineListingPage() {
         </section>
       </Container>
 
-      <section className="pb-16 lg:pb-24">
+      <section className="pb-10 lg:pb-14">
         <Container>
           <div className="glass-regular grid grid-cols-1 items-start gap-10 rounded-[28px] p-6 md:p-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">

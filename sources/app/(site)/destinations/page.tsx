@@ -31,7 +31,7 @@ export default async function DestinationListingPage() {
 
   return (
     <>
-      <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
+      <Container className="pt-6 pb-10 md:pt-8 md:pb-14">
         <section className="glass-regular grid grid-cols-1 items-end gap-8 rounded-[28px] p-6 md:p-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <span className="text-xs font-semibold tracking-[0.14em] text-clay uppercase">
@@ -83,7 +83,7 @@ export default async function DestinationListingPage() {
         )}
       </Container>
 
-      <section className="pb-16 md:pb-24">
+      <section className="pb-10 md:pb-14">
         <Container>
           <div className="glass-dark grid grid-cols-1 items-center gap-8 rounded-[28px] p-6 text-contrast-on-accent md:p-10 lg:grid-cols-12">
             <div className="lg:col-span-8">

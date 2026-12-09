@@ -18,7 +18,7 @@ export default async function ContactPage() {
   const contactFaqs = await listContactFaqs();
 
   return (
-    <Container className="pt-6 pb-16 md:pt-8 md:pb-24">
+    <Container className="pt-6 pb-10 md:pt-8 md:pb-14">
       <nav
         aria-label="Đường dẫn trang"
         className="flex flex-wrap items-center gap-1.5 text-xs text-sage"
@@ -65,7 +65,7 @@ export default async function ContactPage() {
         </div>
       </div>
 
-      <div className="mt-14">
+      <div className="mt-10">
         <ContactFaq faqs={contactFaqs} />
       </div>
     </Container>
