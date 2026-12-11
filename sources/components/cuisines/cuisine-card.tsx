@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Images, MapPin } from "lucide-react";
+import { ExpandableText } from "@/components/ui/expandable-text";
 import type { CuisineListingData } from "@/lib/contracts/cuisine";
 import { cn } from "@/lib/utils";
 import { routes } from "@/lib/routes";
@@ -163,9 +164,12 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
                 {cuisine.name}
               </Link>
             </h2>
-            <p className="mt-4 max-w-[62ch] text-base leading-7 text-ink text-justify md:text-lg">
-              {cuisine.description}
-            </p>
+            <ExpandableText
+              text={cuisine.description}
+              lines={3}
+              className="mt-4"
+              textClassName="max-w-[62ch] text-base leading-7 text-ink md:text-lg"
+            />
           </div>
 
           <div className="mt-6 border-t border-white/30 pt-4">
@@ -207,9 +211,12 @@ export function CuisineCard({ cuisine, total, variant }: CuisineCardProps) {
         </Link>
       </h3>
 
-      <p className="mt-3 flex-1 text-sm leading-6 text-sage text-justify">
-        {cuisine.description}
-      </p>
+      <ExpandableText
+        text={cuisine.description}
+        lines={3}
+        className="mt-3 flex-1"
+        textClassName="text-sm leading-6 text-sage"
+      />
 
       <div className="mt-5 border-t border-white/30 pt-4">
         <WhereToEat cuisine={cuisine} />

@@ -227,6 +227,7 @@ export function toCuisineData(row: CuisineRow): CuisineData {
     description: record.description,
     whereToEat: record.whereToEat || null,
     province: record.province || null,
+    image: record.image,
   };
 }
 

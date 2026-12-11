@@ -1,4 +1,5 @@
 import { Utensils } from "lucide-react";
+import { ExpandableText } from "@/components/ui/expandable-text";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { CuisineData } from "@/lib/contracts/home";
 
@@ -39,18 +40,23 @@ export function TourCuisines({ cuisines }: TourCuisinesProps) {
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-sm leading-6 text-sage text-justify">
-                  {cuisine.description}
-                </p>
-                {cuisine.whereToEat ? (
-                  <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-sage">
-                    <Utensils
-                      aria-hidden="true"
-                      className="mt-0.5 size-3.5 shrink-0 text-clay"
-                    />
-                    {cuisine.whereToEat}
-                  </p>
-                ) : null}
+                <ExpandableText
+                  text={cuisine.description}
+                  lines={3}
+                  className="mt-1"
+                  textClassName="text-sm leading-6 text-sage"
+                  extra={
+                    cuisine.whereToEat ? (
+                      <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-sage">
+                        <Utensils
+                          aria-hidden="true"
+                          className="mt-0.5 size-3.5 shrink-0 text-clay"
+                        />
+                        {cuisine.whereToEat}
+                      </p>
+                    ) : null
+                  }
+                />
               </div>
             </div>
           </article>

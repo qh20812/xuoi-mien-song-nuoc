@@ -1,6 +1,7 @@
 import { MapPin } from "lucide-react";
 import { revealAttrs } from "@/components/site/reveal";
 import { Container } from "@/components/ui/container";
+import { ExpandableText } from "@/components/ui/expandable-text";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { JourneyLegData } from "@/lib/contracts/home";
 import { cn } from "@/lib/utils";
@@ -85,7 +86,12 @@ export function JourneySection({ legs }: JourneySectionProps) {
                     <MapPin aria-hidden="true" className="size-3.5 text-clay" />
                     {leg.fromPlace} → {leg.toPlace}
                   </p>
-                  <p className="mt-3 text-sm leading-6 text-sage text-justify">{leg.description}</p>
+                  <ExpandableText
+                    text={leg.description}
+                    lines={3}
+                    className="mt-3"
+                    textClassName="text-sm leading-6 text-sage"
+                  />
                   {leg.foodNote ? (
                     <p className="mt-3 text-xs leading-5 text-sage">
                       <span className="font-semibold text-ink">Dọc đường:</span>{" "}

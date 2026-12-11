@@ -49,6 +49,7 @@ export type CuisineData = {
   description: string;
   whereToEat: string | null;
   province: string | null;
+  image: ImageAsset | null;
 };
 
 export type FaqData = {

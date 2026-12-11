@@ -126,6 +126,7 @@ before(async () => {
       description: "Món đầu trang chủ",
       whereToEat: "Năm Căn",
       province: "Cà Mau",
+      imageUrl: IMAGE,
       sortOrder: 0,
     },
   });
@@ -204,6 +205,7 @@ test("queryHomeCuisines: giới hạn số lượng và map dữ liệu", async 
   const home = all.find((row) => row.slug === homeSlug);
   assert.equal(home?.whereToEat, "Năm Căn");
   assert.equal(home?.province, "Cà Mau");
+  assert.equal(home?.image?.src, IMAGE);
 
   assert.deepEqual(await queryHomeCuisines(0), []);
 });

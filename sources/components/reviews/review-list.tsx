@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExpandableText } from "@/components/ui/expandable-text";
 import type { PublicReview, RatingSummary } from "@/server/reviews/public-reviews";
 import { formatDateVN } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -88,9 +89,13 @@ export function ReviewList({
               <Stars rating={review.rating} />
             </div>
 
-            <p className="mt-3 line-clamp-6 text-[13px] leading-6 whitespace-pre-line text-sage text-justify">
-              {review.comment}
-            </p>
+            <ExpandableText
+              text={review.comment}
+              lines={4}
+              clampOnDesktop
+              className="mt-3"
+              textClassName="text-[13px] leading-6 whitespace-pre-line text-sage md:text-left"
+            />
 
             {review.adminReply ? (
               <div className="mt-3 rounded-[10px] border border-white/40 bg-white/35 p-3">

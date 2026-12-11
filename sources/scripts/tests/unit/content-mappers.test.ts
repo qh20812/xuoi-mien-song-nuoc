@@ -208,6 +208,7 @@ test("toCuisineData: rút gọn cho home/tour, chuỗi rỗng thành null", () =
   assert.equal(empty.description, "");
   assert.equal(empty.whereToEat, null);
   assert.equal(empty.province, null);
+  assert.equal(empty.image, null);
 
   const filled = toCuisineData({
     slug: "cua-ca-mau",
@@ -220,6 +221,8 @@ test("toCuisineData: rút gọn cho home/tour, chuỗi rỗng thành null", () =
   });
   assert.equal(filled.whereToEat, "Năm Căn");
   assert.equal(filled.province, "Cà Mau");
+  assert.equal(filled.image?.src, "/images/cua.webp");
+  assert.equal(filled.image?.alt, "Cua Cà Mau");
 });
 
 test("normalizeFaqPlacement và toPublicFaqRecord", () => {

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Images, Sun } from "lucide-react";
+import { ExpandableText } from "@/components/ui/expandable-text";
 import type { DestinationListingData } from "@/lib/contracts/destination";
 import { cn } from "@/lib/utils";
 import { routes } from "@/lib/routes";
@@ -152,9 +153,12 @@ export function DestinationCard({
                   {destination.name}
                 </Link>
               </h2>
-              <p className="mt-4 text-sm leading-7 text-sage text-justify md:text-base">
-                {destination.shortDescription}
-              </p>
+              <ExpandableText
+                text={destination.shortDescription}
+                lines={3}
+                className="mt-4"
+                textClassName="text-sm leading-7 text-sage md:text-base"
+              />
 
               <p className="mt-5 flex items-start gap-2 text-sm leading-6 text-ink">
                 <Sun
@@ -206,14 +210,18 @@ export function DestinationCard({
             {destination.name}
           </Link>
         </h3>
-        <p
-          className={cn(
-            "mt-2 text-sm leading-6 text-sage text-justify",
-            variant === "compact" && "line-clamp-3",
-          )}
-        >
-          {destination.shortDescription}
-        </p>
+        {variant === "compact" ? (
+          <p className="mt-2 line-clamp-3 text-sm leading-6 text-sage">
+            {destination.shortDescription}
+          </p>
+        ) : (
+          <ExpandableText
+            text={destination.shortDescription}
+            lines={3}
+            className="mt-2"
+            textClassName="text-sm leading-6 text-sage"
+          />
+        )}
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-white/30 pt-4">
           <RelatedTours destination={destination} />

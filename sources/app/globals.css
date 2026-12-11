@@ -199,6 +199,53 @@
 }
 
 /*
+ * Thu gọn văn bản dài trên mobile (xem components/ui/expandable-text.tsx).
+ * Chỉ bật khi trình duyệt có JS để nút "Xem thêm" hoạt động; tắt JS thì hiện
+ * đầy đủ như desktop, giống cách `[data-reveal]` xử lý fallback.
+ * Mobile: văn bản dài + nút "Xem thêm" (xem components/ui/expandable-text.tsx).
+ */
+@media (scripting: enabled) {
+  [data-expandable][data-clamp-desktop] [data-clamp] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--clamp-lines, 3);
+    overflow: hidden;
+  }
+
+  [data-expandable][data-clamp-desktop][data-expanded="true"] [data-clamp] {
+    display: block;
+    -webkit-line-clamp: none;
+    overflow: visible;
+  }
+
+  [data-expandable][data-clamp-desktop]:not([data-expanded="true"])
+    [data-expand-extra] {
+    display: none;
+  }
+}
+
+@media (scripting: enabled) and (max-width: 767px) {
+  [data-expandable]:not([data-clamp-desktop]) [data-clamp] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--clamp-lines, 3);
+    overflow: hidden;
+  }
+
+  [data-expandable]:not([data-clamp-desktop])[data-expanded="true"]
+    [data-clamp] {
+    display: block;
+    -webkit-line-clamp: none;
+    overflow: visible;
+  }
+
+  [data-expandable]:not([data-clamp-desktop]):not([data-expanded="true"])
+    [data-expand-extra] {
+    display: none;
+  }
+}
+
+/*
  * Typing một lần cho H1 hero (xem components/home/hero-title.tsx).
  * Tắt hoàn toàn khi người dùng giảm chuyển động; caret tự tắt sau khi gõ.
  */

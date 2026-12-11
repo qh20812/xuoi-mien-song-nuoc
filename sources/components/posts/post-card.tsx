@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock3 } from "lucide-react";
+import { ExpandableText } from "@/components/ui/expandable-text";
 import type { PostListingData } from "@/lib/contracts/post";
 import { formatDateVN } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -80,9 +81,12 @@ export function PostCard({ post, variant }: PostCardProps) {
                   {post.title}
                 </Link>
               </h2>
-              <p className="mt-4 text-sm leading-7 text-sage text-justify md:text-base">
-                {post.excerpt}
-              </p>
+              <ExpandableText
+                text={post.excerpt}
+                lines={3}
+                className="mt-4"
+                textClassName="text-sm leading-7 text-sage md:text-base"
+              />
             </div>
             <Link
               href={articleHref}
@@ -114,7 +118,12 @@ export function PostCard({ post, variant }: PostCardProps) {
             {post.title}
           </Link>
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-6 text-sage text-justify">{post.excerpt}</p>
+        <ExpandableText
+          text={post.excerpt}
+          lines={3}
+          className="mt-2 flex-1"
+          textClassName="text-sm leading-6 text-sage"
+        />
         <Link
           href={articleHref}
           className="mt-4 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-clay transition-colors hover:text-clay-hover"

@@ -77,7 +77,7 @@ export function DestinationsSection({ destinations }: DestinationsSectionProps) 
                     className="size-4 text-clay opacity-0 transition-[opacity,transform] group-hover:translate-x-1 group-hover:opacity-100"
                   />
                 </h3>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-sage">
+                <p className="mt-2 line-clamp-3 max-w-xl text-sm leading-6 text-sage md:line-clamp-none">
                   {destination.shortDescription}
                 </p>
               </div>
