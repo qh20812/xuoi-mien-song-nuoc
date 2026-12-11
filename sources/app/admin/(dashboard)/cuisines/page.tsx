@@ -7,7 +7,7 @@ import {
   listAdminCuisines,
   listCuisineTourOptions,
 } from "@/server/content/admin-cuisines";
-import { listMediaImageUrls } from "@/server/media/admin-media";
+import { listMediaImages } from "@/server/media/admin-media";
 import { createCuisineAction } from "./actions";
 
 export const instant = false;
@@ -33,10 +33,10 @@ export default async function AdminCuisinesPage({
   if (!admin) return <AccessDenied title="Không có quyền quản lý món ăn" />;
 
   const query = await searchParams;
-  const [cuisines, tourOptions, mediaUrls] = await Promise.all([
+  const [cuisines, tourOptions, mediaImages] = await Promise.all([
     listAdminCuisines(),
     listCuisineTourOptions(),
-    listMediaImageUrls(),
+    listMediaImages(),
   ]);
   const okMessage = query.ok ? OK_MESSAGE[query.ok] : null;
 
@@ -75,7 +75,7 @@ export default async function AdminCuisinesPage({
           <CuisineForm
             action={createCuisineAction}
             tourOptions={tourOptions}
-            mediaUrls={mediaUrls}
+            mediaImages={mediaImages}
             submitLabel="Thêm món ăn"
           />
         </div>

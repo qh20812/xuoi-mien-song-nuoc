@@ -10,7 +10,7 @@ import {
   listAdminPosts,
   listPostTourCodes,
 } from "@/server/content/admin-posts";
-import { listMediaImageUrls } from "@/server/media/admin-media";
+import { listMediaImages } from "@/server/media/admin-media";
 import { createPostAction } from "./actions";
 
 export const instant = false;
@@ -40,10 +40,10 @@ export default async function AdminPostsPage({
   if (!admin) return <AccessDenied title="Không có quyền quản lý bài viết" />;
 
   const query = await searchParams;
-  const [posts, tourCodes, mediaUrls] = await Promise.all([
+  const [posts, tourCodes, mediaImages] = await Promise.all([
     listAdminPosts(),
     listPostTourCodes(),
-    listMediaImageUrls(),
+    listMediaImages(),
   ]);
   const okMessage = query.ok ? OK_MESSAGE[query.ok] : null;
 
@@ -82,7 +82,7 @@ export default async function AdminPostsPage({
           <PostForm
             action={createPostAction}
             tourCodes={tourCodes}
-            mediaUrls={mediaUrls}
+            mediaImages={mediaImages}
             submitLabel="Thêm bài viết"
           />
         </div>

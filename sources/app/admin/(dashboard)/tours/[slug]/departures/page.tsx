@@ -1,14 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 import { AccessDenied } from "@/components/admin/access-denied";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { DepartureDateFields } from "@/components/admin/departure-date-fields";
 import { requireCapabilityPage } from "@/lib/auth/session";
 import { formatDateVN, formatVndDisplay } from "@/lib/format";
+import { addDaysToDateString, todayVN } from "@/lib/time";
 import {
   DEPARTURE_STATUS_LABEL,
   getAdminTourDepartures,
 } from "@/server/catalog/admin-departures";
+import { departureVisibility } from "@/server/catalog/departure-visibility";
 import { isAppError } from "@/server/errors";
+import { getBookingSettings } from "@/server/settings/get-booking-settings";
 import {
   createDepartureAction,
   deleteDepartureAction,
@@ -56,12 +61,25 @@ export default async function AdminTourDeparturesPage({
 
   const query = await searchParams;
 
-  const data = await getAdminTourDepartures(slug).catch((error: unknown) => {
-    if (isAppError(error) && error.status === 404) notFound();
-    throw error;
-  });
+  const [data, bookingSettings] = await Promise.all([
+    getAdminTourDepartures(slug).catch((error: unknown) => {
+      if (isAppError(error) && error.status === 404) notFound();
+      throw error;
+    }),
+    getBookingSettings(),
+  ]);
 
   const { tour, departures } = data;
+  const now = new Date();
+  const visibilityWindow = {
+    minDaysAhead: bookingSettings.minDaysAhead,
+    now,
+  };
+  const today = todayVN(now);
+  const earliestBookable = addDaysToDateString(
+    today,
+    bookingSettings.minDaysAhead,
+  );
   const okMessage = query.ok ? OK_MESSAGE[query.ok] : null;
 
   return (
@@ -106,31 +124,23 @@ export default async function AdminTourDeparturesPage({
         </h2>
         <p className="mt-1 text-[12px] text-sage">
           Mỗi tour chỉ có một chuyến cho mỗi ngày. Bỏ trống giá nếu muốn dùng giá
-          cơ bản của tour.
+          cơ bản của tour.{" "}
+          {bookingSettings.minDaysAhead > 0
+            ? `Khách chỉ thấy chuyến cách hôm nay ít nhất ${bookingSettings.minDaysAhead} ngày (từ ${formatDateVN(earliestBookable)}).`
+            : "Khách có thể đặt chuyến trong ngày."}
         </p>
 
         <form action={createDepartureAction} className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
           <input type="hidden" name="tourSlug" value={tour.slug} />
 
-          <div className="col-span-1 flex flex-col gap-1.5">
-            <label htmlFor="new-departureDate" className={labelClass}>
-              Khởi hành *
-            </label>
-            <input
-              id="new-departureDate"
-              name="departureDate"
-              type="date"
-              required
-              className={fieldClass}
-            />
-          </div>
-
-          <div className="col-span-1 flex flex-col gap-1.5">
-            <label htmlFor="new-returnDate" className={labelClass}>
-              Ngày về
-            </label>
-            <input id="new-returnDate" name="returnDate" type="date" className={fieldClass} />
-          </div>
+          <DepartureDateFields
+            departureId="new-departureDate"
+            returnId="new-returnDate"
+            durationDays={tour.durationDays}
+            minDate={today}
+            minDaysAhead={bookingSettings.minDaysAhead}
+            requiredDeparture
+          />
 
           <div className="col-span-1 flex flex-col gap-1.5">
             <label htmlFor="new-capacityTotal" className={labelClass}>
@@ -256,6 +266,16 @@ export default async function AdminTourDeparturesPage({
             <tbody>
               {departures.map((departure) => {
                 const statusLabel = DEPARTURE_STATUS_LABEL[departure.status];
+                const visibility = departureVisibility(
+                  {
+                    status: departure.status,
+                    departureDate: departure.departureDate,
+                    seatsTaken: departure.seatsTaken,
+                    capacityTotal: departure.capacityTotal,
+                  },
+                  tour.status,
+                  visibilityWindow,
+                );
 
                 return (
                   <tr key={departure.id} className="border-b border-white/30 align-top last:border-b-0">
@@ -285,6 +305,20 @@ export default async function AdminTourDeparturesPage({
                         className={`inline-flex rounded-full px-2.5 py-1 text-[12px] font-medium ${STATUS_BADGE[departure.status]}`}
                       >
                         {statusLabel}
+                      </span>
+                      <span
+                        className={`mt-1.5 flex items-start gap-1 text-[11px] leading-4 ${
+                          visibility.visible ? "text-success" : "text-warning"
+                        }`}
+                      >
+                        {visibility.visible ? (
+                          <Eye aria-hidden="true" className="mt-0.5 size-3 shrink-0" />
+                        ) : (
+                          <EyeOff aria-hidden="true" className="mt-0.5 size-3 shrink-0" />
+                        )}
+                        {visibility.visible
+                          ? "Hiển thị công khai"
+                          : `Không hiển thị: ${visibility.reason}`}
                       </span>
                     </td>
 
@@ -386,38 +420,24 @@ export default async function AdminTourDeparturesPage({
                             <input type="hidden" name="tourSlug" value={tour.slug} />
                             <input type="hidden" name="departureId" value={departure.id} />
 
-                            <div className="col-span-1 flex flex-col gap-1">
-                              <label
-                                htmlFor={`date-${departure.id}`}
-                                className="text-[11px] font-semibold text-sage"
-                              >
-                                Khởi hành
-                              </label>
-                              <input
-                                id={`date-${departure.id}`}
-                                name="departureDate"
-                                type="date"
-                                required
-                                defaultValue={departure.departureDate}
-                                className={fieldClass}
-                              />
-                            </div>
-
-                            <div className="col-span-1 flex flex-col gap-1">
-                              <label
-                                htmlFor={`return-${departure.id}`}
-                                className="text-[11px] font-semibold text-sage"
-                              >
-                                Ngày về
-                              </label>
-                              <input
-                                id={`return-${departure.id}`}
-                                name="returnDate"
-                                type="date"
-                                defaultValue={departure.returnDate ?? ""}
-                                className={fieldClass}
-                              />
-                            </div>
+                            <DepartureDateFields
+                              departureId={`date-${departure.id}`}
+                              returnId={`return-${departure.id}`}
+                              defaultDeparture={departure.departureDate}
+                              defaultReturn={departure.returnDate ?? ""}
+                              durationDays={tour.durationDays}
+                              minDate={today}
+                              departureMinDate={
+                                departure.departureDate < today
+                                  ? departure.departureDate
+                                  : today
+                              }
+                              minDaysAhead={bookingSettings.minDaysAhead}
+                              requiredDeparture
+                              hint={null}
+                              className="gap-1"
+                              labelClassName="text-[11px] font-semibold text-sage"
+                            />
 
                             <div className="col-span-1 flex flex-col gap-1">
                               <label

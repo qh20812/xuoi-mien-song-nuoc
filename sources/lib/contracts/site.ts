@@ -12,6 +12,8 @@ export type SiteSettings = {
     holdHours: number;
     cancelCutoffDays: number;
     maxGuestsPerOrder: number;
+    /** Số ngày tối thiểu phải đặt trước ngày khởi hành. */
+    minDaysAhead: number;
   };
 };
 

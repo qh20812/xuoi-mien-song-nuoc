@@ -43,8 +43,12 @@ function NoBookableSchedule({ settings }: { settings: SiteSettings }) {
           Chưa có lịch khởi hành đang mở
         </h1>
         <p className="mt-4 text-sm leading-6 text-sage md:text-base">
-          Các chuyến gần nhất đã đóng hoặc hết chỗ. Liên hệ Zalo để được xếp chuyến
-          phù hợp, hoặc xem lại danh sách tour đang mở bán.
+          Các chuyến gần nhất đã đóng, hết chỗ hoặc quá sát ngày khởi hành.{" "}
+          {settings.booking.minDaysAhead > 0
+            ? `Cần đặt trước ít nhất ${settings.booking.minDaysAhead} ngày.`
+            : "Có thể đặt chuyến trong ngày."}{" "}
+          Liên hệ Zalo để được xếp chuyến phù hợp, hoặc xem lại danh sách tour đang
+          mở bán.
         </p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <a

@@ -9,7 +9,7 @@ import {
   listPostTourCodes,
 } from "@/server/content/admin-posts";
 import { isAppError } from "@/server/errors";
-import { listMediaImageUrls } from "@/server/media/admin-media";
+import { listMediaImages } from "@/server/media/admin-media";
 import { deletePostAction, updatePostAction } from "../actions";
 
 export const instant = false;
@@ -45,9 +45,9 @@ export default async function AdminPostEditPage({
   });
 
   const query = await searchParams;
-  const [tourCodes, mediaUrls] = await Promise.all([
+  const [tourCodes, mediaImages] = await Promise.all([
     listPostTourCodes(),
-    listMediaImageUrls(),
+    listMediaImages(),
   ]);
   const okMessage = query.ok ? OK_MESSAGE[query.ok] : null;
 
@@ -91,7 +91,7 @@ export default async function AdminPostEditPage({
           action={updatePostAction}
           post={post}
           tourCodes={tourCodes}
-          mediaUrls={mediaUrls}
+          mediaImages={mediaImages}
           submitLabel="Lưu thay đổi"
         />
       </section>

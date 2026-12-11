@@ -2,9 +2,13 @@ import Link from "next/link";
 import { AccessDenied } from "@/components/admin/access-denied";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { TourDraftForm } from "@/components/admin/tour-draft-form";
+import { FirstDepartureFields } from "@/components/admin/first-departure-fields";
+import { MediaPickerField } from "@/components/admin/media-picker-field";
 import { requireCapabilityPage } from "@/lib/auth/session";
 import { makeTourDraftKey } from "@/lib/admin/tour-draft";
-import { listMediaImageUrls } from "@/server/media/admin-media";
+import { todayVN } from "@/lib/time";
+import { listMediaImages } from "@/server/media/admin-media";
+import { getBookingSettings } from "@/server/settings/get-booking-settings";
 import { createTourAction } from "../actions";
 
 export const instant = false;
@@ -31,9 +35,10 @@ export default async function AdminTourCreatePage({
   const admin = await requireCapabilityPage("catalog:write", "/admin/tours/new");
   if (!admin) return <AccessDenied />;
 
-  const [query, mediaUrls] = await Promise.all([
+  const [query, mediaImages, bookingSettings] = await Promise.all([
     searchParams,
-    listMediaImageUrls(),
+    listMediaImages(),
+    getBookingSettings(),
   ]);
 
   return (
@@ -45,7 +50,7 @@ export default async function AdminTourCreatePage({
           { label: "Tạo tour" },
         ]}
         title="Tạo tour mới"
-        description="Tour mới mặc định là Nháp. Sau khi lưu, thêm chuyến khởi hành rồi mới chuyển sang Đang bán."
+        description="Tour mới mặc định là Nháp. Có thể nhập chuyến khởi hành đầu tiên ngay trong form; nếu bỏ trống, thêm sau ở Quản lý chuyến trước khi mở bán."
         actions={
           <Link href="/admin/tours" className={ghostButtonClass}>
             Về danh sách
@@ -198,25 +203,29 @@ export default async function AdminTourCreatePage({
         </fieldset>
 
         <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
+          <legend className="text-[15px] font-semibold text-ink">
+            Chuyến khởi hành đầu tiên (không bắt buộc)
+          </legend>
+          <p className="text-[12px] leading-5 text-sage">
+            Điền ngày nếu muốn mở bán ngay chuyến đầu tiên. Bỏ trống cả khối để
+            thêm sau ở “Quản lý chuyến”. Ngày về được gợi ý = ngày đi + (số ngày
+            − 1).
+          </p>
+          <FirstDepartureFields
+            minDate={todayVN()}
+            minDaysAhead={bookingSettings.minDaysAhead}
+          />
+        </fieldset>
+
+        <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">Ảnh bìa</legend>
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="coverImageUrl" className={labelClass}>
-              Đường dẫn ảnh
-            </label>
-            <input
-              id="coverImageUrl"
-              name="coverImageUrl"
-              list="create-tour-media-urls"
-              maxLength={500}
-              placeholder="/images/23-xuong-may-tren-kenh-phu-sa.webp"
-              className={fieldClass}
-            />
-            <datalist id="create-tour-media-urls">
-              {mediaUrls.map((url) => (
-                <option key={url} value={url} />
-              ))}
-            </datalist>
-          </div>
+          <MediaPickerField
+            id="coverImageUrl"
+            name="coverImageUrl"
+            label="Ảnh bìa"
+            images={mediaImages}
+            previewAlt="Ảnh bìa tour"
+          />
         </fieldset>
 
         <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
@@ -251,15 +260,13 @@ export default async function AdminTourCreatePage({
               <textarea id="gallery" name="gallery" rows={5} className={textareaClass} />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="ogImageUrl" className={labelClass}>
-                Ảnh OG (mặc định dùng ảnh bìa)
-              </label>
-              <input
+              <MediaPickerField
                 id="ogImageUrl"
                 name="ogImageUrl"
-                maxLength={500}
-                list="create-tour-media-urls"
-                className={fieldClass}
+                label="Ảnh OG (mặc định dùng ảnh bìa)"
+                images={mediaImages}
+                previewAlt="Ảnh chia sẻ mạng xã hội"
+                hint="Để trống để dùng ảnh bìa. Hỗ trợ /images/… hoặc URL Cloudinary."
               />
             </div>
           </div>

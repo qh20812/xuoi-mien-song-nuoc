@@ -26,7 +26,7 @@ const IMG = {
   xuongMay: "/images/23-xuong-may-tren-kenh-phu-sa.webp",
 };
 
-const arrivalPoint = "Trung tâm Quận 1 hoặc Bến xe Miền Tây";
+const arrivalPoint = "Trung tâm Quận 1";
 
 export const tourDetails: TourDetailData[] = [
   {

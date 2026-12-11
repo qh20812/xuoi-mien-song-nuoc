@@ -9,7 +9,7 @@ import {
   listAdminDestinations,
   listTourOptions,
 } from "@/server/content/admin-destinations";
-import { listMediaImageUrls } from "@/server/media/admin-media";
+import { listMediaImages } from "@/server/media/admin-media";
 import { createDestinationAction } from "./actions";
 
 export const instant = false;
@@ -35,10 +35,10 @@ export default async function AdminDestinationsPage({
   if (!admin) return <AccessDenied title="Không có quyền quản lý điểm đến" />;
 
   const query = await searchParams;
-  const [destinations, tourOptions, mediaUrls] = await Promise.all([
+  const [destinations, tourOptions, mediaImages] = await Promise.all([
     listAdminDestinations(),
     listTourOptions(),
-    listMediaImageUrls(),
+    listMediaImages(),
   ]);
   const okMessage = query.ok ? OK_MESSAGE[query.ok] : null;
 
@@ -77,7 +77,7 @@ export default async function AdminDestinationsPage({
           <DestinationForm
             action={createDestinationAction}
             tourOptions={tourOptions}
-            mediaUrls={mediaUrls}
+            mediaImages={mediaImages}
             submitLabel="Thêm điểm đến"
           />
         </div>

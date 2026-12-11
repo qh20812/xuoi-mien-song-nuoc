@@ -5,13 +5,15 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireCapabilityAction } from "@/lib/auth/session";
 import { CONTENT_CACHE_TAGS } from "@/lib/content/cache-tags";
+import { readFirstDeparture } from "@/lib/admin/tour-first-departure";
+import { createDeparture } from "@/server/catalog/admin-departures";
 import {
   createTour,
   deleteTour,
   isAdminTourStatus,
   type TourCreateInput,
 } from "@/server/catalog/admin-tours";
-import { isAppError } from "@/server/errors";
+import { AppError, isAppError } from "@/server/errors";
 
 const money = (label: string) =>
   z.coerce
@@ -88,8 +90,14 @@ function gallery(value: FormDataEntryValue | null): { url: string; alt: string }
 
 function message(error: unknown): string {
   if (isAppError(error)) return error.message;
-  if (error instanceof z.ZodError) return error.issues[0]?.message ?? "Dữ liệu không hợp lệ";
+  if (error instanceof z.ZodError) {
+    return error.issues[0]?.message ?? "Dữ liệu không hợp lệ";
+  }
   return "Không lưu được, vui lòng thử lại";
+}
+
+function formText(value: FormDataEntryValue | null): string {
+  return typeof value === "string" ? value : "";
 }
 
 export async function createTourAction(formData: FormData) {
@@ -129,9 +137,46 @@ export async function createTourAction(formData: FormData) {
       status: parsed.status,
     };
 
-    await createTour(input, admin.id);
+    const firstDeparture = readFirstDeparture({
+      departureDate: formText(formData.get("departureDate")),
+      returnDate: formText(formData.get("returnDate")),
+      capacityTotal: formText(formData.get("capacityTotal")),
+    });
+    if (!firstDeparture.ok) {
+      throw new AppError("INVALID_DEPARTURE", firstDeparture.message, 400);
+    }
+
+    const tour = await createTour(input, admin.id);
+
+    let ok = "created";
+    let departureError: unknown = null;
+
+    if (firstDeparture.value) {
+      try {
+        await createDeparture(
+          tour.slug,
+          {
+            ...firstDeparture.value,
+            priceAdult: null,
+            priceChild: null,
+            holidaySurcharge: 0,
+            meetingPoint: null,
+            note: null,
+          },
+          admin.id,
+        );
+        ok = "created-departure";
+      } catch (error) {
+        // Tour đã tạo; chuyến đầu tiên là tuỳ chọn nên báo lỗi để admin thêm lại
+        // thay vì rollback cả tour.
+        departureError = error;
+      }
+    }
+
     updateTag(CONTENT_CACHE_TAGS.tours);
-    target = `/admin/tours/${encodeURIComponent(parsed.slug)}?ok=created`;
+    target = departureError
+      ? `/admin/tours/${encodeURIComponent(tour.slug)}?ok=created&error=${encodeURIComponent(message(departureError))}`
+      : `/admin/tours/${encodeURIComponent(tour.slug)}?ok=${ok}`;
   } catch (error) {
     target = `/admin/tours/new?error=${encodeURIComponent(message(error))}`;
   }

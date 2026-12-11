@@ -15,5 +15,6 @@ export const siteSettings: SiteSettings = {
     holdHours: 24,
     cancelCutoffDays: 3,
     maxGuestsPerOrder: 20,
+    minDaysAhead: 3,
   },
 };

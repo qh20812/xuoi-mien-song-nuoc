@@ -9,6 +9,7 @@ import {
   getYouTubeWatchUrl,
 } from "@/lib/media/youtube";
 import { useModalFocus } from "@/components/admin/use-modal-focus";
+import { CopyUrlButton } from "@/components/admin/copy-url-button";
 
 type MediaPreviewDialogProps = {
   item: AdminMediaRow;
@@ -188,6 +189,11 @@ export function MediaPreviewDialog({ item, onClose }: MediaPreviewDialogProps) {
           </dl>
 
           <div className="mt-5 flex flex-wrap gap-3 border-t border-white/30 pt-4">
+            <CopyUrlButton
+              url={item.url}
+              title={title}
+              className="min-h-10 gap-2 rounded-[12px] px-3 text-[12px]"
+            />
             {item.type === "image" && image ? (
               <a
                 href={image.src}

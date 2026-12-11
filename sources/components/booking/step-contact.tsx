@@ -186,7 +186,6 @@ export function StepContact({
                 >
                   <option value="">Chọn điểm đón</option>
                   <option value="Trung tâm Quận 1">Trung tâm Quận 1</option>
-                  <option value="Bến xe Miền Tây">Bến xe Miền Tây</option>
                 </select>
                 <ChevronDown
                   aria-hidden="true"

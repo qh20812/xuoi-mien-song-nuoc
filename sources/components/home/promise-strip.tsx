@@ -6,7 +6,7 @@ const promises = [
     icon: BusFront,
     title: "Đón tại TP.HCM",
     description:
-      "Trung tâm Quận 1 và Bến xe Miền Tây, khởi hành đúng lịch trình đã xác nhận.",
+      "Trung tâm Quận 1, khởi hành đúng lịch trình đã xác nhận.",
   },
   {
     icon: Clock3,

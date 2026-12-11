@@ -31,7 +31,7 @@ const {
   uniqueSuffix,
 } = await import("@/scripts/tests/helpers/factories");
 
-const { createMedia, deleteMedia, listAdminMedia, listMediaImageUrls, updateMedia } =
+const { createMedia, deleteMedia, listAdminMedia, listMediaImages, listMediaImageUrls, updateMedia } =
   await import("@/server/media/admin-media");
 const {
   deleteReview,
@@ -160,6 +160,11 @@ test("media: tạo/sửa/xoá, chuẩn hoá tags và validate loại + URL", asy
   const urls = await listMediaImageUrls();
   assert.ok(urls.includes(url), "ảnh đang dùng phải có trong datalist ảnh bìa");
 
+  const library = await listMediaImages();
+  const libraryItem = library.find((item) => item.url === url);
+  assert.equal(libraryItem?.title, "QA CRUD ảnh");
+  assert.equal(libraryItem?.thumbnailUrl, null, "media nhập tay không có thumbnail");
+
   const updated = await updateMedia(
     created.id,
     mediaInput({ url, title: "QA CRUD sửa", tags: [" mới "], isActive: false }),
@@ -172,6 +177,11 @@ test("media: tạo/sửa/xoá, chuẩn hoá tags và validate loại + URL", asy
     (await listMediaImageUrls()).includes(url),
     false,
     "ảnh đã tắt không được gợi ý làm ảnh bìa",
+  );
+  assert.equal(
+    (await listMediaImages()).some((item) => item.url === url),
+    false,
+    "ảnh đã tắt không xuất hiện trong picker",
   );
 
   await assert.rejects(

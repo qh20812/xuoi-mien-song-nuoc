@@ -310,7 +310,7 @@ export function TourBooking({
                       {formatLongDateVN(departure.date)}
                     </span>
                     <span className="block text-[0.7rem] text-sage">
-                      Đón tại Quận 1 / Bến xe Miền Tây
+                      Đón tại Quận 1
                     </span>
                   </span>
                 </span>

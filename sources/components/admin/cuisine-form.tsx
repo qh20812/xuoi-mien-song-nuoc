@@ -2,12 +2,14 @@ import type {
   AdminCuisineRow,
   CuisineTourOption,
 } from "@/server/content/admin-cuisines";
+import { MediaPickerField } from "@/components/admin/media-picker-field";
+import type { MediaImageOption } from "@/lib/contracts/media";
 
 type CuisineFormProps = {
   action: (formData: FormData) => void | Promise<void>;
   cuisine?: AdminCuisineRow;
   tourOptions: CuisineTourOption[];
-  mediaUrls: string[];
+  mediaImages: MediaImageOption[];
   submitLabel: string;
 };
 
@@ -23,7 +25,7 @@ export function CuisineForm({
   action,
   cuisine,
   tourOptions,
-  mediaUrls,
+  mediaImages,
   submitLabel,
 }: CuisineFormProps) {
   const isEdit = Boolean(cuisine);
@@ -124,23 +126,15 @@ export function CuisineForm({
           />
         </div>
 
-        <div className="flex flex-col gap-1.5 md:col-span-2">
-          <label htmlFor="cuisine-image" className={labelClass}>
-            Ảnh món (/images/…)
-          </label>
-          <input
+        <div className="md:col-span-2">
+          <MediaPickerField
             id="cuisine-image"
             name="imageUrl"
-            list="cuisine-media-images"
-            maxLength={500}
+            label="Ảnh món"
             defaultValue={cuisine?.imageUrl ?? ""}
-            className={fieldClass}
+            images={mediaImages}
+            previewAlt={cuisine?.name ?? "Ảnh món ăn"}
           />
-          <datalist id="cuisine-media-images">
-            {mediaUrls.map((url) => (
-              <option key={url} value={url} />
-            ))}
-          </datalist>
         </div>
       </div>
 

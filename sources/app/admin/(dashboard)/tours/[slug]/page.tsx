@@ -1,10 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AlertTriangle } from "lucide-react";
 import { AccessDenied } from "@/components/admin/access-denied";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { TourDraftCleaner } from "@/components/admin/tour-draft-cleaner";
 import { TourDraftForm } from "@/components/admin/tour-draft-form";
+import { MediaPickerField } from "@/components/admin/media-picker-field";
 import { requireCapabilityPage } from "@/lib/auth/session";
 import { makeTourDraftKey } from "@/lib/admin/tour-draft";
 import { formatVndDisplay } from "@/lib/format";
@@ -12,8 +13,11 @@ import {
   TOUR_STATUS_LABEL,
   getAdminTour,
 } from "@/server/catalog/admin-tours";
+import { getAdminTourDepartures } from "@/server/catalog/admin-departures";
+import { departureVisibility } from "@/server/catalog/departure-visibility";
 import { isAppError } from "@/server/errors";
-import { listMediaImageUrls } from "@/server/media/admin-media";
+import { listMediaImages } from "@/server/media/admin-media";
+import { getBookingSettings } from "@/server/settings/get-booking-settings";
 import { deleteTourAction } from "../actions";
 import { setTourStatusAction, updateTourContentAction } from "./actions";
 
@@ -25,6 +29,7 @@ export const metadata = {
 
 const OK_MESSAGE: Record<string, string> = {
   created: "Đã tạo tour. Hãy thêm chuyến khởi hành trước khi mở bán.",
+  "created-departure": "Đã tạo tour và chuyến khởi hành đầu tiên.",
   saved: "Đã lưu nội dung tour.",
   status: "Đã đổi trạng thái bán.",
 };
@@ -57,10 +62,31 @@ export default async function AdminTourEditPage({
     throw error;
   });
 
-  const mediaUrls = await listMediaImageUrls();
+  const mediaImages = await listMediaImages();
+  const [departureData, bookingSettings] = await Promise.all([
+    getAdminTourDepartures(slug),
+    getBookingSettings(),
+  ]);
+  const now = new Date();
+  const visibilityWindow = {
+    minDaysAhead: bookingSettings.minDaysAhead,
+    now,
+  };
+  const publicDepartureCount = departureData.departures.filter((departure) =>
+    departureVisibility(
+      {
+        status: departure.status,
+        departureDate: departure.departureDate,
+        seatsTaken: departure.seatsTaken,
+        capacityTotal: departure.capacityTotal,
+      },
+      tour.status,
+      visibilityWindow,
+    ).visible,
+  ).length;
   const okMessage = query.ok ? OK_MESSAGE[query.ok] : null;
   const draftKeys =
-    query.ok === "created"
+    query.ok === "created" || query.ok === "created-departure"
       ? [
           makeTourDraftKey("create", admin.id),
           makeTourDraftKey("edit", admin.id, tour.slug),
@@ -78,7 +104,7 @@ export default async function AdminTourEditPage({
           { label: tour.code },
         ]}
         title={tour.name}
-        description={`${tour.code} · ${TOUR_STATUS_LABEL[tour.status]} · ${tour.departureCount} chuyến · giá cơ bản ${formatVndDisplay(tour.basePriceAdult)}`}
+        description={`${tour.code} · ${TOUR_STATUS_LABEL[tour.status]} · ${tour.departureCount} chuyến (${publicDepartureCount} hiển thị) · giá cơ bản ${formatVndDisplay(tour.basePriceAdult)}`}
         actions={
           <Link href={`/admin/tours/${tour.slug}/departures`} className={ghostButtonClass}>
             Quản lý chuyến
@@ -129,6 +155,35 @@ export default async function AdminTourEditPage({
           Chỉ tour “Đang bán” mới hiện cho khách đặt.
         </span>
       </div>
+
+      {tour.status !== "published" ? (
+        <div className="flex items-start gap-2.5 rounded-[16px] border border-warning/30 bg-warning/10 p-4 text-[13px] leading-6 text-warning">
+          <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <p>
+            Tour đang “{TOUR_STATUS_LABEL[tour.status]}” nên khách không thấy tour
+            và các chuyến trên website. Chuyển sang “Đang bán” ở thanh trạng thái
+            phía trên để mở bán.
+          </p>
+        </div>
+      ) : publicDepartureCount === 0 ? (
+        <div className="flex items-start gap-2.5 rounded-[16px] border border-warning/30 bg-warning/10 p-4 text-[13px] leading-6 text-warning">
+          <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <p>
+            Tour đang bán nhưng chưa có chuyến hiển thị công khai. Cần chuyến
+            “Đang mở”, còn chỗ và{" "}
+            {bookingSettings.minDaysAhead > 0
+              ? `cách hôm nay ít nhất ${bookingSettings.minDaysAhead} ngày`
+              : "có thể đặt trong ngày"}
+            .{" "}
+            <Link
+              href={`/admin/tours/${tour.slug}/departures`}
+              className="font-semibold underline underline-offset-4"
+            >
+              Quản lý chuyến →
+            </Link>
+          </p>
+        </div>
+      ) : null}
 
       <TourDraftForm
         action={updateTourContentAction}
@@ -306,52 +361,29 @@ export default async function AdminTourEditPage({
               Tour nổi bật
             </label>
           </div>
+
+          <p className="text-[12px] leading-5 text-sage">
+            Ngày khởi hành và ngày về được nhập theo từng chuyến.{" "}
+            <Link
+              href={`/admin/tours/${tour.slug}/departures`}
+              className="font-semibold text-clay underline-offset-4 hover:underline"
+            >
+              Quản lý chuyến →
+            </Link>
+          </p>
         </fieldset>
 
         <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
           <legend className="text-[15px] font-semibold text-ink">Ảnh bìa</legend>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_180px]">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="coverImageUrl" className={labelClass}>
-                Đường dẫn ảnh nội bộ
-              </label>
-              <input
-                id="coverImageUrl"
-                name="coverImageUrl"
-                maxLength={500}
-                list="media-image-urls"
-                defaultValue={tour.coverImageUrl ?? ""}
-                placeholder="/images/23-xuong-may-tren-kenh-phu-sa.webp"
-                className={fieldClass}
-              />
-              <datalist id="media-image-urls">
-                {mediaUrls.map((url) => (
-                  <option key={url} value={url} />
-                ))}
-              </datalist>
-              <p className="text-[12px] leading-5 text-sage">
-                Chỉ nhận ảnh trong `/public/images`. Danh sách gợi ý lấy từ thư
-                viện media ({mediaUrls.length} ảnh).
-              </p>
-            </div>
-
-            {tour.coverImageUrl ? (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] border border-white/40 bg-surface-warm/40">
-                <Image
-                  src={tour.coverImageUrl}
-                  alt=""
-                  fill
-                  sizes="180px"
-                  className="object-cover"
-                />
-              </div>
-            ) : (
-              <div className="flex aspect-[4/3] items-center justify-center rounded-[12px] border border-dashed border-white/40 text-[12px] text-sage">
-                Chưa có ảnh bìa
-              </div>
-            )}
-          </div>
+          <MediaPickerField
+            id="coverImageUrl"
+            name="coverImageUrl"
+            label="Ảnh bìa"
+            defaultValue={tour.coverImageUrl ?? ""}
+            images={mediaImages}
+            previewAlt={tour.name}
+          />
         </fieldset>
 
         <fieldset className="flex flex-col gap-3 border-t border-white/30 pt-4">
@@ -414,16 +446,14 @@ export default async function AdminTourEditPage({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="ogImageUrl" className={labelClass}>
-                Ảnh OG (mặc định dùng ảnh bìa)
-              </label>
-              <input
+              <MediaPickerField
                 id="ogImageUrl"
                 name="ogImageUrl"
-                maxLength={500}
-                list="media-image-urls"
+                label="Ảnh OG (mặc định dùng ảnh bìa)"
                 defaultValue={tour.ogImageUrl ?? ""}
-                className={fieldClass}
+                images={mediaImages}
+                previewAlt="Ảnh chia sẻ mạng xã hội"
+                hint="Để trống để dùng ảnh bìa. Hỗ trợ /images/… hoặc URL Cloudinary."
               />
             </div>
           </div>

@@ -2,13 +2,15 @@ import type {
   AdminPostRow,
   PostTourCode,
 } from "@/server/content/admin-posts";
+import { MediaPickerField } from "@/components/admin/media-picker-field";
+import type { MediaImageOption } from "@/lib/contracts/media";
 import { POST_TOPICS } from "@/lib/posts/listing";
 
 type PostFormProps = {
   action: (formData: FormData) => void | Promise<void>;
   post?: AdminPostRow;
   tourCodes: PostTourCode[];
-  mediaUrls: string[];
+  mediaImages: MediaImageOption[];
   submitLabel: string;
 };
 
@@ -24,7 +26,7 @@ export function PostForm({
   action,
   post,
   tourCodes,
-  mediaUrls,
+  mediaImages,
   submitLabel,
 }: PostFormProps) {
   const isEdit = Boolean(post);
@@ -144,23 +146,15 @@ export function PostForm({
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div className="flex flex-col gap-1.5 md:col-span-2">
-          <label htmlFor="post-image" className={labelClass}>
-            Ảnh bìa (/images/…)
-          </label>
-          <input
+        <div className="md:col-span-2">
+          <MediaPickerField
             id="post-image"
             name="coverImageUrl"
-            list="post-media-images"
-            maxLength={500}
+            label="Ảnh bìa"
             defaultValue={post?.coverImageUrl ?? ""}
-            className={fieldClass}
+            images={mediaImages}
+            previewAlt={post?.title ?? "Ảnh bìa bài viết"}
           />
-          <datalist id="post-media-images">
-            {mediaUrls.map((url) => (
-              <option key={url} value={url} />
-            ))}
-          </datalist>
         </div>
 
         <div className="flex flex-col gap-1.5">

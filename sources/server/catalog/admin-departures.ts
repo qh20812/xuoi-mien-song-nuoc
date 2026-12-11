@@ -11,7 +11,7 @@
  *   và lệch với `UPDATE ... WHERE seats_taken + n <= capacity_total`).
  * - Không xoá chuyến đã có đơn — đơn tham chiếu chuyến, xoá sẽ mất dữ liệu.
  */
-import { Prisma, type DepartureStatus } from "@prisma/client";
+import { Prisma, type DepartureStatus, type TourStatus } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { dateOnly, parseDateOnly, todayVN } from "@/lib/time";
 import { cancelOrdersForDeparture } from "@/server/booking/cancel-departure-orders";
@@ -80,7 +80,7 @@ export type AdminTourDepartures = {
     durationNights: number;
     basePriceAdult: number;
     basePriceChild: number;
-    status: string;
+    status: TourStatus;
   };
   departures: AdminDepartureRow[];
 };

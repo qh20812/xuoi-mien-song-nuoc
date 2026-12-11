@@ -6,6 +6,7 @@
  * Row có `publicId` là asset do hệ thống tải lên Cloudinary.
  */
 import type { MediaType, Prisma } from "@prisma/client";
+import type { MediaImageOption } from "@/lib/contracts/media";
 import prisma from "@/lib/prisma";
 import { isManagedImageUrl } from "@/lib/media/image-url";
 import { AppError, isAppError } from "@/server/errors";
@@ -281,13 +282,24 @@ export async function deleteMedia(
   });
 }
 
-/** Danh sách đường dẫn ảnh đang có trong thư viện — dùng cho datalist chọn ảnh bìa. */
-export async function listMediaImageUrls(): Promise<string[]> {
-  const rows = await prisma.media.findMany({
+/** Ảnh đang dùng trong thư viện — dữ liệu cho picker ảnh bìa. */
+export async function listMediaImages(): Promise<MediaImageOption[]> {
+  return prisma.media.findMany({
     where: { type: "image", isActive: true },
     orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-    select: { url: true },
+    select: {
+      id: true,
+      url: true,
+      thumbnailUrl: true,
+      title: true,
+      alt: true,
+    },
   });
+}
+
+/** Danh sách đường dẫn ảnh đang có trong thư viện — dùng cho datalist chọn ảnh bìa. */
+export async function listMediaImageUrls(): Promise<string[]> {
+  const rows = await listMediaImages();
 
   return [...new Set(rows.map((row) => row.url))];
 }

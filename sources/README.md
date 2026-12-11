@@ -56,7 +56,8 @@ khu quản trị tối giản để xử lý đơn.
   (`/admin/journey`); lưu xong gọi `updateTag` để public thấy ngay. Draft/tắt `isActive`
   biến khỏi public. Khi bảng `journey_legs` trống, `/admin/journey` có nút nạp lại bộ
   chặng mẫu (4 chặng Cà Mau) của sơ đồ trang chủ.
-- Tạo tour tại `/admin/tours/new`, xoá ở trang sửa tour. Chỉ xoá được tour chưa có chuyến,
+- Tạo tour tại `/admin/tours/new` (có thể nhập luôn chuyến khởi hành đầu tiên; ngày về
+  được gợi ý theo số ngày), xoá ở trang sửa tour. Chỉ xoá được tour chưa có chuyến,
   đơn hoặc đánh giá; tour đã bán nên chuyển sang **Lưu trữ**. Huỷ chuyến sẽ huỷ các đơn đang
   hoạt động, nhả chỗ và ghi audit.
 - **Giá trẻ em là optional** khi tạo/sửa tour: để trống = `0` (miễn phí). Trẻ em vẫn chiếm
@@ -65,6 +66,9 @@ khu quản trị tối giản để xử lý đơn.
   khi duyệt/ẩn/xoá đánh giá.
 - Thư viện ảnh `/admin/media`: tải ảnh thật lên Cloudinary (tự resize ≤1920 + WebP),
   hoặc thêm URL `/images/…`/Cloudinary; xoá ảnh đang dùng làm ảnh bìa bị chặn.
+- Form điểm đến/món ăn/bài viết/tour dùng picker ảnh: xem trước, chọn thumbnail từ thư viện
+  hoặc tải JPEG/PNG/WebP/AVIF ngay trong form; vẫn dán được `/images/…` hoặc URL Cloudinary.
+  Ảnh upload luôn được chuyển WebP để tối ưu tốc độ.
 - Giao diện theo `DESIGN.md` (chương Admin): sidebar 248px + drawer mobile, chip trạng thái theo token
   dự án; danh sách đơn có bảng ở `≥768` và card ở mobile; chi tiết đơn chỉ hiện hành động hợp
   lệ với trạng thái, huỷ bắt buộc nhập lý do.

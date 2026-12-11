@@ -2,14 +2,16 @@ import type {
   AdminDestinationRow,
   TourOption,
 } from "@/server/content/admin-destinations";
+import { MediaPickerField } from "@/components/admin/media-picker-field";
 import { CATEGORY_LABELS } from "@/lib/destinations/categories";
 import type { DestinationCategory } from "@/lib/contracts/destination";
+import type { MediaImageOption } from "@/lib/contracts/media";
 
 type DestinationFormProps = {
   action: (formData: FormData) => void | Promise<void>;
   destination?: AdminDestinationRow;
   tourOptions: TourOption[];
-  mediaUrls: string[];
+  mediaImages: MediaImageOption[];
   submitLabel: string;
 };
 
@@ -27,7 +29,7 @@ export function DestinationForm({
   action,
   destination,
   tourOptions,
-  mediaUrls,
+  mediaImages,
   submitLabel,
 }: DestinationFormProps) {
   const isEdit = Boolean(destination);
@@ -161,23 +163,15 @@ export function DestinationForm({
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div className="flex flex-col gap-1.5 md:col-span-2">
-          <label htmlFor="destination-image" className={labelClass}>
-            Ảnh bìa (/images/…)
-          </label>
-          <input
+        <div className="md:col-span-2">
+          <MediaPickerField
             id="destination-image"
             name="coverImageUrl"
-            list="destination-media-images"
-            maxLength={500}
+            label="Ảnh bìa"
             defaultValue={destination?.coverImageUrl ?? ""}
-            className={fieldClass}
+            images={mediaImages}
+            previewAlt={destination?.name ?? "Ảnh bìa điểm đến"}
           />
-          <datalist id="destination-media-images">
-            {mediaUrls.map((url) => (
-              <option key={url} value={url} />
-            ))}
-          </datalist>
         </div>
 
         <div className="flex flex-col gap-1.5">

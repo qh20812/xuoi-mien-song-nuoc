@@ -57,12 +57,18 @@ function applyValues(form: HTMLFormElement, values: TourDraftValues) {
       element.checked =
         name in values &&
         (values[name] === "on" || values[name] === element.value);
+      // Báo cho field controlled (nếu có) nhận giá trị vừa khôi phục.
+      element.dispatchEvent(new Event("input", { bubbles: true }));
+      element.dispatchEvent(new Event("change", { bubbles: true }));
       continue;
     }
 
     if (!(name in values)) continue;
 
     element.value = values[name] ?? "";
+    // Báo cho field controlled (ví dụ MediaPickerField) nhận giá trị vừa khôi phục.
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+    element.dispatchEvent(new Event("change", { bubbles: true }));
   }
 }
 

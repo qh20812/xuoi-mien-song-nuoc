@@ -9,7 +9,7 @@ import {
   listTourOptions,
 } from "@/server/content/admin-destinations";
 import { isAppError } from "@/server/errors";
-import { listMediaImageUrls } from "@/server/media/admin-media";
+import { listMediaImages } from "@/server/media/admin-media";
 import {
   deleteDestinationAction,
   updateDestinationAction,
@@ -51,9 +51,9 @@ export default async function AdminDestinationEditPage({
   });
 
   const query = await searchParams;
-  const [tourOptions, mediaUrls] = await Promise.all([
+  const [tourOptions, mediaImages] = await Promise.all([
     listTourOptions(),
-    listMediaImageUrls(),
+    listMediaImages(),
   ]);
   const okMessage = query.ok ? OK_MESSAGE[query.ok] : null;
 
@@ -97,7 +97,7 @@ export default async function AdminDestinationEditPage({
           action={updateDestinationAction}
           destination={destination}
           tourOptions={tourOptions}
-          mediaUrls={mediaUrls}
+          mediaImages={mediaImages}
           submitLabel="Lưu thay đổi"
         />
       </section>

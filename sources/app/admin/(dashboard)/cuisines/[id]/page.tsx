@@ -9,7 +9,7 @@ import {
   listCuisineTourOptions,
 } from "@/server/content/admin-cuisines";
 import { isAppError } from "@/server/errors";
-import { listMediaImageUrls } from "@/server/media/admin-media";
+import { listMediaImages } from "@/server/media/admin-media";
 import { deleteCuisineAction, updateCuisineAction } from "../actions";
 
 export const instant = false;
@@ -48,9 +48,9 @@ export default async function AdminCuisineEditPage({
   });
 
   const query = await searchParams;
-  const [tourOptions, mediaUrls] = await Promise.all([
+  const [tourOptions, mediaImages] = await Promise.all([
     listCuisineTourOptions(),
-    listMediaImageUrls(),
+    listMediaImages(),
   ]);
   const okMessage = query.ok ? OK_MESSAGE[query.ok] : null;
 
@@ -94,7 +94,7 @@ export default async function AdminCuisineEditPage({
           action={updateCuisineAction}
           cuisine={cuisine}
           tourOptions={tourOptions}
-          mediaUrls={mediaUrls}
+          mediaImages={mediaImages}
           submitLabel="Lưu thay đổi"
         />
       </section>

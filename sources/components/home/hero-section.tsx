@@ -75,7 +75,7 @@ export function HeroSection({ media }: HeroSectionProps) {
           <div className="glass-dark mt-10 grid grid-cols-1 gap-3 rounded-[16px] p-4 text-sm text-surface sm:grid-cols-2">
             <span className="flex items-center gap-2">
               <MapPin aria-hidden="true" className="size-4 shrink-0 text-aqua" />
-              Đón tại Quận 1 & Bến xe Miền Tây
+              Đón tại Quận 1
             </span>
             <span className="flex items-center gap-2">
               <Clock3 aria-hidden="true" className="size-4 shrink-0 text-aqua" />

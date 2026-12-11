@@ -18,6 +18,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       holdHours: booking.holdHours,
       cancelCutoffDays: booking.cancelCutoffDays,
       maxGuestsPerOrder: booking.maxGuestsPerOrder,
+      minDaysAhead: booking.minDaysAhead,
     },
   };
 }

@@ -9,6 +9,7 @@ import { getYouTubeThumbnail } from "@/lib/media/youtube";
 import { cn } from "@/lib/utils";
 import { MediaEditDialog } from "@/components/admin/media-edit-dialog";
 import { MediaPreviewDialog } from "@/components/admin/media-preview-dialog";
+import { CopyUrlButton } from "@/components/admin/copy-url-button";
 
 type MediaCardProps = {
   item: AdminMediaRow;
@@ -124,6 +125,7 @@ export function MediaCard({ item, updateAction, deleteAction }: MediaCardProps) 
               <Pencil aria-hidden="true" className="size-3.5" />
               Sửa
             </button>
+            <CopyUrlButton url={item.url} title={item.title ?? undefined} iconOnly />
             <form action={deleteAction} className="ml-auto">
               <input type="hidden" name="mediaId" value={item.id} />
               <button

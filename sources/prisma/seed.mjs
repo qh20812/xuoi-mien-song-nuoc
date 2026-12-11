@@ -557,7 +557,7 @@ const FAQS = [
   {
     question: "Đón khách ở đâu?",
     answer:
-      "Khách được đón tại trung tâm Quận 1 hoặc Bến xe Miền Tây. Điểm đón cụ thể sẽ được xác nhận qua Zalo trước ngày khởi hành.",
+      "Khách được đón tại trung tâm Quận 1. Điểm đón cụ thể sẽ được xác nhận qua Zalo trước ngày khởi hành.",
     category: "transport",
     placement: "home",
     sortOrder: 12,
