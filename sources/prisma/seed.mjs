@@ -613,8 +613,8 @@ const SETTINGS = {
     name: "Xuôi Miền Sông Nước",
     slogan: "Xuôi dòng về miền Tây, chạm cực Nam Tổ quốc",
     zalo: "0335052506",
-    email: "hello@xuoiemiensongnuoc.vn",
-    address: "TP. Hồ Chí Minh",
+    email: "Thu.lla01151@sinhvien.hoasen.edu.vn",
+    address: "8 Nguyễn Văn Tráng Bến Thành Hồ Chí Minh",
     workingHours: "08:00 – 20:00 hằng ngày",
   },
   social: {
